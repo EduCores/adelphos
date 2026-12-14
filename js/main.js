@@ -149,8 +149,6 @@
     const ring360Svg = document.getElementById('slider-360-svg');
     const langBtn = document.getElementById('slider-lang-btn');
     const langText = document.getElementById('slider-lang-text');
-    const searchBtn = document.getElementById('slider-search-btn');
-    const searchPopover = document.getElementById('slider-search-popover');
     const searchInput = document.getElementById('slider-search-input');
     const searchGo = document.getElementById('slider-search-go');
     const menuBtn = document.getElementById('slider-menu-btn');
@@ -271,9 +269,9 @@
     if ('IntersectionObserver' in window) {
       const sectionNavMap = [
         { selector: '#header-slider', id: 'home' },
-        { selector: '#causas', id: 'causas' },
+        { selector: '#causas', id: 'programas' },
         { selector: '#gallery-section', id: 'galeria' },
-        { selector: '#blog', id: 'historias' },
+        { selector: '#blog', id: 'causas' },
         { selector: '#contacto-form', id: 'contacto' },
       ];
       const navObserver = new IntersectionObserver(
@@ -372,24 +370,14 @@
       });
     }
 
-    if (searchBtn) {
-      searchBtn.addEventListener('click', () => {
-        searchOpen = !searchOpen;
-        menuOpen = false;
-        if (searchPopover) searchPopover.classList.toggle('hidden', !searchOpen);
-        if (menuPopover) menuPopover.classList.add('hidden');
-        if (searchOpen && searchInput) searchInput.focus();
-      });
-    }
-
     if (searchGo) {
       searchGo.addEventListener('click', () => {
         const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
         if (q.includes('alloy') || q.includes('7075')) slideIndex = 1;
         else if (q.includes('summit') || q.includes('terrain')) slideIndex = 2;
         else slideIndex = 0;
-        searchOpen = false;
-        if (searchPopover) searchPopover.classList.add('hidden');
+        menuOpen = false;
+        if (menuPopover) menuPopover.classList.add('hidden');
         renderSlide();
         showFeedback(q ? 'Filtered slider for "' + q + '"' : 'Showing all slides');
       });
@@ -398,9 +386,8 @@
     if (menuBtn) {
       menuBtn.addEventListener('click', () => {
         menuOpen = !menuOpen;
-        searchOpen = false;
         if (menuPopover) menuPopover.classList.toggle('hidden', !menuOpen);
-        if (searchPopover) searchPopover.classList.add('hidden');
+        if (menuOpen && searchInput) searchInput.focus();
       });
     }
 
@@ -440,7 +427,23 @@
         if (blogEl) smoothScrollTo(blogEl);
       });
     }
-    if (headerDonarBtn) headerDonarBtn.addEventListener('click', () => openEnquiry('Donación directa desde header'));
+    if (headerDonarBtn) {
+      headerDonarBtn.addEventListener('click', () => openEnquiry('Donación directa desde header'));
+
+      const headerEl = headerDonarBtn.closest('header');
+      const heroCtaRow = document.querySelector('#header-slider .hero-cta-row');
+      const syncDonarPlacement = () => {
+        if (!headerEl || !heroCtaRow) return;
+        const isMobile = window.innerWidth <= 767;
+        if (isMobile && headerDonarBtn.parentElement !== heroCtaRow) {
+          heroCtaRow.appendChild(headerDonarBtn);
+        } else if (!isMobile && headerDonarBtn.parentElement !== headerEl) {
+          headerEl.appendChild(headerDonarBtn);
+        }
+      };
+      syncDonarPlacement();
+      window.addEventListener('resize', syncDonarPlacement);
+    }
 
     const openVideo = () => videoModal && videoModal.classList.remove('hidden');
     const closeVideo = () => videoModal && videoModal.classList.add('hidden');
@@ -464,73 +467,8 @@
       });
     }
 
-    function initSliderAmbientTint() {
-      const layerA = document.getElementById('slider-tint-a');
-      const layerB = document.getElementById('slider-tint-b');
-      if (!layerA || !layerB || prefersReducedMotion) return;
-
-      const palette = [
-        { rgb: '30, 152, 155', alpha: 0.12 },  // teal
-        { rgb: '14, 91, 93', alpha: 0.10 },    // tealDeep
-        { rgb: '240, 160, 35', alpha: 0.11 },  // gold
-        { rgb: '226, 190, 93', alpha: 0.11 },  // goldSoft
-        { rgb: '179, 50, 45', alpha: 0.09 },   // crimson
-        { rgb: '20, 116, 119', alpha: 0.10 },  // tealMid
-      ];
-
-      function randBetween(min, max) {
-        return Math.round(min + Math.random() * (max - min));
-      }
-
-      function buildRandomWash() {
-        const pool = palette.slice().sort(() => Math.random() - 0.5);
-        const c1 = pool[0];
-        const c2 = pool[1];
-        const c3 = pool[2];
-        const angle = randBetween(0, 359);
-        const x1 = randBetween(12, 42);
-        const y1 = randBetween(10, 42);
-        const x2 = randBetween(58, 88);
-        const y2 = randBetween(18, 56);
-        const x3 = randBetween(22, 78);
-        const y3 = randBetween(62, 90);
-        return (
-          'radial-gradient(circle at ' + x1 + '% ' + y1 + '%, rgba(' + c1.rgb + ', ' + c1.alpha + ') 0%, transparent 58%), ' +
-          'radial-gradient(circle at ' + x2 + '% ' + y2 + '%, rgba(' + c2.rgb + ', ' + c2.alpha + ') 0%, transparent 60%), ' +
-          'radial-gradient(circle at ' + x3 + '% ' + y3 + '%, rgba(' + c3.rgb + ', ' + (c3.alpha * 0.85).toFixed(3) + ') 0%, transparent 56%), ' +
-          'linear-gradient(' + angle + 'deg, rgba(' + c1.rgb + ', 0.05) 0%, rgba(' + c2.rgb + ', 0.04) 52%, rgba(' + c3.rgb + ', 0.05) 100%)'
-        );
-      }
-
-      let activeLayer = 'a';
-      layerA.style.background = buildRandomWash();
-      layerA.style.opacity = '1';
-      layerB.style.opacity = '0';
-
-      function scheduleNextTint() {
-        const delay = 7500 + Math.floor(Math.random() * 4000);
-        setTimeout(() => {
-          if (activeLayer === 'a') {
-            layerB.style.background = buildRandomWash();
-            layerB.style.opacity = '1';
-            layerA.style.opacity = '0';
-            activeLayer = 'b';
-          } else {
-            layerA.style.background = buildRandomWash();
-            layerA.style.opacity = '1';
-            layerB.style.opacity = '0';
-            activeLayer = 'a';
-          }
-          scheduleNextTint();
-        }, delay);
-      }
-
-      scheduleNextTint();
-    }
-
     renderSlide();
     startAutoplay();
-    initSliderAmbientTint();
   }
 
   /* -------------------- 2. CAMPAIGN POSTER -------------------- */
@@ -690,9 +628,8 @@
       btn.style.zIndex = String(slot.zIndex);
       btn.style.borderRadius = responsiveRect ? responsiveRect.radius : slot.radiusCqw + 'cqw';
       btn.className =
-        'group gallery-card-motion absolute overflow-hidden bg-[#18222B] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E989B] focus-visible:outline-offset-2 ' +
-        slot.shadowClass +
-        (isCenter ? ' ring-1 ring-black/[0.06] hover:scale-[1.012]' : ' hover:brightness-[1.05]');
+        'group gallery-card-motion liquid-glass-card absolute overflow-hidden bg-[#F8F7F2] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E989B] focus-visible:outline-offset-2 ' +
+        (isCenter ? ' hover:scale-[1.012]' : ' hover:brightness-[1.05]');
 
       const { img, vignette, playBadge, meta } = btn._refs;
       img.className =
@@ -1003,8 +940,21 @@
       document.querySelectorAll('[data-continent-id]').forEach((btn) => {
         const id = btn.getAttribute('data-continent-id');
         const isSelected = id === selectedContinent;
-        btn.classList.toggle('liquid-glass-btn--active', isSelected);
+
+        btn.classList.remove(
+          'liquid-glass-btn--crimson-gold',
+          'liquid-glass-btn--teal',
+          'liquid-glass-btn--teal-bright',
+          '!text-[#2C3A47]',
+        );
+        if (isSelected) {
+          btn.classList.add('liquid-glass-btn--crimson-gold', 'liquid-glass-btn--active');
+        } else {
+          btn.classList.add('liquid-glass-btn--teal');
+          btn.classList.remove('liquid-glass-btn--active');
+        }
         btn.setAttribute('aria-pressed', String(isSelected));
+        btn.setAttribute('aria-selected', String(isSelected));
       });
     }
 
@@ -1944,7 +1894,7 @@
     }
 
     function openPalette() {
-      const popover = document.getElementById('slider-search-popover');
+      const popover = document.getElementById('slider-menu-popover');
       if (popover) popover.classList.add('hidden');
       modal.classList.remove('hidden');
       input.value = '';

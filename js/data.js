@@ -53,7 +53,7 @@
       titleItalicWord: { ES: 'para', EN: 'for' },
       titleLine2: { ES: 'Las Naciones', EN: 'All Nations' },
       description: {
-        ES: 'Equipamos y sostenemos a misioneros que predican el Evangelio, discipulan familias y fortalecen iglesias locales.',
+        ES: 'Equipamos y sostenemos a misioneros que predican el Evangelio y fortalecen iglesias locales.',
         EN: 'Equipping and supporting missionaries who preach the Gospel, disciple families, and strengthen local churches.',
       },
       calloutTitle: { ES: 'Obra Misionera', EN: 'Mission Outreach' },
@@ -75,7 +75,7 @@
       titleItalicWord: { ES: 'la', EN: 'the' },
       titleLine2: { ES: 'Palabra Eterna', EN: 'Eternal Word' },
       description: {
-        ES: 'Entregamos Escrituras, capacitamos pastores locales y acompañamos nuevas congregaciones en todo el mundo.',
+        ES: 'Entregamos Escrituras, capacitamos pastores y nuevas congregaciones en el mundo.',
         EN: 'Distributing Scriptures, training local pastors, and nurturing new congregations around the world.',
       },
       calloutTitle: { ES: 'Capacitación', EN: 'Pastoral Training' },
@@ -97,7 +97,6 @@
     { id: 'programas', label: { ES: 'Programas', EN: 'Programs' }, href: '#causas' },
     { id: 'causas', label: { ES: 'Misiones', EN: 'Missions' }, href: '#blog' },
     { id: 'galeria', label: { ES: 'Galería', EN: 'Gallery' }, href: '#gallery-section' },
-    { id: 'historias', label: { ES: 'Historias', EN: 'Stories' }, href: '#blog' },
     { id: 'contacto', label: { ES: 'Contacto', EN: 'Contact' }, href: '#contacto-form' },
   ];
 
