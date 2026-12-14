@@ -1,0 +1,258 @@
+/* ============================================================================
+   BASE TOKENS, TYPOGRAPHY & CANVAS CONTAINERS
+   Modular CSS listo para migrar a React (src/index.css)
+   ============================================================================ */
+
+:root {
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Caveat Brush', cursive;
+  --eden-cream: #F5F2ED;
+  --eden-studio: #EAE5DC;
+  --eden-green: #2F5E2B;
+  --eden-ink: #242422;
+  --eden-gold: #D9A71C;
+  /* Project brand palette */
+  --brand-teal: #1E989B;
+  --brand-teal-mid: #147477;
+  --brand-teal-deep: #0E5B5D;
+  --brand-crimson: #B3322D;
+  --brand-crimson-deep: #8E221E;
+  --brand-gold: #F0A023;
+  --brand-gold-soft: #E2BE5D;
+  --surface-warm-gradient: linear-gradient(90deg, #EEF0EB 0%, #ECECE5 25%, #EFE9DF 50%, #F4ECE1 75%, #F6EFE4 100%);
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  background-color: #EFE9DF;
+  background-image: var(--surface-warm-gradient);
+  color: var(--eden-ink);
+  margin: 0;
+  padding: 0;
+}
+
+/* Container-query roots so all decoded proportions scale identically */
+.poster-canvas {
+  container-type: inline-size;
+  background-color: #f8f7f2;
+}
+
+.footer-showcase-canvas {
+  container-type: inline-size;
+  background-color: #f8f7f2;
+}
+
+.slider-canvas {
+  container-type: inline-size;
+  background-color: #f8f7f2;
+}
+
+/* Capa ambiental de tonalidad suave sobre el slider */
+.slider-tint-layer {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 6.5s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.slider-tint-layer--a {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(30, 152, 155, 0.11) 0%, transparent 56%),
+    radial-gradient(circle at 80% 34%, rgba(240, 160, 35, 0.10) 0%, transparent 58%),
+    radial-gradient(circle at 48% 82%, rgba(179, 50, 45, 0.08) 0%, transparent 56%);
+  animation: sliderTintDriftA 38s ease-in-out infinite alternate;
+}
+
+.slider-tint-layer--b {
+  animation: sliderTintDriftB 44s ease-in-out infinite alternate;
+}
+
+@keyframes sliderTintDriftA {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) rotate(0deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1.5%, 2%, 0) rotate(-6deg) scale(1.05);
+  }
+}
+
+@keyframes sliderTintDriftB {
+  0% {
+    transform: translate3d(2%, 1%, 0) rotate(4deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-2%, -1.5%, 0) rotate(-7deg) scale(1.09);
+  }
+  100% {
+    transform: translate3d(1.5%, -2%, 0) rotate(6deg) scale(1.04);
+  }
+}
+
+.gallery-canvas {
+  container-type: inline-size;
+  background-color: transparent;
+}
+
+.gallery-card-motion {
+  transition:
+    left 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 460ms ease;
+  will-change: left, top, width, height, transform, opacity;
+}
+
+@keyframes galleryCaptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-caption-enter {
+  animation: galleryCaptionFade 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.causes-canvas {
+  container-type: inline-size;
+  background-color: transparent;
+}
+
+/* Directriz editorial estándar para comienzos de sección (alineada con #gallery-section) */
+.editorial-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(11px, 1.18cqw, 16px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--brand-teal-mid);
+}
+
+.editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.85cqw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #0C1824;
+}
+
+.editorial-intro,
+.editorial-paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.48cqw, 20px);
+  font-weight: 400;
+  line-height: 1.46;
+  color: #4E5861;
+}
+
+.font-serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.font-display-eden {
+  font-family: var(--font-display);
+}
+
+.font-body-eden {
+  font-family: var(--font-body);
+}
+
+.font-script-eden {
+  font-family: var(--font-script);
+}
+
+/* Subtle warm parchment paper surface */
+.parchment-paper-bg {
+  background-color: #F6F2EA;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(226, 190, 93, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(30, 152, 155, 0.05) 0%, transparent 48%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(164, 149, 126, 0.025) 0px,
+      rgba(164, 149, 126, 0.025) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+}
+
+/* Subtle organic basket drop shadow */
+.basket-shadow {
+  filter: drop-shadow(-8px 14px 12px rgba(46, 36, 22, 0.22))
+    drop-shadow(0px 6px 8px rgba(46, 36, 22, 0.14));
+}
+
+/* Gentle floating botanical leaves */
+@keyframes floatLeafGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.8deg);
+  }
+}
+
+.leaf-float-a {
+  animation: floatLeafGentle 5.5s ease-in-out infinite;
+}
+
+.leaf-float-b {
+  animation: floatLeafGentle 6.4s ease-in-out 0.9s infinite;
+}
+
+.leaf-float-c {
+  animation: floatLeafGentle 5.8s ease-in-out 1.7s infinite;
+}
+
+/* Sello circular rotatorio en sección Testimonios */
+@keyframes testiSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.testi-badge-spin {
+  animation: testiSpinSlow 24s linear infinite;
+}
+
+.tq {
+  animation: galleryCaptionFade 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-float-a,
+  .leaf-float-b,
+  .leaf-float-c,
+  .slider-tint-layer--a,
+  .slider-tint-layer--b,
+  .testi-badge-spin {
+    animation: none;
+  }
+
+  .liquid-glass-btn {
+    transition: none;
+  }
+}

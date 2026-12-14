@@ -1,0 +1,2381 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adelphos — Misión Humanitaria y Desarrollo Comunitario</title>
+  <meta name="description"
+    content="Adelphos ONG Misionera: alimentación, clínicas móviles y educación en Latinoamérica, África y Oriente." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./img/favicon-64x64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind v4 Browser Runtime (permite abrir directo con file:// sin build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/liquid-glass.css" />
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+
+<body class="text-[#242422] antialiased selection:bg-[#0E5B5D]/20 selection:text-[#0E5B5D]">
+  <div class="min-h-screen w-full overflow-x-clip text-[#242422] flex flex-col">
+    <main class="w-full flex-1">
+      <!-- =================================================================
+             SECTION 1: Decoded Header & Full-Width Hero Slider
+
+             ================================================================= -->
+      <section aria-label="Header and Hero Slider" data-component="DecodedHeaderSlider" class="w-full">
+        <div id="header-slider" data-testid="decoded-header-slider"
+          class="slider-canvas relative w-full aspect-[1752/2097] overflow-hidden select-none bg-[#f8f7f2]">
+          <img id="slider-bg-img" src="./img/back_slider1B.webp" alt="Misión humanitaria Adelphos en terreno"
+            draggable="false"
+            class="pointer-events-none absolute inset-0 top-0 left-0 z-0 m-0 block h-full w-full p-0 object-cover object-top opacity-100 scale-100 transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
+          <img id="slider-bg-img-2" src="./img/back_slider2B.webp" alt="Misión humanitaria Adelphos en comunidad"
+            draggable="false"
+            class="pointer-events-none absolute inset-0 top-0 left-0 z-[1] m-0 block h-full w-full p-0 object-cover object-top opacity-0 scale-[1.03] transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
+
+          <!-- Ambient Brand Color Wash (rotación y alternancia aleatoria suave) -->
+          <div id="slider-ambient-tint" aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+            <div id="slider-tint-a" class="slider-tint-layer slider-tint-layer--a"></div>
+            <div id="slider-tint-b" class="slider-tint-layer slider-tint-layer--b"></div>
+          </div>
+
+          <!-- 360° Interactive Orbit Halo -->
+          <div id="slider-360-halo" aria-live="polite"
+            class="hidden pointer-events-none absolute z-[6] rounded-full border border-dashed border-[#1E989B]/80 shadow-[0_0_24px_rgba(30,152,155,0.28)]"
+            style="left: 51.156%; top: 13.053%; width: 17.959%; height: 45.474%;">
+            <span
+              class="absolute -bottom-[2.2cqw] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0E5B5D]/90 px-[1.1cqw] py-[0.3cqw] text-[1.05cqw] font-semibold text-white">
+              360° Inspect · 26 kN
+            </span>
+          </div>
+
+          <!-- FLOATING TOP BAR + HEADER OVERLAY (desde pixel 0 sobre #slider-bg-img) -->
+          <div class="absolute top-0 left-0 right-0 z-[22] flex flex-col">
+            <!-- TOP BAR (Contacto izquierda + Idioma / Buscar / Menú derecha) -->
+            <div
+              class="top-bar relative z-[22] flex w-full items-center justify-between gap-[2cqw] bg-transparent px-[5.1cqw] py-[1.15cqw]"
+              data-component="TopBar">
+              <div class="flex items-center gap-[2cqw] text-[1.22cqw] font-medium text-[#1D252C]">
+                <a href="https://wa.me/56223456789" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-[0.5cqw] hover:text-[#0E5B5D] transition-colors whitespace-nowrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.38cqw] h-[1.38cqw] text-[#0E5B5D]" aria-hidden="true">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>+56 2 2345 6789</span>
+                </a>
+                <a href="#contacto-form" aria-label="contacto@adelphos.cl"
+                  class="inline-flex items-center gap-[0.5cqw] hover:text-[#0E5B5D] transition-colors whitespace-nowrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.38cqw] h-[1.38cqw] text-[#B3322D]" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>contacto@adelphos.cl</span>
+                </a>
+              </div>
+
+              <div class="flex items-center gap-[1.5cqw] shrink-0">
+                <button id="slider-lang-btn" type="button" aria-label="Switch language"
+                  class="inline-flex items-center gap-[0.45cqw] text-[1.12cqw] font-medium text-[#1D252C] hover:text-[#0E5B5D] transition-colors cursor-pointer bg-transparent border-0 p-[0.25cqw] whitespace-nowrap shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.28cqw] h-[1.28cqw]" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                  <span id="slider-lang-text">ES</span>
+                </button>
+
+                <button id="slider-search-btn" type="button" aria-label="Toggle search"
+                  class="inline-flex items-center justify-center text-[#1D252C] hover:text-[#0E5B5D] transition-colors cursor-pointer bg-transparent border-0 p-[0.3cqw]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.4cqw] h-[1.4cqw]" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </button>
+
+                <button id="slider-menu-btn" type="button" aria-label="Toggle navigation menu"
+                  class="inline-flex items-center justify-center text-[#1D252C] hover:text-[#0E5B5D] transition-colors cursor-pointer bg-transparent border-0 p-[0.3cqw]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.5cqw] h-[1.5cqw]" aria-hidden="true">
+                    <line x1="4" x2="20" y1="12" y2="12" />
+                    <line x1="4" x2="20" y1="6" y2="6" />
+                    <line x1="4" x2="20" y1="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- TOP HEADER BAR -->
+            <header
+              class="relative z-[20] flex w-full items-center justify-between gap-[1.8cqw] bg-transparent px-[5.1cqw] pt-[1.2cqw] pb-[1.6cqw]">
+              <a href="#header-slider" data-nav-id="home"
+                class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-[#0E5B5D] rounded-md">
+                <img src="./img/Adelphos_logo.webp" alt="Adelphos" class="h-[5.41cqw] w-auto object-contain block" />
+              </a>
+
+              <nav aria-label="Primary navigation" class="liquid-glass-nav">
+                <span class="liquid-glass-nav__indicator" aria-hidden="true"></span>
+                <a href="#header-slider" data-nav-id="home"
+                  class="liquid-glass-nav__item is-active font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-semibold text-[#266769]">
+                  <span data-nav-text>Inicio</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#causas" data-nav-id="nosotros"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Nosotros</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#causas" data-nav-id="programas"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Programas</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#blog" data-nav-id="causas"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Misiones</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#gallery-section" data-nav-id="galeria"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Galería</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#blog" data-nav-id="historias"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Historias</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+                <a href="#contacto-form" data-nav-id="contacto"
+                  class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
+                  <span data-nav-text>Contacto</span>
+                  <span data-nav-underline aria-hidden="true" class="hidden"></span>
+                </a>
+              </nav>
+
+              <button id="header-donar-btn" type="button"
+                class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster lg:!px-[1.8cqw] lg:!py-[0.65cqw] lg:!text-[1.35cqw] font-semibold gap-[0.55cqw] shrink-0">
+                <span data-i18n="header.donate">Donar</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" class="w-[1.28cqw] h-[1.28cqw]" aria-hidden="true">
+                  <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                  <path
+                    d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+                  <path d="m21 3 1 11h-2" />
+                  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                  <path d="M3 4h8" />
+                </svg>
+              </button>
+            </header>
+          </div>
+
+          <!-- Search Popover -->
+          <div id="slider-search-popover" role="search"
+            class="hidden absolute right-[5.1cqw] top-[5.8cqw] z-[26] flex items-center gap-2 rounded-2xl border border-white/85 bg-white/85 px-3 py-2 shadow-[0_16px_36px_-12px_rgba(15,23,42,0.28)] backdrop-blur-md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              class="w-3.5 h-3.5 text-[#0E5B5D] shrink-0" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="slider-search-input" type="text" placeholder="Search gear or sections..."
+              aria-label="Search gear"
+              class="liquid-glass-input w-44 rounded-xl px-2.5 py-1 text-xs text-[#111518] placeholder:text-[#6B7280]" />
+            <button id="slider-search-go" type="button"
+              class="liquid-glass-btn liquid-glass-btn--teal font-medium px-3.5 py-1.5 text-xs gap-1.5 !min-h-[28px] !px-2.5 !py-1 !text-[11px]">
+              <span>Go</span>
+            </button>
+          </div>
+
+          <!-- Quick Jump Menu Popover -->
+          <div id="slider-menu-popover" role="region" aria-label="Menú de navegación"
+            class="hidden absolute right-[5.1cqw] top-[5.8cqw] z-[26] w-56 rounded-2xl border border-white/85 bg-white/95 p-2.5 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.3)] backdrop-blur-md">
+            <p class="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Navegación</p>
+            <button type="button" data-jump-target="#header-slider"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Inicio</button>
+            <button type="button" data-jump-target="#causas"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Nosotros y Causas</button>
+            <button type="button" data-jump-target="#mission-slider"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Programas en Terreno</button>
+            <button type="button" data-jump-target="#blog"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Misiones e Historias</button>
+            <button type="button" data-jump-target="#gallery-section"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Galería</button>
+            <button type="button" data-jump-target="#testimonios"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Testimonios</button>
+            <button type="button" data-jump-target="#contacto-form"
+              class="block w-full rounded-xl px-2.5 py-2 text-left text-xs font-medium text-[#1E293B] hover:bg-[#1E989B]/12 hover:text-[#0E5B5D] transition-colors cursor-pointer">Contacto</button>
+            <button type="button" data-jump-target="#donar"
+              class="mt-1 block w-full rounded-xl bg-[#B3322D] px-2.5 py-2 text-left text-xs font-semibold text-white hover:bg-[#8E221E] transition-colors cursor-pointer">Donar ahora</button>
+          </div>
+
+          <!-- LEFT HERO SLIDE CONTENT -->
+          <div class="hero-content-block absolute z-[12] select-text" style="left: 5.1%; top: 13%; width: 44%;">
+            <h1 class="font-display-eden text-[5.45cqw] font-semibold leading-[1.03] tracking-[-0.03em] text-[#111518]">
+              <span class="block">
+                <span id="slider-title-1">Porque el</span>
+                <em id="slider-title-italic" class="font-serif-italic font-normal text-[#56616B]">Mundo</em>
+              </span>
+              <span id="slider-title-2" class="block">No puede Esperar</span>
+            </h1>
+
+            <p id="slider-desc"
+              class="mt-[1.55cqw] max-w-[36cqw] font-body-eden text-[1.48cqw] leading-[1.46] text-[#4E5861]">
+              Acompañamos con fe y servicio a comunidades vulnerables, llevando fe, amor y esperanza.
+            </p>
+
+            <div class="mt-[2.2cqw] flex items-center gap-[1.8cqw]">
+              <button id="slider-explore-btn" type="button"
+                class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster gap-[1cqw] lg:!px-[2.2cqw] lg:!py-[0.95cqw] lg:lg:!text-[1.35cqw] font-semibold">
+                <span id="slider-cta-text">Misiones</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" class="w-[1.35cqw] h-[1.35cqw]" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+
+              <div class="inline-flex items-center gap-[1.05cqw]">
+                <button id="slider-video-btn" type="button" aria-label="Ver video"
+                  class="liquid-glass-btn liquid-glass-btn--poster !p-0 lg:!w-[3.7cqw] lg:!h-[3.7cqw]">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.3cqw] h-[1.3cqw] text-[#111518] ml-[0.15cqw]"
+                    aria-hidden="true">
+                    <polygon points="6 3 20 12 6 21 6 3" />
+                  </svg>
+                </button>
+                <button id="slider-video-label-btn" type="button"
+                  class="text-left bg-transparent border-0 p-0 cursor-pointer">
+                  <span id="slider-watch-label"
+                    class="block font-body-eden text-[1.22cqw] font-semibold leading-tight text-[#14191D]">Ver
+                    Video</span>
+                  <span class="block font-body-eden text-[1.05cqw] text-[#5C6670]">2 min</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sello circular giratorio en Hero (medio-izquierda, sin fondo) -->
+          <div
+            class="testi-badge-rot pointer-events-none absolute z-[13] hidden md:flex h-[16cqw] w-[16cqw] items-center justify-center"
+            style="left: 18%; top: 43%; transform: translate(-50%, -50%);" aria-hidden="true">
+            <svg class="testi-badge-spin h-[15.5cqw] w-[15.5cqw]" viewBox="0 0 104 104">
+              <defs>
+                <path id="hero-badge-circ" d="M52 52m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
+              </defs>
+              <text font-size="8.2" font-weight="700" letter-spacing="1.45" fill="#8A97A2"
+                font-family="Plus Jakarta Sans, sans-serif">
+                <textPath href="#hero-badge-circ">Misiones • Latino América • África • Oriente • </textPath>
+              </text>
+            </svg>
+            <img src="./img/A.webp" alt="Adelphos" loading="lazy"
+              class="absolute h-[8.2cqw] w-[8.2cqw] object-contain" />
+          </div>
+
+          <!-- PIE DEL SLIDER: 3 Feature Specs + 4 KPIs glassmorphism sin fondo -->
+          <div class="hero-specs-desktop absolute z-[14] flex flex-wrap items-end justify-between gap-[2.4cqw]"
+            style="left: 5.1%; right: 5.1%; bottom: 3.2%;">
+            <div class="flex items-start gap-[2.8cqw]">
+              <div class="flex flex-col items-start">
+                <span aria-hidden="true"
+                  class="flex h-[2.9cqw] w-[2.9cqw] items-center justify-center rounded-full border border-white/55 bg-white/15 text-white backdrop-blur-sm shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    class="w-[1.35cqw] h-[1.35cqw]">
+                    <path
+                      d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  </svg>
+                </span>
+                <span id="slider-feat-title-0"
+                  class="mt-[0.65cqw] font-body-eden text-[1.08cqw] font-semibold leading-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">Fe
+                  y
+                  Servicio</span>
+                <span id="slider-feat-sub-0"
+                  class="mt-[0.15cqw] font-body-eden text-[0.94cqw] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">Presencia
+                  real</span>
+              </div>
+              <div class="flex flex-col items-start">
+                <span aria-hidden="true"
+                  class="flex h-[2.9cqw] w-[2.9cqw] items-center justify-center rounded-full border border-white/55 bg-white/15 text-white backdrop-blur-sm shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    class="w-[1.35cqw] h-[1.35cqw]">
+                    <path
+                      d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                    <path d="M16 8 2 22" />
+                    <path d="M17.5 15H9" />
+                  </svg>
+                </span>
+                <span id="slider-feat-title-1"
+                  class="mt-[0.65cqw] font-body-eden text-[1.08cqw] font-semibold leading-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">Ayuda
+                  Directa</span>
+                <span id="slider-feat-sub-1"
+                  class="mt-[0.15cqw] font-body-eden text-[0.94cqw] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">Sin
+                  intermediarios</span>
+              </div>
+              <div class="flex flex-col items-start">
+                <span aria-hidden="true"
+                  class="flex h-[2.9cqw] w-[2.9cqw] items-center justify-center rounded-full border border-white/55 bg-white/15 text-white backdrop-blur-sm shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    class="w-[1.35cqw] h-[1.35cqw]">
+                    <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+                  </svg>
+                </span>
+                <span id="slider-feat-title-2"
+                  class="mt-[0.65cqw] font-body-eden text-[1.08cqw] font-semibold leading-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">Alcance
+                  Global</span>
+                <span id="slider-feat-sub-2"
+                  class="mt-[0.15cqw] font-body-eden text-[0.94cqw] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">3
+                  continentes</span>
+              </div>
+            </div>
+
+            <div class="hero__kpis">
+              <div class="hero-kpi-item">
+                <strong class="hero-kpi-num count" data-to="75958">75.958</strong>
+                <span class="hero-kpi-label">Personas acompañadas</span>
+              </div>
+              <div class="hero-kpi-item">
+                <strong class="hero-kpi-num count" data-to="25" data-suf="+">25+</strong>
+                <span class="hero-kpi-label">Años de servicio continuo</span>
+              </div>
+              <div class="hero-kpi-item">
+                <strong class="hero-kpi-num count" data-to="400" data-suf="+">400+</strong>
+                <span class="hero-kpi-label">Comunidades en 3 continentes</span>
+              </div>
+              <div class="hero-kpi-item">
+                <strong class="hero-kpi-num count" data-to="100" data-suf="%">100%</strong>
+                <span class="hero-kpi-label">Transparencia verificada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Spotlight Modal inside Slider -->
+          <div id="slider-video-modal" role="dialog" aria-modal="true" aria-label="TerraGrip product film preview"
+            class="hidden absolute inset-0 z-[32] flex items-center justify-center bg-[#0B1718]/72 p-4 backdrop-blur-md">
+            <div class="liquid-glass-card w-full max-w-md rounded-3xl p-5 text-[#242422]">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p data-i18n="slider.video.spotlight" class="text-xs font-semibold text-[#B3322D]">Testimonio en
+                    Terreno · 2 min</p>
+                  <h3 data-i18n="slider.video.title" class="font-display-eden mt-0.5 text-lg font-bold text-[#0E5B5D]">
+                    Adelphos: Misión y Servicio en Terreno</h3>
+                </div>
+                <button type="button" data-close-video aria-label="Cerrar vista previa"
+                  class="liquid-glass-btn px-3.5 py-1.5 text-xs !px-2.5 !min-h-[34px]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+              <img id="slider-video-thumb" src="./assets/decoded/slider-thumb-lock.webp"
+                alt="Vista previa de misión" class="mt-3 h-40 w-full rounded-2xl object-cover border border-black/10" />
+              <p data-i18n="slider.video.desc" class="mt-3 text-xs leading-relaxed text-[#4C4A43]">
+                Conoce cómo nuestros equipos misioneros llevan alimentación, clínicas móviles y educación a comunidades
+                en Latinoamérica, África y Oriente.
+              </p>
+              <div class="mt-4 flex justify-end gap-2">
+                <button type="button" data-close-video class="liquid-glass-btn px-3.5 py-1.5 text-xs min-h-[36px]"><span
+                    data-i18n="slider.video.close">Cerrar</span></button>
+                <button id="slider-video-enquiry" type="button"
+                  class="liquid-glass-btn liquid-glass-btn--teal px-3.5 py-1.5 text-xs min-h-[36px]"><span
+                    data-i18n="slider.video.cta">Apoyar Misión</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      <!-- =================================================================
+             SECTION 2.5: Causas Urgentes & Programas (Adaptado de Adelphos)
+
+             ================================================================= -->
+      <section class="causes-sec causes-canvas relative z-10 w-full mb-[10%] py-16 sm:py-24 px-5 sm:px-10" id="causas"
+        aria-label="Causas urgentes y programas" data-component="CausesSection">
+        <div class="relative z-20 mx-auto max-w-6xl space-y-10">
+          <!-- Comienzo de sección: directriz editorial alineada con #gallery-section -->
+          <header class="flex flex-col items-center text-center px-4">
+            <p data-i18n="causes.eyebrow" class="editorial-eyebrow">CAUSAS URGENTES 2026</p>
+            <h2 data-i18n="causes.title" class="editorial-title mt-[1.15cqw]">Acciones reales. Impacto real.</h2>
+            <p data-i18n="causes.intro" class="editorial-intro mt-[1.2cqw] max-w-2xl">
+              Próximas misiones por realizar: estamos recaudando fondos para financiar cada viaje, equipo médico y ayuda
+              directa en Latinoamérica, África y Medio Oriente.
+            </p>
+          </header>
+
+          <!-- Resumen dinámico por región -->
+          <div id="cause-region-summary"
+            class="liquid-glass-card mx-auto flex max-w-3xl flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-2.5 rounded-2xl sm:rounded-full px-5 sm:px-7 py-3 text-xs text-[#36404A]">
+            <div class="flex items-center gap-2">
+              <span aria-hidden="true"
+                class="inline-block h-2 w-2 rounded-full bg-[#1E989B] shadow-[0_0_0_3px_rgba(30,152,155,0.2)]"></span>
+              <strong id="cause-sum-count"
+                class="font-display-eden text-sm sm:text-base font-extrabold text-[#0E5B5D] tabular-nums">4</strong>
+              <span class="font-medium text-[#4E5861]">misiones en recaudación</span>
+            </div>
+            <span aria-hidden="true" class="hidden sm:block h-4 w-px bg-[#0E5B5D]/15"></span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-medium text-[#5B6776]">Recaudado</span>
+              <strong id="cause-sum-raised"
+                class="font-display-eden text-sm sm:text-base font-extrabold text-[#0E5B5D] tabular-nums">$125.000</strong>
+              <span class="text-[#7E8791] tabular-nums">/ <span id="cause-sum-goal">$190.000</span></span>
+            </div>
+            <span aria-hidden="true" class="hidden sm:block h-4 w-px bg-[#0E5B5D]/15"></span>
+            <div class="flex items-center gap-2.5">
+              <span class="font-medium text-[#5B6776]">Avance</span>
+              <div class="h-2 w-20 overflow-hidden rounded-full bg-[#0E5B5D]/12" aria-hidden="true">
+                <div id="cause-sum-bar"
+                  class="h-full rounded-full bg-gradient-to-r from-[#0E5B5D] via-[#1E989B] to-[#F0A023] transition-all duration-500"
+                  style="width: 66%"></div>
+              </div>
+              <strong id="cause-sum-pct"
+                class="font-display-eden text-sm sm:text-base font-extrabold text-[#B3322D] tabular-nums">66%</strong>
+            </div>
+          </div>
+
+          <!-- Filtros centrados + flechas de navegación -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-3" id="causeFilters" role="tablist"
+              aria-label="Filtrar misiones por región">
+              <button type="button" data-region="all" aria-selected="true"
+                class="liquid-glass-btn liquid-glass-btn--teal px-5 py-2 text-xs sm:text-sm font-semibold min-h-[38px]"><span
+                  data-i18n="causes.tab.all">Todas</span></button>
+              <button type="button" data-region="latam" aria-selected="false"
+                class="liquid-glass-btn px-5 py-2 text-xs sm:text-sm font-semibold min-h-[38px] !text-[#2C3A47]"><span
+                  data-i18n="causes.tab.latam">Latinoamérica</span></button>
+              <button type="button" data-region="africa" aria-selected="false"
+                class="liquid-glass-btn px-5 py-2 text-xs sm:text-sm font-semibold min-h-[38px] !text-[#2C3A47]"><span
+                  data-i18n="causes.tab.africa">África</span></button>
+              <button type="button" data-region="oriente" aria-selected="false"
+                class="liquid-glass-btn px-5 py-2 text-xs sm:text-sm font-semibold min-h-[38px] !text-[#2C3A47]"><span
+                  data-i18n="causes.tab.oriente">Oriente</span></button>
+            </div>
+            <div class="flex items-center gap-2.5 ml-auto">
+              <button type="button" data-carousel-prev="causesGrid" aria-label="Misión anterior"
+                class="liquid-glass-btn carousel-arrow-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                  aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" data-carousel-next="causesGrid" aria-label="Siguiente misión"
+                class="liquid-glass-btn liquid-glass-btn--teal carousel-arrow-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                  aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carrusel de Próximas Misiones en Recaudación -->
+          <div class="carousel-track" id="causesGrid">
+            <article
+              class="cause-card liquid-glass-card group flex flex-col rounded-3xl transition-transform duration-300 hover:-translate-y-1"
+              data-region="oriente">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#101C22]">
+                <img src="./assets/causes/cause-health-oriente.webp"
+                  alt="Misioneros acompañando familias y compartiendo la Palabra en Oriente" loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span data-i18n="causes.c1.pill"
+                  class="glass-lens-pill glass-lens-pill--frost absolute left-3.5 top-3.5">Próxima Misión ·
+                  Oriente</span>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 data-i18n="causes.c1.title" class="font-display-eden text-xl font-bold text-[#0E5B5D]">Envío de
+                    Misioneros a Oriente</h3>
+                  <p data-i18n="causes.c1.desc" class="editorial-paragraph mt-2">Sostenimiento de familias misioneras,
+                    discipulado y predicación de la Palabra de Dios en Líbano, Jordania y Nepal.</p>
+                </div>
+                <div class="mt-5 space-y-4">
+                  <div>
+                    <div class="liquid-glass-progress">
+                      <div class="liquid-glass-progress__fill" style="width: 72%"></div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-xs text-[#5B6776] tabular-nums">
+                      <span><span data-i18n="causes.raised">Recaudado</span> <strong
+                          class="text-[#0E5B5D]">$36.000</strong></span>
+                      <span><span data-i18n="causes.goal">Meta</span> <strong
+                          class="text-[#242422]">$50.000</strong></span>
+                    </div>
+                  </div>
+                  <button class="liquid-glass-btn liquid-glass-btn--gold w-full py-2.5 px-4 text-sm font-semibold gap-2"
+                    type="button" data-cause="Envío de Misioneros a Oriente">
+                    <span data-i18n="causes.donate">Donar a esta causa</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="cause-card liquid-glass-card group flex flex-col rounded-3xl transition-transform duration-300 hover:-translate-y-1"
+              data-region="africa">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#101C22]">
+                <img src="./assets/causes/cause-edu-africa.webp"
+                  alt="Congregación y discipulado misionero en África" loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span data-i18n="causes.c2.pill"
+                  class="glass-lens-pill glass-lens-pill--frost absolute left-3.5 top-3.5">Próxima Misión ·
+                  África</span>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 data-i18n="causes.c2.title" class="font-display-eden text-xl font-bold text-[#0E5B5D]">Plantación
+                    de Iglesias en África</h3>
+                  <p data-i18n="causes.c2.desc" class="editorial-paragraph mt-2">Envío de obreros, capacitación pastoral
+                    y entrega de Biblias en comunidades de Liberia, Kenia y Ghana.</p>
+                </div>
+                <div class="mt-5 space-y-4">
+                  <div>
+                    <div class="liquid-glass-progress">
+                      <div class="liquid-glass-progress__fill" style="width: 58%"></div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-xs text-[#5B6776] tabular-nums">
+                      <span><span data-i18n="causes.raised">Recaudado</span> <strong
+                          class="text-[#0E5B5D]">$29.000</strong></span>
+                      <span><span data-i18n="causes.goal">Meta</span> <strong
+                          class="text-[#242422]">$50.000</strong></span>
+                    </div>
+                  </div>
+                  <button class="liquid-glass-btn liquid-glass-btn--gold w-full py-2.5 px-4 text-sm font-semibold gap-2"
+                    type="button" data-cause="Plantación de Iglesias en África">
+                    <span data-i18n="causes.donate">Donar a esta causa</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="cause-card liquid-glass-card group flex flex-col rounded-3xl transition-transform duration-300 hover:-translate-y-1"
+              data-region="latam">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#101C22]">
+                <img src="./assets/causes/cause-food-latam.webp"
+                  alt="Encuentro evangelístico y comunitario en Latinoamérica" loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span data-i18n="causes.c3.pill"
+                  class="glass-lens-pill glass-lens-pill--frost absolute left-3.5 top-3.5">Próxima Misión ·
+                  Latinoamérica</span>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 data-i18n="causes.c3.title" class="font-display-eden text-xl font-bold text-[#0E5B5D]">Misión
+                    Evangelística Andina 2026</h3>
+                  <p data-i18n="causes.c3.desc" class="editorial-paragraph mt-2">Predicación del Evangelio, discipulado
+                    juvenil y apoyo a iglesias rurales en Chile, Perú y Bolivia.</p>
+                </div>
+                <div class="mt-5 space-y-4">
+                  <div>
+                    <div class="liquid-glass-progress">
+                      <div class="liquid-glass-progress__fill" style="width: 84%"></div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-xs text-[#5B6776] tabular-nums">
+                      <span><span data-i18n="causes.raised">Recaudado</span> <strong
+                          class="text-[#0E5B5D]">$42.000</strong></span>
+                      <span><span data-i18n="causes.goal">Meta</span> <strong
+                          class="text-[#242422]">$50.000</strong></span>
+                    </div>
+                  </div>
+                  <button class="liquid-glass-btn liquid-glass-btn--gold w-full py-2.5 px-4 text-sm font-semibold gap-2"
+                    type="button" data-cause="Misión Evangelística Andina 2026 (Latinoamérica)">
+                    <span data-i18n="causes.donate">Apoyar esta misión</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="cause-card liquid-glass-card group flex flex-col rounded-3xl transition-transform duration-300 hover:-translate-y-1"
+              data-region="africa">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#101C22]">
+                <img src="./img/real/mission-africa.webp" alt="Capacitación pastoral y entrega de Biblias en África"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span class="glass-lens-pill glass-lens-pill--frost absolute left-3.5 top-3.5">Próxima
+                  Misión · África</span>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 class="font-display-eden text-xl font-bold text-[#0E5B5D]">Capacitación Pastoral y Biblias 2026
+                  </h3>
+                  <p class="editorial-paragraph mt-2">Recaudación activa para formar líderes locales y distribuir
+                    Escrituras en comunidades de Uganda y Tanzania.</p>
+                </div>
+                <div class="mt-5 space-y-4">
+                  <div>
+                    <div class="liquid-glass-progress">
+                      <div class="liquid-glass-progress__fill" style="width: 45%"></div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-xs text-[#5B6776] tabular-nums">
+                      <span><span data-i18n="causes.raised">Recaudado</span> <strong
+                          class="text-[#0E5B5D]">$18.000</strong></span>
+                      <span><span data-i18n="causes.goal">Meta</span> <strong
+                          class="text-[#242422]">$40.000</strong></span>
+                    </div>
+                  </div>
+                  <button class="liquid-glass-btn liquid-glass-btn--gold w-full py-2.5 px-4 text-sm font-semibold gap-2"
+                    type="button" data-cause="Capacitación Pastoral y Biblias 2026 (África)">
+                    <span data-i18n="causes.donate">Apoyar esta misión</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      <!-- =================================================================
+             SECTION 2.8: Donación Interactiva & Video Documental
+
+             ================================================================= -->
+      <section class="donate-sec relative w-full overflow-visible py-24 sm:py-15 px-5 sm:px-10" id="donar"
+        aria-label="Donación interactiva y video documental" data-component="DonateSection">
+        <!-- Fondo curvo vectorial CSS/SVG con tapas de altura fija (suave y proporcionado en móvil y desktop) -->
+        <div aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 -top-10 -bottom-10 sm:-top-14 sm:-bottom-14 md:-top-20 md:-bottom-20 z-[5] flex flex-col w-full overflow-hidden">
+          <!-- Tapa curva superior (altura controlada, nunca se estira en móvil) -->
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block w-full h-10 sm:h-14 md:h-20 shrink-0">
+            <defs>
+              <linearGradient id="donate-rim-top" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8FA8AA" stop-opacity="0.7" />
+                <stop offset="35%" stop-color="#E7EFEF" stop-opacity="0.95" />
+                <stop offset="68%" stop-color="#D4E0E1" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#BCCACE" stop-opacity="0.85" />
+              </linearGradient>
+              <filter id="donate-rim-shadow" x="-5%" y="-30%" width="110%" height="180%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#031C1D" flood-opacity="0.32" />
+              </filter>
+            </defs>
+            <path d="M 0 28 Q 720 64 1440 40 L 1440 90 L 0 90 Z" fill="#0E5B5D" />
+            <path d="M 0 22 Q 720 58 1440 34 L 1440 44 Q 720 68 0 32 Z" fill="url(#donate-rim-top)"
+              filter="url(#donate-rim-shadow)" />
+          </svg>
+
+          <!-- Cuerpo central teal profundo -->
+          <div class="flex-1 w-full -my-[1px]"
+            style="background: linear-gradient(180deg, #0E5B5D 0%, #0B4C4E 52%, #063335 100%);"></div>
+
+          <!-- Tapa curva inferior (altura controlada, nunca se estira en móvil) -->
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block w-full h-10 sm:h-14 md:h-20 shrink-0">
+            <defs>
+              <linearGradient id="donate-rim-bottom" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5A8385" stop-opacity="0.88" />
+                <stop offset="32%" stop-color="#C8D6D8" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#AFA79F" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#486668" stop-opacity="0.82" />
+              </linearGradient>
+            </defs>
+            <path d="M 0 0 L 1440 0 L 1440 62 Q 720 26 0 50 Z" fill="#063335" />
+            <path d="M 0 46 Q 720 22 1440 58 L 1440 68 Q 720 32 0 56 Z" fill="url(#donate-rim-bottom)" />
+          </svg>
+        </div>
+
+        <div class="relative z-20 mx-auto max-w-6xl space-y-12">
+          <!-- Comienzo de sección: directriz editorial centrada -->
+          <header class="flex flex-col items-center text-center px-4">
+            <p data-i18n="donate.eyebrow" class="editorial-eyebrow !text-[#9AEAE8]">NUESTRO TRABAJO EN VIDEO</p>
+            <h2 data-i18n="donate.title" class="editorial-title mt-[1.15cqw] !text-white">
+              Cada aporte se convierte en <span class="font-serif-italic font-normal text-[#F0A023]">vida y
+                oportunidad</span>
+            </h2>
+            <p data-i18n="donate.intro" class="editorial-intro mt-[1.2cqw] max-w-2xl !text-white/85">
+              Tu generosidad sostiene programas activos en Latinoamérica, África y Oriente
+            </p>
+          </header>
+
+          <!-- Grid 2 columnas: Video + Calculadora de Impacto | Tarjeta de Donación -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_0.95fr] gap-8 items-stretch">
+            <!-- Columna izquierda: Video + Calculadora en vivo -->
+            <div class="flex flex-col justify-between gap-5">
+              <div
+                class="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/25 bg-black/40 shadow-[0_26px_60px_-16px_rgba(0,0,0,0.55)]">
+                <iframe src="https://www.youtube.com/embed/K3asFDcqv8o"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen loading="lazy" title="Video Fundación Adelphos"
+                  class="h-full w-full border-0"></iframe>
+              </div>
+
+              <!-- Calculadora dinámica de impacto -->
+              <div id="impactLive"
+                class="rounded-2xl border border-white/25 bg-white/12 p-5 text-white shadow-[0_16px_36px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md">
+                <span data-i18n="donate.impact.badge"
+                  class="inline-flex items-center gap-1.5 rounded-[0.80cqw] bg-[#F0A023]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E5B5D]">
+                  Tu impacto estimado
+                </span>
+                <p id="impactLiveText" class="mt-2.5 text-sm sm:text-base leading-relaxed text-white/95">
+                  Con <strong class="text-[#F0A023]">$100.000 CLP</strong> financias controles médicos pediátricos y
+                  medicamentos esenciales
+                  para 4 familias.
+                </p>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Tarjeta Glass de Donación -->
+            <div class="liquid-glass-card flex flex-col justify-center rounded-3xl p-6 sm:p-8 text-[#242422]">
+              <div id="dform">
+                <p data-i18n="donate.card.eyebrow" class="text-xs font-bold uppercase tracking-[0.14em] text-[#147477]">
+                  Dona ahora</p>
+                <h3 data-i18n="donate.card.title"
+                  class="font-display-eden mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0E5B5D]">
+                  Haz tu donación</h3>
+                <p data-i18n="donate.card.desc" class="mt-1.5 text-sm leading-relaxed text-[#4E5861]">
+                  Tu generosidad sostiene programas activos en Latinoamérica, África y Oriente.
+                </p>
+
+                <!-- Aviso modo prueba -->
+                <div
+                  class="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#1E989B]/25 bg-[#0E5B5D]/6 px-3.5 py-2.5 text-xs text-[#0E5B5D]">
+                  <span
+                    class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[0.80cqw] bg-[#0E5B5D] text-[10px] font-bold text-white"
+                    aria-hidden="true">!</span>
+                  <div data-i18n="donate.notice"><strong>Modo de prueba activo:</strong> puedes probar el formulario sin
+                    que se realice ningún cobro real.</div>
+                </div>
+
+                <!-- Etiqueta de causa seleccionada (cuando viene de #causas) -->
+                <p id="causeTag" hidden
+                  class="mt-3 inline-flex items-center gap-1.5 rounded-[0.80cqw] bg-[#B3322D]/10 px-3 py-1.5 text-xs font-semibold text-[#B3322D]">
+                </p>
+
+                <form id="donForm" novalidate class="mt-4 space-y-4">
+                  <!-- Frecuencia de donación -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="liquid-glass-input donate-freq-toggle" role="group" aria-label="Frecuencia de donación">
+                      <button type="button" class="donate-freq-btn is-active" data-freq="once" aria-pressed="true">Única
+                        vez</button>
+                      <button type="button" class="donate-freq-btn" data-freq="monthly"
+                        aria-pressed="false">Mensual</button>
+                    </div>
+                    <span id="donate-freq-badge"
+                      class="hidden rounded-full bg-[#0E5B5D]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0E5B5D]">Impacto
+                      ×12 meses</span>
+                  </div>
+
+                  <!-- Campo de monto -->
+                  <label for="amount" class="liquid-glass-input flex items-center gap-2 rounded-2xl px-4 py-3">
+                    <span class="font-display-eden text-xl font-bold text-[#0E5B5D]">$</span>
+                    <input id="amount" inputmode="numeric" value="100.000"
+                      aria-label="Monto de la donación en pesos chilenos"
+                      class="w-full bg-transparent font-display-eden text-2xl font-extrabold text-[#0C1824] focus:outline-none tabular-nums" />
+                    <small class="text-xs font-bold tracking-wider text-[#5B6776]">CLP</small>
+                  </label>
+
+                  <!-- Chips de monto con 5560 Liquid Glass -->
+                  <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="chips">
+                    <button type="button"
+                      class="liquid-glass-btn px-2 py-2 text-xs font-semibold min-h-[38px] !text-[#2C3A47] whitespace-nowrap"
+                      data-v="10000"><span>$10 mil</span></button>
+                    <button type="button"
+                      class="liquid-glass-btn px-2 py-2 text-xs font-semibold min-h-[38px] !text-[#2C3A47] whitespace-nowrap"
+                      data-v="25000"><span>$25 mil</span></button>
+                    <button type="button"
+                      class="liquid-glass-btn px-2 py-2 text-xs font-semibold min-h-[38px] !text-[#2C3A47] whitespace-nowrap"
+                      data-v="50000"><span>$50 mil</span></button>
+                    <button type="button"
+                      class="liquid-glass-btn liquid-glass-btn--teal px-2 py-2 text-xs font-semibold min-h-[38px] whitespace-nowrap"
+                      data-v="100000"><span>$100 mil</span></button>
+                    <button type="button"
+                      class="liquid-glass-btn px-2 py-2 text-xs font-semibold min-h-[38px] !text-[#2C3A47] whitespace-nowrap"
+                      data-v="custom"><span data-i18n="donate.chip.other">Otro</span></button>
+                  </div>
+
+                  <!-- Nombre y Correo -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="dname" placeholder="Tu nombre completo" autocomplete="name"
+                      class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-[#242422] placeholder:text-[#8E8A80]" />
+                    <input id="demail" type="email" placeholder="Tu correo electrónico" autocomplete="email"
+                      class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-[#242422] placeholder:text-[#8E8A80]" />
+                  </div>
+
+                  <p class="min-h-[16px] text-xs font-medium text-[#B3322D]" id="derr" role="alert"></p>
+
+                  <button
+                    class="liquid-glass-btn liquid-glass-btn--crimson-gold w-full py-3 px-5 text-sm font-semibold gap-2 min-h-[46px]"
+                    type="submit">
+                    <span data-i18n="donate.submit">Confirmar donación</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Confirmación de donación -->
+              <div id="dthanks" hidden class="py-6 text-center space-y-4">
+                <div
+                  class="mx-auto flex h-14 w-14 items-center justify-center rounded-[0.80cqw] bg-[#0E5B5D] text-white shadow-lg">
+                  <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                    <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3 id="tyTitle" class="font-display-eden text-2xl font-extrabold text-[#0E5B5D]">¡Gracias!</h3>
+                <p id="tyText" class="text-sm leading-relaxed text-[#4E5861]"></p>
+                <button type="button"
+                  class="liquid-glass-btn liquid-glass-btn--teal px-5 py-2.5 text-sm font-semibold min-h-[42px]"
+                  id="again">
+                  <span data-i18n="donate.again">Hacer otra donación</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- =================================================================
+             SECTION 3.5: Historias / Blog (Crónicas de impacto y esperanza)
+
+             ================================================================= -->
+      <section class="blog-sec causes-canvas w-full py-16 sm:py-24 px-5 sm:px-10" id="blog"
+        aria-label="Últimas historias y crónicas" data-component="BlogSection">
+        <div class="mx-auto max-w-6xl space-y-12">
+          <header class="flex flex-col items-center text-center px-4">
+            <p class="editorial-eyebrow">ÚLTIMAS HISTORIAS</p>
+            <h2 class="editorial-title mt-[1.15cqw]">Crónicas de impacto y esperanza</h2>
+            <p class="editorial-intro mt-[1.2cqw] max-w-2xl">
+              Conoce los logros recientes de nuestros voluntarios, alianzas y familias beneficiadas en Latinoamérica,
+              África y Oriente.
+            </p>
+          </header>
+
+          <!-- Slider de Programas por Región (Panel Modal) -->
+          <div id="mission-slider"
+            class="slider-canvas liquid-glass-card relative w-full aspect-[735/475] rounded-[2rem] overflow-hidden select-none bg-[#0B1D1E]">
+            <img id="mslider-bg-img" src="./img/real/mission-latam.webp"
+              alt="Voluntarios y niños en comunidad de Latinoamérica" draggable="false"
+              class="mslider-bg-layer is-active pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center saturate-[1.24] contrast-[1.06] brightness-[1.04]" />
+            <img id="mslider-bg-img-2" src="./img/real/hero-africa.webp"
+              alt="Estudiantes en comunidad escolar acompañada por misiones en África Occidental" draggable="false"
+              class="mslider-bg-layer is-inactive pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover object-center saturate-[1.24] contrast-[1.06] brightness-[1.04]" />
+
+            <!-- Contrast scrim suave para resaltar el color de la fotografía -->
+            <div id="mslider-contrast-scrim" aria-hidden="true"
+              class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#081A1C]/62 via-[#081A1C]/22 to-transparent">
+            </div>
+
+            <!-- LEFT MISSION SLIDE CONTENT -->
+            <div class="mission-slider-content absolute z-[12] select-text" style="left: 5.034%; top: 18%; width: 44%;">
+              <div
+                class="inline-flex items-center gap-[0.65cqw] rounded-full border border-white/35 bg-[#0E5B5D]/65 px-[1.2cqw] py-[0.42cqw] backdrop-blur-sm shadow-[0_4px_12px_-4px_rgba(0,0,0,0.28)]">
+                <span aria-hidden="true" class="inline-block h-[0.55cqw] w-[0.55cqw] rounded-full bg-[#F0A023]"></span>
+                <span id="mslider-kicker"
+                  class="font-body-eden text-[0.95cqw] font-semibold tracking-[0.04em] text-white">Latinoamérica</span>
+              </div>
+
+              <h2
+                class="mt-[1.45cqw] font-display-eden text-[4.55cqw] font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)]">
+                <span id="mslider-title-1" class="block">Comedores y</span>
+                <span id="mslider-title-2" class="block text-[#9AEAE8]">Ayuda en Terreno</span>
+              </h2>
+
+              <p id="mslider-desc"
+                class="mt-[1.45cqw] max-w-[38cqw] font-body-eden text-[1.42cqw] leading-[1.46] text-white/92 drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+                Acompañamiento comunitario, comedores solidarios y apoyo escolar junto a familias en Chile, Perú,
+                Bolivia y Guatemala.
+              </p>
+
+              <div class="mt-[2.2cqw] flex items-center gap-[1.8cqw]">
+                <button id="mslider-explore-btn" type="button"
+                  class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster gap-[1cqw] lg:!px-[2.2cqw] lg:!py-[0.95cqw] lg:lg:!text-[1.35cqw] font-semibold">
+                  <span id="mslider-cta-text">Ver programa</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="w-[1.35cqw] h-[1.35cqw]" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Caption -->
+            <div class="mission-slider-caption absolute z-[11] flex items-center gap-[0.8cqw]"
+              style="left: 5.034%; bottom: 5.895%;">
+              <span class="h-[1px] w-[2.1cqw] bg-white/65" aria-hidden="true"></span>
+              <span id="mslider-caption"
+                class="font-body-eden text-[1.02cqw] font-medium tracking-[0.02em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">Chile
+                &amp; Perú · Bolivia &amp; Guatemala</span>
+            </div>
+
+            <!-- UPPER-RIGHT CALLOUT + DOTTED LEADER -->
+            <svg viewBox="0 0 735 475" fill="none" aria-hidden="true"
+              class="mission-slider-desktop pointer-events-none absolute inset-0 z-[11] h-full w-full">
+              <circle cx="517" cy="117" r="2.2" fill="#FFFFFF" stroke="#0E5B5D" stroke-width="1" />
+              <path d="M520 116 L536 98 L544 98" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.2"
+                stroke-dasharray="2.5 2.5" />
+            </svg>
+
+            <div class="mission-slider-desktop absolute z-[15]" style="left: 73.741%; top: 17.263%; width: 19.5%;">
+              <button id="mslider-callout-btn" type="button"
+                class="liquid-glass-btn liquid-glass-btn--poster w-full !justify-between !px-[1.15cqw] !py-[0.85cqw]">
+                <span class="flex items-center gap-[0.85cqw] text-left">
+                  <span aria-hidden="true"
+                    class="flex h-[2.4cqw] w-[2.4cqw] shrink-0 items-center justify-center rounded-full border border-[#0E5B5D]/40 bg-white/65 text-[#0E5B5D]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      class="w-[1.2cqw] h-[1.2cqw]">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span class="leading-tight">
+                    <span id="mslider-callout-title"
+                      class="block font-body-eden text-[1.12cqw] font-semibold text-[#111518]">Latinoamérica</span>
+                    <span id="mslider-callout-sub"
+                      class="block font-body-eden text-[0.95cqw] text-[#4E5861]">Comunidades activas</span>
+                  </span>
+                </span>
+                <span aria-hidden="true"
+                  class="flex h-[2.1cqw] w-[2.1cqw] shrink-0 items-center justify-center rounded-full bg-white/75 text-[#0E5B5D]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    class="w-[1.05cqw] h-[1.05cqw]">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- MID-RIGHT 360° RING -->
+            <button id="mslider-360-btn" type="button" aria-label="Siguiente programa regional"
+              class="mission-slider-desktop group absolute z-[15] flex items-center justify-center rounded-full bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+              style="left: 86.395%; top: 46.737%; width: 7.891%; height: 12.211%;">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true"
+                class="h-full w-full transition-transform duration-500 group-hover:rotate-45">
+                <circle cx="40" cy="40" r="35" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" />
+                <path d="M40 5 A 35 35 0 0 1 73.5 50" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M70 46 L73.8 51 L77 45.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <span
+                class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]">
+                <span class="font-display-eden text-[1.55cqw] font-semibold leading-none tabular-nums">360°</span>
+                <span class="mt-[0.22cqw] font-body-eden text-[0.74cqw] text-white/90">En Terreno</span>
+              </span>
+            </button>
+
+            <!-- BOTTOM-RIGHT SLIDER SWITCHER CARD -->
+            <div role="region" aria-label="Controles de programas por región"
+              class="mission-slider-controls absolute z-[16] flex items-center gap-[1.1cqw] rounded-[1.5cqw] border border-white/28 bg-[#0E282A]/78 p-[0.85cqw] text-white shadow-[0_18px_36px_-10px_rgba(0,0,0,0.45)] backdrop-blur-md"
+              style="right: 1.497%; bottom: 7.579%; width: 22%;">
+              <img id="mslider-card-thumb" src="./img/real/mission-latam.webp" alt="Comedores y Ayuda en Terreno"
+                class="h-[5.4cqw] w-[6.6cqw] shrink-0 rounded-[0.9cqw] object-cover border border-white/25" />
+              <div class="min-w-0 flex-1 pr-[0.3cqw]">
+                <div class="flex items-center justify-between gap-1">
+                  <span id="mslider-card-title"
+                    class="truncate font-body-eden text-[1.15cqw] font-semibold leading-tight text-white">Latinoamérica</span>
+                  <span id="mslider-card-index"
+                    class="font-body-eden text-[0.88cqw] text-[#F0A023] tabular-nums shrink-0">01/03</span>
+                </div>
+                <p id="mslider-card-sub"
+                  class="mt-[0.3cqw] line-clamp-2 font-body-eden text-[0.88cqw] leading-[1.3] text-white/80">
+                  Ayuda en terreno
+                </p>
+                <div class="mt-[0.55cqw] flex items-center justify-between gap-2">
+                  <div class="h-[0.22cqw] flex-1 overflow-hidden rounded-full bg-white/22">
+                    <div id="mslider-progress-bar" class="h-full rounded-full bg-[#F0A023] transition-all duration-300"
+                      style="width: 33.333%"></div>
+                  </div>
+                  <div class="flex items-center gap-[0.45cqw] shrink-0">
+                    <button id="mslider-prev-btn" type="button" aria-label="Programa anterior"
+                      class="inline-flex h-[1.8cqw] w-[1.8cqw] items-center justify-center rounded-[0.80cqw] border border-white/30 bg-white/12 text-white hover:bg-white/28 transition-colors cursor-pointer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="w-[0.95cqw] h-[0.95cqw]">
+                        <path d="m12 19-7-7 7-7" />
+                        <path d="M19 12H5" />
+                      </svg>
+                    </button>
+                    <button id="mslider-next-btn" type="button" aria-label="Siguiente programa"
+                      class="inline-flex h-[1.8cqw] w-[1.8cqw] items-center justify-center rounded-[0.80cqw] border border-white/40 bg-white/22 text-white hover:bg-[#F0A023] hover:text-[#111518] transition-colors cursor-pointer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="w-[0.95cqw] h-[0.95cqw]">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsección 1: Misiones en Terreno -->
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#147477]">En terreno</span>
+                <h3 class="font-display-eden text-2xl sm:text-3xl font-bold text-[#0C1824]">Crónicas de Misiones</h3>
+              </div>
+              <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                <div class="min-w-[136px]">
+                  <select id="blog-missions-year" data-year-select="blog-missions-track"
+                    aria-label="Seleccionar año de crónicas de misiones"
+                    class="liquid-glass-select w-full rounded-xl px-3 py-2 text-xs font-semibold text-[#0C1824]">
+                  </select>
+                </div>
+                <button type="button" data-carousel-prev="blog-missions-track"
+                  aria-label="Historia anterior de misiones" class="liquid-glass-btn carousel-arrow-btn ml-auto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" data-carousel-next="blog-missions-track"
+                  aria-label="Siguiente historia de misiones"
+                  class="liquid-glass-btn liquid-glass-btn--teal carousel-arrow-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-track" id="blog-missions-track">
+              <!-- Post 1 -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden">
+                  <img src="./img/real/program-edu-latam.webp" alt="Liderazgo juvenil en Latinoamérica" loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
+                    Latinoamérica
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-01-08" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">8 de
+                    enero, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    Programa de liderazgo juvenil inspira a una nueva generación
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Cuarenta jóvenes de cinco comunas lanzaron bibliotecas y huertos comunitarios propios.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b1"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 2 -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden">
+                  <img src="./img/real/africa-mali-food.webp" alt="Comedores y nutrición comunitaria en África"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--crimson absolute left-3.5 top-3.5">
+                    África
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-02-22" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">22
+                    de
+                    febrero, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    Comedores solidarios: 12.000 raciones servidas este trimestre
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Gracias a 150 voluntarios y agricultores locales aseguramos alimentación escolar continua.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b2"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 3 -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden">
+                  <img src="./img/real/oriente-yemen-clinic.webp" alt="Alianzas médicas en Oriente" loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--gold absolute left-3.5 top-3.5">
+                    Oriente
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-03-15" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">15
+                    de
+                    marzo, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    Iglesias locales que multiplican el Evangelio en zonas rurales
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Nuevos obreros capacitados nos permitirán discipular a 3.000 familias adicionales este año.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b3"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Subsección 2: Noticias del Ministerio Adelphos -->
+          <div class="space-y-5 pt-4 border-t border-[#0E5B5D]/12">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#B3322D]">Ministerio Adelphos</span>
+                <h3 class="font-display-eden text-2xl sm:text-3xl font-bold text-[#0C1824]">Noticias del Ministerio
+                  Adelphos</h3>
+              </div>
+              <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                <div class="min-w-[136px]">
+                  <select id="blog-ministry-year" data-year-select="blog-ministry-track"
+                    aria-label="Seleccionar año de noticias del ministerio"
+                    class="liquid-glass-select w-full rounded-xl px-3 py-2 text-xs font-semibold text-[#0C1824]">
+                  </select>
+                </div>
+                <button type="button" data-carousel-prev="blog-ministry-track"
+                  aria-label="Noticia anterior del ministerio" class="liquid-glass-btn carousel-arrow-btn ml-auto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" data-carousel-next="blog-ministry-track"
+                  aria-label="Siguiente noticia del ministerio"
+                  class="liquid-glass-btn liquid-glass-btn--teal carousel-arrow-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-track" id="blog-ministry-track">
+              <!-- Noticia 1: OCC CHILE -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
+                  <img src="https://static.wixstatic.com/media/258bd6_2e836543f99f4ff29e7bfa94e59c55ac~mv2.jpg"
+                    onerror="this.src='./img/real/mission-latam.webp'" alt="OCC Chile — Diez años de ministerio"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
+                    Ministerio
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Nuestros Programas</span>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    OCC CHILE
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Celebrando diez años de ministerio de OCC Chile. Agradecidos al Señor de ser parte del ministerio
+                    que realizan con los niños de Chile y el mundo.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="n1"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer noticia completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Noticia 2: MISIONES -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
+                  <img src="https://static.wixstatic.com/media/258bd6_84a002c3543c46fbb26258ee924ad2b5~mv2.jpg"
+                    onerror="this.src='./img/slider1.webp'" alt="Desayuno misionero en la oficina de Adelphos"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--crimson absolute left-3.5 top-3.5">
+                    Oficina Adelphos
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Encuentro Misionero</span>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    MISIONES
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Desayuno misionero en la oficina de Adelphos junto a pastores, voluntarios y colaboradores para
+                    compartir testimonios y coordinar próximos envíos.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="n2"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer noticia completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Noticia 3: ALCANCE COMUNITARIO -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
+                  <img src="https://static.wixstatic.com/media/11062b_2fc1b2b79d304d32ac577331184ba183~mv2.jpg"
+                    onerror="this.src='./img/real/mission-oriente.webp'" alt="Alcance comunitario Adelphos"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--gold absolute left-3.5 top-3.5">
+                    Comunidad
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Marcamos la
+                    diferencia</span>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    ALCANCE COMUNITARIO
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Ayudamos a quienes más lo necesitan mediante entrega de alimentos, acompañamiento familiar y
+                    jornadas solidarias que transforman barrios y comunidades.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="n3"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer noticia completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+             SECTION 3: Decoded Photo Gallery Carousel
+
+             ================================================================= -->
+      <section id="gallery-section" aria-label="Section 3: Decoded photo gallery carousel"
+        data-component="DecodedGallerySection" class="relative z-10 scroll-mt-0 w-full">
+        <div id="gallery-section-canvas"
+          class="gallery-canvas relative w-full aspect-[800/751] overflow-hidden select-none">
+          <header class="absolute inset-x-0 top-[10.8%] z-20 flex flex-col items-center text-center px-[8%]">
+            <p data-i18n="gallery.eyebrow"
+              class="font-body-eden text-[1.18cqw] font-semibold uppercase tracking-[0.14em] text-[#147477]">GALERÍA</p>
+            <h2 data-i18n="gallery.title"
+              class="font-display-eden mt-[1.15cqw] text-[3.85cqw] font-bold leading-[1.08] tracking-[-0.025em] text-[#0C1824]">
+              Diario Visual</h2>
+            <p data-i18n="gallery.intro"
+              class="font-body-eden mt-[1.2cqw] max-w-[46cqw] text-[1.48cqw] leading-[1.46] text-[#4E5861]">
+              Explora el mundo a través de nuestra lente: aventuras y misiones en fotografías y videos
+            </p>
+          </header>
+
+          <div role="group" aria-label="Filtros de región de la galería"
+            class="absolute inset-x-0 top-[28.2%] z-30 flex items-center justify-center gap-[1.15cqw] px-[4%]">
+            <button type="button" data-region-tab="all" aria-pressed="true"
+              class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em]"><span
+                data-i18n="gallery.tab.all">Todo
+                el mundo</span></button>
+            <button type="button" data-region-tab="latam" aria-pressed="false"
+              class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
+                data-i18n="gallery.tab.latam">Latinoamérica</span></button>
+            <button type="button" data-region-tab="africa" aria-pressed="false"
+              class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
+                data-i18n="gallery.tab.africa">África</span></button>
+            <button type="button" data-region-tab="orient" aria-pressed="false"
+              class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
+                data-i18n="gallery.tab.orient">Oriente</span></button>
+            <button id="gallery-ver-mas-btn" type="button"
+              class="liquid-glass-btn liquid-glass-btn--gold liquid-glass-btn--poster px-[2.2cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] gap-[0.6cqw]">
+              <span data-i18n="gallery.more">Ver Más</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                class="w-[1.35cqw] h-[1.35cqw]">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="gallery-carousel-stage" role="region" aria-roledescription="carrusel"
+            aria-label="Carrusel fotográfico" tabindex="0" class="absolute inset-0 z-10 focus:outline-none"></div>
+
+          <div class="absolute inset-x-0 top-[84.4%] z-30 flex flex-col items-center gap-[1.35cqw]">
+            <div class="flex items-center justify-center gap-[1.15cqw]">
+              <button id="gallery-prev-btn" type="button" aria-label="Foto anterior"
+                class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-[4.15cqw] h-[4.15cqw] !text-[#182634]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  class="w-[1.65cqw] h-[1.65cqw]">
+                  <path d="m12 19-7-7 7-7" />
+                  <path d="M19 12H5" />
+                </svg>
+              </button>
+              <button id="gallery-next-btn" type="button" aria-label="Foto siguiente"
+                class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-[4.15cqw] h-[4.15cqw] !text-[#182634]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  class="w-[1.65cqw] h-[1.65cqw]">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <p aria-live="polite" class="font-body-eden flex items-center gap-[0.9cqw] text-[1.18cqw] text-[#5B6776]">
+              <span id="gallery-caption-title" class="font-semibold text-[#0E5B5D]"></span>
+              <span aria-hidden="true" class="text-[#C2BCB0]">·</span>
+              <span id="gallery-caption-location"></span>
+              <span aria-hidden="true" class="text-[#C2BCB0]">·</span>
+              <span id="gallery-caption-counter" class="tabular-nums font-medium text-[#B3322D]"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+      <!-- =================================================================
+             SECTION 3.6: Testimonios (Voces reales)
+
+             ================================================================= -->
+      <section
+        class="testi-sec causes-canvas w-full bg-gradient-to-b from-[#EBF3F3] via-[#F2F7F7] to-[#f8f7f2] border-t border-[#0E5B5D]/10 py-16 sm:py-24 px-5 sm:px-10"
+        id="testimonios" aria-label="Testimonios y voces reales" data-component="TestimonialsSection">
+        <div class="mx-auto max-w-6xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Contenido de testimonios -->
+            <div class="lg:col-span-12 mx-auto w-full max-w-4xl space-y-6">
+              <div class="text-center">
+                <p class="editorial-eyebrow">VOCES REALES</p>
+                <h2 class="editorial-title mt-2">Lo que dicen quienes caminan con nosotros</h2>
+              </div>
+
+              <div class="liquid-glass-card relative overflow-hidden rounded-3xl p-6 sm:p-8" id="tbox">
+                <!-- Testimonio 1 -->
+                <div class="tq is-active" data-testi-slide="0">
+                  <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#0E5B5D]/12">
+                    <div class="flex items-center gap-3.5">
+                      <img src="./img/testimonial-elena-new.webp" alt="Elena Pérez" loading="lazy"
+                        class="h-13 w-13 rounded-full object-cover ring-2 ring-[#1E989B]/35" />
+                      <div>
+                        <h3 class="font-display-eden text-lg font-bold text-[#0C1824]">Elena Pérez</h3>
+                        <p class="text-xs font-medium text-[#5B6776]">Coordinadora de voluntarios · Santiago</p>
+                      </div>
+                    </div>
+                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                  </div>
+                  <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
+                    “Trabajar con Adelphos ha sido profundamente transformador. Ver cómo una comunidad en el altiplano o
+                    en África accede por primera vez a agua limpia y escuelas dignas confirma que la compasión
+                    organizada cambia destinos.”
+                  </blockquote>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="tq hidden" data-testi-slide="1">
+                  <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#0E5B5D]/12">
+                    <div class="flex items-center gap-3.5">
+                      <img src="./img/testimonial-martin.webp" alt="Martín Rojas" loading="lazy"
+                        class="h-13 w-13 rounded-full object-cover ring-2 ring-[#1E989B]/35" />
+                      <div>
+                        <h3 class="font-display-eden text-lg font-bold text-[#0C1824]">Martín Rojas</h3>
+                        <p class="text-xs font-medium text-[#5B6776]">Donante mensual · Valparaíso</p>
+                      </div>
+                    </div>
+                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                  </div>
+                  <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
+                    “Cada mes recibo un reporte claro de cómo se utilizó mi aporte. Esa transparencia es lo que me hizo
+                    comprometerme a largo plazo. Sé exactamente a cuántas familias ayudamos juntos.”
+                  </blockquote>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="tq hidden" data-testi-slide="2">
+                  <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#0E5B5D]/12">
+                    <div class="flex items-center gap-3.5">
+                      <img src="./img/testimonial-carla.webp" alt="Carla Soto" loading="lazy"
+                        class="h-13 w-13 rounded-full object-cover ring-2 ring-[#1E989B]/35" />
+                      <div>
+                        <h3 class="font-display-eden text-lg font-bold text-[#0C1824]">Carla Soto</h3>
+                        <p class="text-xs font-medium text-[#5B6776]">Egresada del programa de empleo</p>
+                      </div>
+                    </div>
+                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                  </div>
+                  <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
+                    “Participé en el taller de gastronomía y emprendimiento, y hoy lidero mi propio negocio familiar. No
+                    solo me capacitaron: me acompañaron con respeto hasta lograr independencia.”
+                  </blockquote>
+                </div>
+
+                <!-- Controles del carrusel de testimonios -->
+                <div class="mt-6 flex items-center justify-between gap-4 pt-4 border-t border-[#0E5B5D]/10">
+                  <div class="flex items-center gap-2" id="tdots" role="tablist" aria-label="Selector de testimonios">
+                    <button type="button" data-testi-dot="0" aria-label="Testimonio 1" aria-selected="true"
+                      class="h-2.5 w-8 rounded-full bg-[#0E5B5D] transition-all duration-300 cursor-pointer border-0"></button>
+                    <button type="button" data-testi-dot="1" aria-label="Testimonio 2" aria-selected="false"
+                      class="h-2.5 w-2.5 rounded-full bg-[#0E5B5D]/25 hover:bg-[#0E5B5D]/50 transition-all duration-300 cursor-pointer border-0"></button>
+                    <button type="button" data-testi-dot="2" aria-label="Testimonio 3" aria-selected="false"
+                      class="h-2.5 w-2.5 rounded-full bg-[#0E5B5D]/25 hover:bg-[#0E5B5D]/50 transition-all duration-300 cursor-pointer border-0"></button>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button id="testi-prev-btn" type="button" aria-label="Testimonio anterior"
+                      class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-9 h-9 !text-[#0E5B5D]">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                        <path d="M19 12H5" />
+                        <path d="m12 19-7-7 7-7" />
+                      </svg>
+                    </button>
+                    <button id="testi-next-btn" type="button" aria-label="Testimonio siguiente"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster !p-0 w-9 h-9">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+             SECTION 3.65: Preguntas Frecuentes (FAQ)
+             ================================================================= -->
+      <section id="faq" aria-label="Preguntas frecuentes"
+        class="w-full border-t border-[#0E5B5D]/10 py-16 sm:py-24 px-5 sm:px-10">
+        <div class="mx-auto max-w-4xl space-y-10">
+          <header class="flex flex-col items-center text-center px-4">
+            <p class="editorial-eyebrow">PREGUNTAS FRECUENTES</p>
+            <h2 class="editorial-title mt-[1.15cqw]">Resolvemos tus dudas sobre <em
+                class="font-serif-italic font-normal text-[#0E5B5D]">nuestras misiones</em></h2>
+          </header>
+
+          <div class="space-y-4" id="faqAccordion">
+            <article class="liquid-glass-card rounded-2xl overflow-hidden">
+              <button type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                aria-expanded="true" aria-controls="faq-panel-1">
+                <span class="font-display-eden text-base sm:text-lg font-bold text-[#0C1824]">
+                  ¿PUEDO ORGANIZAR UN EVENTO DE RECAUDACIÓN DE FONDOS EN MI CASA?
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  class="faq-chevron w-5 h-5 shrink-0 text-[#0E5B5D] transition-transform duration-200"
+                  aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-1" class="faq-panel px-6 pb-5 text-sm leading-relaxed text-[#4E5861]">
+                ¡Sí! Puedes organizar un desayuno solidario, cena comunitaria o campaña entre amigos y familia.
+                Escríbenos desde la sección de contacto y te entregamos material informativo, fotos de terreno y
+                acompañamiento oficial de Adelphos.
+              </div>
+            </article>
+
+            <article class="liquid-glass-card rounded-2xl overflow-hidden">
+              <button type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                aria-expanded="false" aria-controls="faq-panel-2">
+                <span class="font-display-eden text-base sm:text-lg font-bold text-[#0C1824]">
+                  ¿LA ORGANIZACIÓN ES TRANSPARENTE?
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  class="faq-chevron w-5 h-5 shrink-0 text-[#0E5B5D] transition-transform duration-200"
+                  aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-2" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-[#4E5861]">
+                Sí. Adelphos ONG Misionera opera con trazabilidad verificada en cada proyecto, publicando reportes
+                periódicos de avance, rendiciones de fondos y testimonios directos desde Latinoamérica, África y Medio
+                Oriente.
+              </div>
+            </article>
+
+            <article class="liquid-glass-card rounded-2xl overflow-hidden">
+              <button type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                aria-expanded="false" aria-controls="faq-panel-3">
+                <span class="font-display-eden text-base sm:text-lg font-bold text-[#0C1824]">
+                  ¿QUÉ PORCENTAJE DE MI DONACIÓN APOYA DIRECTAMENTE LA CAUSA?
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  class="faq-chevron w-5 h-5 shrink-0 text-[#0E5B5D] transition-transform duration-200"
+                  aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-3" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-[#4E5861]">
+                El 100% de tu aporte destinado a una causa específica se canaliza directamente a insumos, logística en
+                terreno y programas comunitarios de la misión seleccionada, sin intermediarios.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      <!-- =================================================================
+             SECTION 3.7: Contacto Directo
+
+             ================================================================= -->
+      <section class="contacto causes-canvas w-full py-16 sm:py-24 px-5 sm:px-10" id="contacto-form"
+        aria-label="Contacto directo" data-component="ContactSection">
+        <div class="mx-auto max-w-6xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Columna izquierda: Info de contacto -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <p class="editorial-eyebrow">CONTACTO DIRECTO</p>
+                <h2 class="editorial-title mt-2">
+                  Hablemos de cómo <em class="font-serif-italic font-normal text-[#0E5B5D]">ayudar juntos</em>
+                </h2>
+                <p class="editorial-paragraph mt-4">
+                  Escríbenos si quieres sumarte como voluntario, proponer una alianza institucional, donar o conocer más
+                  de nuestros proyectos. Respondemos en menos de 48 horas.
+                </p>
+              </div>
+
+              <div class="space-y-3.5">
+                <a href="https://wa.me/56223456789" target="_blank" rel="noopener noreferrer"
+                  class="liquid-glass-card flex items-center gap-4 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.80cqw] bg-[#0E5B5D]/12 text-[#0E5B5D]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"
+                      aria-hidden="true">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small
+                      class="block text-[11px] font-semibold uppercase tracking-wider text-[#5B6776]">Teléfono</small>
+                    <strong class="font-display-eden text-base font-bold text-[#0C1824]">+56 2 2345 6789</strong>
+                  </div>
+                </a>
+
+                <a href="mailto:hola@fundacionadelphos.org"
+                  class="liquid-glass-card flex items-center gap-4 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.80cqw] bg-[#B3322D]/12 text-[#B3322D]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"
+                      aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small class="block text-[11px] font-semibold uppercase tracking-wider text-[#5B6776]">Correo
+                      electrónico</small>
+                    <strong
+                      class="font-display-eden text-base font-bold text-[#0C1824]">hola@fundacionadelphos.org</strong>
+                  </div>
+                </a>
+
+                <div class="liquid-glass-card flex items-center gap-4 rounded-2xl p-4">
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.80cqw] bg-[#F0A023]/18 text-[#9A6300]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"
+                      aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small class="block text-[11px] font-semibold uppercase tracking-wider text-[#5B6776]">Oficina
+                      central</small>
+                    <strong class="font-display-eden text-base font-bold text-[#0C1824]">Naciones Unidas 49, San
+                      Joaquín, La Florida, Santiago, Chile</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Formulario glassmorphism -->
+            <form class="liquid-glass-card lg:col-span-7 rounded-3xl p-6 sm:p-8 space-y-5" id="contactForm" novalidate>
+              <div>
+                <h3 class="font-display-eden text-2xl font-bold text-[#0C1824]">Envíanos un mensaje</h3>
+                <p class="mt-1 text-sm text-[#4E5861]">Completa tus datos y nuestro equipo se pondrá en contacto
+                  contigo.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#2C3A47]">
+                  <span>Nombre completo</span>
+                  <input id="cname" type="text" placeholder="Ej. Camila Morales" autocomplete="name"
+                    class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0C1824] placeholder:text-[#7E8791]" />
+                </label>
+
+                <label class="block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#2C3A47]">
+                  <span>Correo electrónico</span>
+                  <input id="cemail" type="email" placeholder="nombre@dominio.com" autocomplete="email"
+                    class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0C1824] placeholder:text-[#7E8791]" />
+                </label>
+
+                <label class="block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#2C3A47]">
+                  <span>Teléfono</span>
+                  <input id="cphone" type="tel" placeholder="+56 9 1234 5678" autocomplete="tel"
+                    class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0C1824] placeholder:text-[#7E8791]" />
+                </label>
+
+                <label class="block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#2C3A47]">
+                  <span>Motivo de contacto</span>
+                  <select id="csubject"
+                    class="liquid-glass-select w-full rounded-xl px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0C1824]">
+                    <option value="">Selecciona un motivo</option>
+                    <option>Quiero ser voluntario</option>
+                    <option>Quiero donar</option>
+                    <option>Alianzas y empresas</option>
+                    <option>Prensa y difusión</option>
+                    <option>Otro</option>
+                  </select>
+                </label>
+
+                <label
+                  class="sm:col-span-2 block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#2C3A47]">
+                  <span>Mensaje</span>
+                  <textarea id="cmsg" rows="4" placeholder="Cuéntanos en qué podemos colaborar..."
+                    class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0C1824] placeholder:text-[#7E8791] resize-y"></textarea>
+                </label>
+              </div>
+
+              <button type="submit"
+                class="liquid-glass-btn liquid-glass-btn--crimson-gold w-full py-3 px-6 text-sm font-semibold gap-2 min-h-[46px]">
+                <span>Enviar mensaje</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
+                  aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+              <p class="min-h-[1.25rem] text-xs font-semibold" id="contactMsg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      <!-- Modal lector de crónica del Blog -->
+      <div id="blog-reader-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
+        <div class="liquid-glass-card relative w-full max-w-2xl overflow-hidden rounded-3xl p-6 sm:p-8 text-[#0C1824]">
+          <button type="button" data-close-blog-modal aria-label="Cerrar crónica"
+            class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/75 text-[#0C1824] hover:bg-white transition-colors cursor-pointer border-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#147477]">
+              <span id="blog-modal-region" class="rounded-[0.80cqw] bg-[#0E5B5D] px-2.5 py-1 text-white"></span>
+              <time id="blog-modal-date"></time>
+            </div>
+            <h3 id="blog-modal-title"
+              class="font-display-eden text-2xl sm:text-3xl font-bold leading-tight text-[#0C1824]"></h3>
+            <div class="overflow-hidden rounded-2xl">
+              <img id="blog-modal-img" src="" alt="" class="max-h-60 w-full object-cover" />
+            </div>
+            <p id="blog-modal-body" class="editorial-paragraph text-[#2C3A47]"></p>
+            <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+              <button type="button" data-close-blog-modal
+                class="liquid-glass-btn liquid-glass-btn--poster px-4 py-2 text-xs font-semibold !text-[#2C3A47]">
+                Cerrar
+              </button>
+              <a href="#donar" data-close-blog-modal
+                class="liquid-glass-btn liquid-glass-btn--crimson-gold px-5 py-2 text-xs font-semibold gap-1.5">
+                <span>Apoyar esta misión</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="footer-section" aria-label="Section 4: Decoded footer layout" data-component="DecodedFooterSection"
+        class="scroll-mt-0 w-full">
+        <div class="w-full">
+          <div class="footer-showcase-canvas relative w-full overflow-hidden select-none">
+            <!-- PART A: UPPER EDITORIAL SHOWCASE (Mapa África + Liberia + Familia Misionera + Continentes) -->
+            <div class="prefooter-showcase relative w-full aspect-[733/740] overflow-hidden">
+              <!-- Mapa de África en colores Adelphos al lado izquierdo, equilibrado verticalmente -->
+              <div class="prefooter-map pointer-events-none absolute z-[1]"
+                style="left: 28%; top: 44%; width: 34%; transform: translate(-50%, -50%);">
+                <div class="relative w-full">
+                  <img src="./img/africa-map-adelphos.webp" alt="Mapa de África — presencia misionera Adelphos"
+                    draggable="false" loading="lazy" class="block h-auto w-full opacity-[0.28] select-none" />
+                  <!-- Pin identificador de Liberia (costa oeste de África) -->
+                  <div class="absolute z-[4] flex items-center gap-[0.55cqw]"
+                    style="left: 14.5%; top: 42%; transform: translate(-18%, -50%);">
+                    <span class="relative flex h-[1.35cqw] w-[1.35cqw] shrink-0 items-center justify-center">
+                      <span
+                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B3322D] opacity-65"></span>
+                      <span
+                        class="relative inline-flex h-[0.95cqw] w-[0.95cqw] rounded-full border-[0.18cqw] border-white bg-[#B3322D] shadow-[0_2px_8px_rgba(179,50,45,0.6)]"></span>
+                    </span>
+                    <span
+                      class="rounded-full border border-[#0E5B5D]/25 bg-white/92 px-[0.95cqw] py-[0.28cqw] font-body-eden text-[1.05cqw] font-bold tracking-[0.04em] text-[#0E5B5D] shadow-[0_6px_16px_-4px_rgba(14,91,93,0.28)] backdrop-blur-md whitespace-nowrap">
+                      Liberia
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Foto de la familia misionera sin fondo (+25% más grande, equilibrada verticalmente) -->
+              <img src="./img/back_prefooter_nobg.webp" width="1161" height="870" alt="Familia misionera Adelphos"
+                draggable="false" loading="lazy" class="prefooter-family pointer-events-none absolute z-[3] h-auto object-contain"
+                style="left: 63%; top: 44%; width: 84%; transform: translate(-50%, -50%);" />
+
+              <!-- Nombre + Ubicación + Botones horizontales por continente en la parte inferior -->
+              <div class="absolute z-[12] flex flex-col items-center text-center select-text"
+                style="left: 5.5%; right: 5.5%; bottom: 4%;">
+                <h2 id="footer-missionary-names"
+                  class="font-display-eden text-[3.1cqw] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#0E5B5D]">
+                  Samuel &amp; Grace Mensah
+                </h2>
+                <p id="footer-missionary-location"
+                  class="mt-[0.35cqw] mb-[1.35cqw] inline-flex items-center justify-center gap-[0.45cqw] font-body-eden text-[1.22cqw] font-semibold text-[#147477]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    class="w-[1.2cqw] h-[1.2cqw] text-[#B3322D]" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Monrovia, Liberia · África</span>
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-[1.3cqw]" role="tablist"
+                  aria-label="Seleccionar continente de misioneros">
+                  <button type="button" data-continent-id="africa" aria-pressed="true"
+                    class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster liquid-glass-btn--active lg:!py-[0.85cqw] lg:!px-[2.2cqw] lg:!text-[1.48cqw] font-semibold justify-center">
+                    <span>África</span>
+                  </button>
+                  <button type="button" data-continent-id="latam" aria-pressed="false"
+                    class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster lg:!py-[0.85cqw] lg:!px-[2.2cqw] lg:!text-[1.48cqw] font-semibold justify-center">
+                    <span>Latinoamérica</span>
+                  </button>
+                  <button type="button" data-continent-id="oriente" aria-pressed="false"
+                    class="liquid-glass-btn liquid-glass-btn--teal-bright liquid-glass-btn--poster lg:!py-[0.85cqw] lg:!px-[2.2cqw] lg:!text-[1.48cqw] font-semibold justify-center">
+                    <span>Oriente</span>
+                  </button>
+                </div>
+                <p id="footer-trait-caption"
+                  class="mt-[0.9cqw] text-center text-[1.15cqw] leading-[1.35] text-[#0E5B5D] font-medium">
+                  Presencia activa en Liberia, Kenia, Ghana y África Occidental.
+                </p>
+              </div>
+            </div>
+
+            <!-- =================================================================
+                   SECTION 3.8: Newsletter / Comunidad en una sola línea (Bento Highlight)
+
+                   ================================================================= -->
+            <section class="w-full py-10 sm:py-12 px-5 sm:px-10 select-text" id="boletin"
+              aria-label="Boletín mensual y comunidad" data-component="NewsletterStrip">
+              <div class="mx-auto max-w-6xl">
+                <aside
+                  class="bento-highlight liquid-glass-card relative overflow-hidden rounded-3xl px-5 py-4 sm:px-7 sm:py-5">
+                  <!-- Fila única horizontal (una sola línea en desktop) -->
+                  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-5">
+                    <!-- Copy compacto -->
+                    <div class="min-w-0 lg:max-w-[320px]">
+                      <h3 class="font-display-eden text-base sm:text-lg font-bold leading-tight text-[#0C1824]">
+                        Un futuro mejor empieza contigo.
+                      </h3>
+                      <p class="mt-0.5 text-xs leading-snug text-[#4E5861]">
+                        Historias reales y reportes trimestrales desde LatAm, África y Oriente.
+                      </p>
+                    </div>
+
+                    <!-- Comunidad (+8.400 lectores) -->
+                    <div class="flex items-center gap-3 shrink-0">
+                      <div class="flex -space-x-2.5">
+                        <img src="./img/ivan_color_cuadrado.webp" alt="Suscriptor" loading="lazy"
+                          class="h-8 w-8 rounded-full object-cover ring-2 ring-[#f8f7f2]" />
+                        <img src="./img/patricio_color_cuadrado.webp" alt="Suscriptor" loading="lazy"
+                          class="h-8 w-8 rounded-full object-cover ring-2 ring-[#f8f7f2]" />
+                        <img src="./img/shawn_color_cuadrado.webp" alt="Suscriptor" loading="lazy"
+                          class="h-8 w-8 rounded-full object-cover ring-2 ring-[#f8f7f2]" />
+                      </div>
+                      <p class="text-xs leading-tight text-[#2C3A47] whitespace-nowrap">
+                        <strong class="font-bold text-[#0E5B5D]">+8.400 lectores</strong><br class="hidden sm:inline" />
+                        <span class="text-[#5B6776]"> boletín mensual</span>
+                      </p>
+                    </div>
+
+                    <!-- Formulario inline -->
+                    <div class="flex flex-col shrink-0 lg:w-[340px]">
+                      <form class="flex items-center gap-2" id="bentoSubForm" novalidate>
+                        <input id="bentoEmail" type="email" placeholder="tu@correo.com"
+                          aria-label="Tu correo electrónico"
+                          class="liquid-glass-input min-w-0 flex-1 rounded-xl px-3.5 py-2 text-sm text-[#0C1824] placeholder:text-[#7E8791]" />
+                        <button type="submit"
+                          class="liquid-glass-btn liquid-glass-btn--teal px-4 py-2 text-xs sm:text-sm font-semibold gap-1.5 shrink-0 whitespace-nowrap">
+                          <span>Suscribirme</span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="w-3.5 h-3.5" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                          </svg>
+                        </button>
+                      </form>
+                      <p class="mt-0.5 text-[11px] font-semibold empty:hidden" id="bentoSubMsg" role="status"></p>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <!-- PART B: LOWER FULL-WIDTH FOOTER -->
+            <footer aria-label="Project footer"
+              class="relative w-full min-h-[56.48cqw] overflow-hidden text-white flex flex-col justify-between"
+              style="background: linear-gradient(180deg, #0E5B5D 0%, #0C5254 68%, #0A4648 100%);">
+              <div class="relative z-[5] px-[4.6cqw] pt-[3.9cqw]">
+                <div class="grid grid-cols-5 gap-[1.8cqw]">
+                  <div class="min-w-0">
+                    <h3 data-i18n="footer.col.1"
+                      class="font-display-eden text-[1.68cqw] font-semibold tracking-[-0.01em] text-white mb-[1.15cqw]">
+                      Organización</h3>
+                    <ul class="space-y-[0.42cqw]">
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#header-slider"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Inicio</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#testimonios"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Testimonios</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#faq"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Preguntas
+                          frecuentes</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#contacto-form"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Contacto</button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 data-i18n="footer.col.2"
+                      class="font-display-eden text-[1.68cqw] font-semibold tracking-[-0.01em] text-white mb-[1.15cqw]">
+                      Misiones</h3>
+                    <ul class="space-y-[0.42cqw]">
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#causas"
+                          data-footer-region="all"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Causas
+                          2026</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#causas"
+                          data-footer-region="latam"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Latinoamérica</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#causas"
+                          data-footer-region="africa"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">África</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#causas"
+                          data-footer-region="oriente"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Oriente</button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 data-i18n="footer.col.3"
+                      class="font-display-eden text-[1.68cqw] font-semibold tracking-[-0.01em] text-white mb-[1.15cqw]">
+                      Historias</h3>
+                    <ul class="space-y-[0.42cqw]">
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#blog"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Crónicas
+                          de Misiones</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#blog-ministry-track"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Ministerio
+                          Adelphos</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#gallery-section"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Diario
+                          Visual</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#boletin"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Boletín
+                          mensual</button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 data-i18n="footer.col.4"
+                      class="font-display-eden text-[1.68cqw] font-semibold tracking-[-0.01em] text-white mb-[1.15cqw]">
+                      Participa</h3>
+                    <ul class="space-y-[0.42cqw]">
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#donar"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Donar
+                          ahora</button>
+                      </li>
+                      <li><button type="button" data-footer-action="enquiry" data-footer-label="Voluntariado"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Voluntariado</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#faq"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Transparencia</button>
+                      </li>
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#mission-slider"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">Programas
+                          en terreno</button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 data-i18n="footer.col.5"
+                      class="font-display-eden text-[1.68cqw] font-semibold tracking-[-0.01em] text-white mb-[1.15cqw]">
+                      Contacto</h3>
+                    <ul class="space-y-[0.42cqw]">
+                      <li><button type="button" data-footer-action="scroll" data-footer-target="#contacto-form"
+                          class="text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors cursor-pointer bg-transparent border-0 p-0">contacto@adelphos.cl</button>
+                      </li>
+                      <li><a href="https://wa.me/56223456789" target="_blank" rel="noopener noreferrer"
+                          class="inline-block text-left font-body-eden text-[1.3cqw] leading-[1.35] text-white/85 hover:text-[#F0A023] transition-colors">WhatsApp
+                          +56 2 2345 6789</a></li>
+                      <li class="font-body-eden text-[1.22cqw] leading-[1.35] text-white/75">Naciones Unidas 49, San
+                        Joaquín, La Florida, Santiago, Chile</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="mt-[2.3cqw] border-t border-white/22"></div>
+
+                <div class="mt-[2.1cqw] flex items-center justify-between gap-[3cqw]">
+                  <p
+                    class="max-w-[54cqw] text-left font-body-eden text-[1.28cqw] leading-[1.45] text-white/90 select-text">
+                    Desde el 2000, Adelphos es una ONG misionera bautista dedicada a las misiones en el mundo. Guiados
+                    por el apoyo, el empoderamiento y el progreso, servimos a cada comunidad demostrando que una acción
+                    vale más que mil palabras.
+                  </p>
+                  <div class="flex items-center gap-[1.05cqw] pt-[0.2cqw] shrink-0">
+                    <button type="button" data-social-name="LinkedIn" aria-label="Follow on LinkedIn"
+                      class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.15cqw] lg:!h-[3.15cqw] !min-h-0">
+                      <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.55cqw] h-[1.55cqw]">
+                        <path
+                          d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                      </svg>
+                    </button>
+                    <button type="button" data-social-name="X" aria-label="Follow on X"
+                      class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.15cqw] lg:!h-[3.15cqw] !min-h-0">
+                      <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.55cqw] h-[1.55cqw]">
+                        <path
+                          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
+                    </button>
+                    <button type="button" data-social-name="Instagram" aria-label="Follow on Instagram"
+                      class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.15cqw] lg:!h-[3.15cqw] !min-h-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" class="w-[1.55cqw] h-[1.55cqw]">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                        <circle cx="12" cy="12" r="4.2" />
+                        <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+                      </svg>
+                    </button>
+                    <button type="button" data-social-name="Facebook" aria-label="Follow on Facebook"
+                      class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.15cqw] lg:!h-[3.15cqw] !min-h-0">
+                      <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.55cqw] h-[1.55cqw]">
+                        <path
+                          d="M13.8 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.25-1.5 1.55-1.5H17V3.55C16.7 3.5 15.7 3.4 14.55 3.4c-2.45 0-4.15 1.5-4.15 4.25v2.15H7.6v3.1h2.8V21h3.4z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div aria-hidden="true"
+                class="pointer-events-none relative z-[2] w-full overflow-hidden leading-none text-center pb-[1.8cqw]">
+                <span
+                  class="font-display-eden block text-[19.8cqw] font-extrabold tracking-[-0.035em] leading-[0.94] text-[#1D7476]/65">Adelphos</span>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      <!-- =================================================================
+             SECTION 5: Legal & Copyright Footer Strip
+             ================================================================= -->
+      <section id="footer-legal-section" aria-label="Información legal"
+        class="w-full bg-[#0A2F31] border-t border-white/15 px-5 sm:px-10 py-5 text-white">
+        <div
+          class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+          <p data-i18n="footer.hq" class="font-body-eden text-xs sm:text-sm font-medium text-white/90">
+            Adelphos ONG Misionera · Santiago, Chile y Misiones Globales.
+          </p>
+          <p data-i18n="footer.copy" class="font-body-eden text-xs sm:text-sm font-medium text-white/75 tabular-nums">
+            © 2026 Adelphos ONG Misionera. Todos los derechos reservados.
+          </p>
+        </div>
+      </section>
+
+
+
+    </main>
+  </div>
+
+  <!-- =================================================================
+         GALLERY LIGHTBOX MODAL
+         ================================================================= -->
+  <div id="gallery-lightbox-modal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#081A1C]/72 backdrop-blur-sm p-4"
+    data-close-lightbox>
+    <div class="liquid-glass-card relative w-full max-w-[780px] rounded-3xl grid grid-cols-1 md:grid-cols-[1.15fr_1fr]"
+      onclick="event.stopPropagation()">
+      <div class="relative aspect-[4/5] md:aspect-auto md:min-h-[420px] bg-[#101C22]">
+        <img id="lightbox-img" src="" alt="" class="h-full w-full object-cover" />
+        <div id="lightbox-video-badge"
+          class="hidden absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/68 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+          <span>Clip de video · <span id="lightbox-video-duration">01:30</span></span>
+        </div>
+      </div>
+      <div class="flex flex-col justify-between p-6 sm:p-7">
+        <div>
+          <div class="flex items-start justify-between gap-3">
+            <span id="lightbox-region" class="text-xs font-bold uppercase tracking-[0.12em] text-[#B3322D]"></span>
+            <button type="button" data-close-lightbox aria-label="Cerrar vista detallada"
+              class="liquid-glass-btn !p-0 !w-9 !h-9 !min-h-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <h3 id="lightbox-title" class="font-display-eden mt-2 text-2xl font-bold text-[#0E5B5D]"></h3>
+          <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-[#54606E]">
+            <span id="lightbox-location"></span>
+            <span>·</span>
+            <span id="lightbox-date"></span>
+          </div>
+          <p id="lightbox-caption" class="mt-4 text-sm leading-relaxed text-[#3F4A56]"></p>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#DED8CC]">
+          <div class="flex items-center gap-2">
+            <button id="lightbox-prev" type="button"
+              class="liquid-glass-btn px-3.5 py-1.5 text-xs gap-1.5 min-h-[36px]"><span>Anterior</span></button>
+            <button id="lightbox-next" type="button"
+              class="liquid-glass-btn px-3.5 py-1.5 text-xs gap-1.5 min-h-[36px]"><span>Siguiente</span></button>
+          </div>
+          <button id="lightbox-support-btn" type="button"
+            class="liquid-glass-btn liquid-glass-btn--crimson-gold px-4 py-1.5 text-xs font-semibold gap-1.5 min-h-[36px]">
+            <span>Apoyar esta causa</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+              aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+         GALLERY FULL COLLECTION MODAL ("Ver Más")
+         ================================================================= -->
+  <div id="gallery-collection-modal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#081A1C]/72 backdrop-blur-sm p-4"
+    data-close-collection>
+    <div class="liquid-glass-card relative w-full max-w-[880px] max-h-[86vh] !overflow-y-auto rounded-3xl p-6 sm:p-7"
+      onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#DED8CC]">
+        <div>
+          <p id="collection-region-label" class="text-xs font-bold uppercase tracking-[0.12em] text-[#B3322D]"></p>
+          <h3 id="collection-title" class="font-display-eden mt-0.5 text-2xl font-bold text-[#0E5B5D]"></h3>
+          <p id="collection-subtitle" class="mt-1 text-sm text-[#4F5B66]"></p>
+        </div>
+        <button type="button" data-close-collection aria-label="Cerrar colección completa"
+          class="liquid-glass-btn !p-0 !w-9 !h-9 !min-h-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="gallery-collection-grid" class="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+         SHARED ENQUIRY MODAL
+
+         ================================================================= -->
+  <div id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title"
+    data-component="EnquiryModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#181B16]/50 p-4 backdrop-blur-sm">
+    <div class="liquid-glass-card relative w-full max-w-md rounded-[28px] p-6">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <h2 id="enquiry-modal-title" data-i18n="modal.title"
+            class="font-display-eden text-2xl font-extrabold tracking-tight text-[#0E5B5D]">
+            Apoya Nuestra Misión</h2>
+          <p data-i18n="modal.subtitle" class="mt-1 text-sm text-[#4F4D47]">Registra tu aporte o consulta para acompañar
+            a familias en terreno.</p>
+        </div>
+        <button type="button" data-close-enquiry aria-label="Cerrar diálogo"
+          class="liquid-glass-btn px-3.5 py-1.5 text-xs !px-2.5 !min-h-[36px]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="enquiry-form" novalidate class="space-y-4">
+        <div>
+          <label for="enquiry-name" data-i18n="modal.name.label"
+            class="block text-xs font-semibold text-[#3C3B36] mb-1.5">Nombre completo</label>
+          <input id="enquiry-name" type="text" placeholder="Ej. María González"
+            class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-[#242422] placeholder:text-[#9A958A]" />
+          <p id="enquiry-error-name" role="alert" class="hidden mt-1 text-xs font-medium text-[#B3322D]"></p>
+        </div>
+
+        <div>
+          <label for="enquiry-contact" data-i18n="modal.contact.label"
+            class="block text-xs font-semibold text-[#3C3B36] mb-1.5">Teléfono o correo electrónico</label>
+          <input id="enquiry-contact" type="text" placeholder="+56 2 2345 6789"
+            class="liquid-glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-[#242422] placeholder:text-[#9A958A]" />
+          <p id="enquiry-error-contact" role="alert" class="hidden mt-1 text-xs font-medium text-[#B91C1C]"></p>
+        </div>
+
+        <fieldset>
+          <legend data-i18n="modal.tier.legend" class="block text-xs font-semibold text-[#3C3B36] mb-2">Opción de aporte
+            misionero</legend>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-basket-tier="family-weekly" aria-pressed="true"
+              class="liquid-glass-btn liquid-glass-btn--gold liquid-glass-btn--active px-3.5 py-1.5 text-xs min-h-[36px]"><span>Canasta
+                Familiar</span></button>
+            <button type="button" data-basket-tier="harvest-plus" aria-pressed="false"
+              class="liquid-glass-btn px-3.5 py-1.5 text-xs min-h-[36px]"><span>Salud Móvil</span></button>
+            <button type="button" data-basket-tier="bulk-wholesale" aria-pressed="false"
+              class="liquid-glass-btn px-3.5 py-1.5 text-xs min-h-[36px]"><span>Beca Escolar</span></button>
+          </div>
+          <p id="enquiry-tier-detail" class="mt-1.5 text-xs text-[#6B675E]">Sostenimiento mensual de misioneros en
+            terreno
+          </p>
+        </fieldset>
+
+        <div>
+          <label for="enquiry-notes" data-i18n="modal.notes.label"
+            class="block text-xs font-semibold text-[#3C3B36] mb-1.5">Notas o causa de interés (opcional)</label>
+          <textarea id="enquiry-notes" rows="2" placeholder="Causa o mensaje para el equipo"
+            class="liquid-glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#242422] placeholder:text-[#9A958A]"></textarea>
+          <p id="enquiry-error-notes" role="alert" class="hidden mt-1 text-xs font-medium text-[#B91C1C]"></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" data-close-enquiry class="liquid-glass-btn px-5 py-2.5 text-sm min-h-[42px]"><span
+              data-i18n="modal.cancel">Cancelar</span></button>
+          <button type="submit" class="liquid-glass-btn liquid-glass-btn--forest px-5 py-2.5 text-sm min-h-[42px]"><span
+              data-i18n="modal.submit">Enviar Solicitud</span></button>
+        </div>
+      </form>
+
+      <div id="enquiry-success" class="hidden py-4 text-center">
+        <h3 data-i18n="modal.success.title" class="font-display-eden mt-3 text-xl font-bold text-[#242422]">¡Solicitud
+          Recibida!</h3>
+        <p class="mt-1.5 text-sm text-[#4F4D47]">
+          Gracias, <span id="enquiry-success-name" class="font-semibold text-[#242422]"></span>. Nuestro equipo te
+          contactará vía <span id="enquiry-success-contact" class="font-semibold text-[#242422]"></span>.
+        </p>
+        <p id="enquiry-success-ref" class="mt-2 text-xs text-[#6B675E] tabular-nums"></p>
+        <div class="mt-6 flex justify-center">
+          <button type="button" data-close-enquiry
+            class="liquid-glass-btn liquid-glass-btn--teal px-5 py-2.5 text-sm min-h-[42px]"><span
+              data-i18n="modal.success.done">Listo</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+         FLOATING BOTTOM-RIGHT DOCK: WHATSAPP + CHATBOT ASISTENTE
+
+         ================================================================= -->
+  <div id="floating-actions" data-component="FloatingAssistant"
+    class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+
+    <!-- Panel Chatbot (listo para entrenar búsquedas futuras) -->
+    <div id="chatbot-panel" role="dialog" aria-label="Asistente de búsqueda Adelphos"
+      class="liquid-glass-card hidden w-[320px] sm:w-[350px] rounded-3xl">
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5 text-white"
+        style="background: linear-gradient(110deg, #0E5B5D 0%, #147477 60%, #1E989B 100%);">
+        <div>
+          <p data-i18n="chat.title" class="font-display-eden text-sm font-bold leading-tight">Asistente Adelphos</p>
+          <p data-i18n="chat.subtitle" class="text-[11px] text-white/80">Guía de misiones y búsqueda</p>
+        </div>
+        <button type="button" id="chatbot-close-btn" aria-label="Cerrar asistente"
+          class="liquid-glass-btn !p-0 !w-8 !h-8 !min-h-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="chatbot-messages" class="max-h-60 space-y-2.5 overflow-y-auto p-4 text-xs text-[#242422]">
+        <div class="rounded-2xl rounded-tl-sm border border-white/80 bg-white/85 p-3 leading-relaxed shadow-xs">
+          <span data-i18n="chat.welcome">¡Hola! Soy el asistente de Adelphos. Pregúntame sobre causas, donaciones o cómo
+            encontrar una misión.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 px-4 pb-2.5">
+        <button type="button" data-chat-prompt="¿Cómo puedo donar?"
+          class="liquid-glass-btn px-2.5 py-1 text-[11px] font-medium !min-h-[26px]"><span>¿Cómo donar?</span></button>
+        <button type="button" data-chat-prompt="Ver causas en África"
+          class="liquid-glass-btn px-2.5 py-1 text-[11px] font-medium !min-h-[26px]"><span>Causas África</span></button>
+        <button type="button" data-chat-prompt="Ir a galería"
+          class="liquid-glass-btn px-2.5 py-1 text-[11px] font-medium !min-h-[26px]"><span>Ver galería</span></button>
+      </div>
+
+      <form id="chatbot-form" class="flex items-center gap-2 border-t border-[#DED8CC] bg-white/65 p-3">
+        <input id="chatbot-input" type="text" placeholder="Buscar misión, causa o ayuda..."
+          aria-label="Escribir consulta al asistente"
+          class="liquid-glass-input flex-1 rounded-xl px-3 py-2 text-xs text-[#242422] placeholder:text-[#8E8A80]" />
+        <button type="submit"
+          class="liquid-glass-btn liquid-glass-btn--teal px-3 py-2 text-xs font-semibold min-h-[34px]">
+          <span data-i18n="chat.send">Enviar</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Columna de botones flotantes redondos abajo a la derecha -->
+    <div class="flex flex-col items-center gap-3">
+      <!-- Chatbot redondo (estilo liquid-glass crimson-gold) -->
+      <button id="chatbot-toggle-btn" type="button" aria-expanded="false" aria-controls="chatbot-panel"
+        aria-label="Abrir asistente Adelphos" title="Asistente Adelphos"
+        class="liquid-glass-btn liquid-glass-btn--crimson-gold !rounded-full !p-0 w-16 h-16 shrink-0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="w-8 h-8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      </button>
+
+      <!-- WhatsApp redondo (estilo liquid-glass teal) -->
+      <a id="whatsapp-float-btn" href="https://wa.me/56223456789" target="_blank" rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        class="liquid-glass-btn liquid-glass-btn--teal !rounded-full !p-0 w-16 h-16 shrink-0"
+        title="WhatsApp +56 2 2345 6789">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-white" aria-hidden="true">
+          <path
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+  <!-- =================================================================
+         COMMAND PALETTE MODAL (Ctrl+K / Lupa)
+         ================================================================= -->
+  <div id="command-palette-modal" role="dialog" aria-modal="true" aria-label="Búsqueda rápida de secciones y causas"
+    class="hidden fixed inset-0 z-[70] flex items-start justify-center bg-[#081A1C]/65 backdrop-blur-sm p-4 pt-[12vh]"
+    data-close-cmd>
+    <div class="liquid-glass-card w-full max-w-[540px] rounded-3xl p-4 sm:p-5 space-y-3"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center gap-2.5">
+        <input id="cmd-input" type="text" placeholder="Buscar sección, causa, historia o acción..."
+          aria-label="Buscar en Adelphos"
+          class="liquid-glass-input flex-1 rounded-2xl px-4 py-2.5 text-sm text-[#0C1824] placeholder:text-[#7E8791]" />
+        <button type="button" data-close-cmd aria-label="Cerrar buscador"
+          class="liquid-glass-btn !p-0 !w-9 !h-9 !min-h-0 shrink-0 text-xs font-bold">
+          <span>Esc</span>
+        </button>
+      </div>
+      <div id="cmd-results" class="max-h-[300px] overflow-y-auto space-y-1 pr-1" role="listbox"></div>
+      <div class="flex items-center justify-between border-t border-[#DED8CC]/70 pt-2.5 text-[11px] text-[#5B6776]">
+        <span>↑↓ navegar · Enter ir</span>
+        <span class="font-semibold text-[#0E5B5D]">Ctrl + K</span>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
