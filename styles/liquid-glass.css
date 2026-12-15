@@ -1009,6 +1009,12 @@
   filter: none;
 }
 
+@media (min-width: 1024px) {
+  #header-slider .hero-specs-desktop {
+    bottom: calc(3.2% + 4px) !important;
+  }
+}
+
 /* ============================================================================
    HORIZONTAL CAROUSEL TRACKS, ARROW BUTTONS & FAQ ACCORDION
    ============================================================================ */
