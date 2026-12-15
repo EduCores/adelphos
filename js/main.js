@@ -722,6 +722,16 @@
         tab.classList.toggle('!text-[#2C3A47]', !isActive);
       });
 
+      const navDisabled = items.length <= 1;
+      if (prevBtn) {
+        prevBtn.disabled = navDisabled;
+        prevBtn.setAttribute('aria-disabled', String(navDisabled));
+      }
+      if (nextBtn) {
+        nextBtn.disabled = navDisabled;
+        nextBtn.setAttribute('aria-disabled', String(navDisabled));
+      }
+
       if (!stage) return;
 
       if (lastRegion !== activeRegion) {
@@ -777,8 +787,23 @@
       });
     }
 
+    function setActiveGalleryArrow(dir) {
+      if (prevBtn) {
+        const activePrev = dir < 0;
+        prevBtn.classList.toggle('liquid-glass-btn--teal', activePrev);
+        prevBtn.classList.toggle('!text-[#182634]', !activePrev);
+      }
+      if (nextBtn) {
+        const activeNext = dir > 0;
+        nextBtn.classList.toggle('liquid-glass-btn--teal', activeNext);
+        nextBtn.classList.toggle('!text-[#182634]', !activeNext);
+      }
+    }
+
     function stepGallery(delta) {
       const items = D.getGalleryItems(activeRegion);
+      if (items.length <= 1) return;
+      if (delta !== 0) setActiveGalleryArrow(delta);
       activeIndex = D.stepIndex(activeIndex, delta, items.length);
       renderGallery(delta);
       const curr = items[activeIndex];
@@ -2148,20 +2173,53 @@
   function initHeroKpis() {
     const counters = document.querySelectorAll('.hero-kpi-num[data-to]');
     if (!counters.length) return;
-    counters.forEach((el) => {
-      const target = Number(el.getAttribute('data-to')) || 0;
-      const suf = el.getAttribute('data-suf') || '';
-      const duration = 1200;
-      const start = performance.now();
-      function step(now) {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.round(target * eased);
-        el.textContent = val.toLocaleString('es-CL') + suf;
-        if (p < 1) requestAnimationFrame(step);
+
+    const bars = document.querySelectorAll('#blog-impact-summary .liquid-glass-progress__fill[data-bar]');
+
+    const runCountUp = () => {
+      counters.forEach((el) => {
+        const target = Number(el.getAttribute('data-to')) || 0;
+        const suf = el.getAttribute('data-suf') || '';
+        const duration = 1200;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          el.textContent = val.toLocaleString('es-CL') + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      if (bars.length) {
+        bars.forEach((bar) => {
+          bar.style.width = '0%';
+        });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bars.forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-bar') || '0%';
+            });
+          });
+        });
       }
-      requestAnimationFrame(step);
-    });
+    };
+
+    const summary = document.getElementById('blog-impact-summary');
+    if (summary && 'IntersectionObserver' in window) {
+      let triggered = false;
+      const io = new IntersectionObserver((entries) => {
+        if (!triggered && entries.some((e) => e.isIntersecting)) {
+          triggered = true;
+          io.disconnect();
+          runCountUp();
+        }
+      }, { threshold: 0.2 });
+      io.observe(summary);
+    } else {
+      runCountUp();
+    }
   }
 
   /* -------------------- MISSION REGION SLIDER (#mision) -------------------- */
