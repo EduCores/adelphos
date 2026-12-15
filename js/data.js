@@ -93,7 +93,7 @@
 
   const HEADER_NAV_ITEMS = [
     { id: 'home', label: { ES: 'Inicio', EN: 'Home' }, href: '#header-slider' },
-    { id: 'nosotros', label: { ES: 'Nosotros', EN: 'About' }, href: '#causas' },
+    { id: 'nosotros', label: { ES: 'Nosotros', EN: 'About' }, href: '#testimonios' },
     { id: 'programas', label: { ES: 'Programas', EN: 'Programs' }, href: '#causas' },
     { id: 'causas', label: { ES: 'Misiones', EN: 'Missions' }, href: '#blog' },
     { id: 'galeria', label: { ES: 'Galería', EN: 'Gallery' }, href: '#gallery-section' },

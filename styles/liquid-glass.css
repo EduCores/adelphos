@@ -439,7 +439,7 @@
   padding: 5px;
 }
 
-#gallery-carousel-stage .gallery-card-motion.liquid-glass-card > img {
+#gallery-carousel-stage .gallery-card-motion.liquid-glass-card>img {
   border-radius: inherit;
 }
 
@@ -463,7 +463,7 @@
   -webkit-backdrop-filter: blur(14px) saturate(155%);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 10px 26px -8px rgba(15, 23, 42, 0.18),
+    0 16px 26px -8px rgba(15, 23, 42, 0.18),
     0 2px 6px -2px rgba(15, 23, 42, 0.08),
     0 0 0 1px rgba(255, 255, 255, 0.26),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
@@ -560,8 +560,8 @@
 #slider-menu-popover .lg-menu-nav-item:focus-visible {
   outline: none;
   color: #0E5B5D;
-  background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.54) 0%,
+  background: linear-gradient(359deg,
+      rgb(255 255 255 / 31%) 0%,
       rgba(255, 255, 255, 0.22) 100%);
   border-color: rgba(255, 255, 255, 0.76);
   box-shadow:
@@ -732,7 +732,7 @@
 }
 
 .lg-select-wrap:has(.lg-select-menu:not(.hidden)),
-.liquid-glass-card > :not(.absolute):has(.lg-select-menu:not(.hidden)) {
+.liquid-glass-card> :not(.absolute):has(.lg-select-menu:not(.hidden)) {
   z-index: 40;
 }
 
@@ -1141,6 +1141,22 @@ html.is-smooth-scrolling {
   scroll-behavior: auto !important;
 }
 
+.nav-scroll-glass-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.26) 0%, rgba(235, 243, 243, 0.34) 100%);
+  backdrop-filter: blur(7px) saturate(135%);
+  -webkit-backdrop-filter: blur(7px) saturate(135%);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-scroll-glass-veil.is-active {
+  opacity: 1;
+}
+
 /* Responsive rules consolidated at end of stylesheet */
 
 /* ============================================================================
@@ -1332,27 +1348,28 @@ html.is-smooth-scrolling {
    Pre-footer, Galería y Footer
    ============================================================================ */
 @media (max-width: 1023px) {
+
   /* 0. TopBar & Header */
   #header-slider .top-bar {
     padding: 0.7rem 1.5rem !important;
     gap: 1rem !important;
   }
 
-  #header-slider .top-bar > div:first-child {
+  #header-slider .top-bar>div:first-child {
     gap: 1.15rem !important;
     font-size: 0.85rem !important;
   }
 
-  #header-slider .top-bar > div:first-child a {
+  #header-slider .top-bar>div:first-child a {
     gap: 0.4rem !important;
   }
 
-  #header-slider .top-bar > div:first-child svg {
+  #header-slider .top-bar>div:first-child svg {
     width: 1rem !important;
     height: 1rem !important;
   }
 
-  #header-slider .top-bar > div:last-child {
+  #header-slider .top-bar>div:last-child {
     gap: 0.85rem !important;
   }
 
@@ -1456,7 +1473,7 @@ html.is-smooth-scrolling {
     margin-top: 1rem !important;
   }
 
-  #header-slider .hero-content-block > div {
+  #header-slider .hero-content-block>div {
     margin-top: 1.5rem !important;
     gap: 1.25rem !important;
     flex-wrap: wrap;
@@ -1473,7 +1490,7 @@ html.is-smooth-scrolling {
     height: 1.05rem !important;
   }
 
-  #header-slider .hero-content-block > div > div {
+  #header-slider .hero-content-block>div>div {
     gap: 0.7rem !important;
   }
 
@@ -1505,17 +1522,17 @@ html.is-smooth-scrolling {
     gap: 1.5rem !important;
   }
 
-  #header-slider .hero-specs-desktop > div:first-child {
+  #header-slider .hero-specs-desktop>div:first-child {
     gap: 1.5rem !important;
     flex-wrap: wrap;
   }
 
-  #header-slider .hero-specs-desktop > div:first-child > div > span:first-child {
+  #header-slider .hero-specs-desktop>div:first-child>div>span:first-child {
     width: 2.4rem !important;
     height: 2.4rem !important;
   }
 
-  #header-slider .hero-specs-desktop > div:first-child > div > span:first-child svg {
+  #header-slider .hero-specs-desktop>div:first-child>div>span:first-child svg {
     width: 1.1rem !important;
     height: 1.1rem !important;
   }
@@ -1562,12 +1579,12 @@ html.is-smooth-scrolling {
     max-width: 36rem;
   }
 
-  #mission-slider .mission-slider-content > div:first-child {
+  #mission-slider .mission-slider-content>div:first-child {
     padding: 0.35rem 0.85rem !important;
     gap: 0.45rem !important;
   }
 
-  #mission-slider .mission-slider-content > div:first-child > span:first-child {
+  #mission-slider .mission-slider-content>div:first-child>span:first-child {
     width: 0.45rem !important;
     height: 0.45rem !important;
   }
@@ -1588,20 +1605,20 @@ html.is-smooth-scrolling {
     margin-top: 0.75rem !important;
   }
 
-  #mission-slider .mission-slider-content > div:last-child {
+  #mission-slider .mission-slider-content>div:last-child {
     margin-top: 1.35rem !important;
     gap: 1rem !important;
   }
 
   #mslider-explore-btn {
-    padding: 0.65rem 1.3rem !important;
-    font-size: 0.92rem !important;
-    gap: 0.5rem !important;
+    padding: 0.7rem 1.4rem !important;
+    font-size: 0.95rem !important;
+    gap: 0.55rem !important;
   }
 
   #mslider-explore-btn svg {
-    width: 1rem !important;
-    height: 1rem !important;
+    width: 1.05rem !important;
+    height: 1.05rem !important;
   }
 
   #mission-slider .mission-slider-desktop {
@@ -1615,7 +1632,7 @@ html.is-smooth-scrolling {
     gap: 0.55rem !important;
   }
 
-  #mission-slider .mission-slider-caption > span:first-child {
+  #mission-slider .mission-slider-caption>span:first-child {
     width: 1.5rem !important;
   }
 
@@ -1666,56 +1683,80 @@ html.is-smooth-scrolling {
     height: 1rem !important;
   }
 
-  /* 2. Pre-footer Mapa + Misioneros */
+  /* 2. Pre-footer Mapa + Misioneros (Tablet y móvil: misma composición en flujo limpio sin solapamiento) */
   #footer-section .prefooter-showcase {
     aspect-ratio: auto !important;
-    min-height: 700px;
+    min-height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 3rem 1.5rem 2.25rem;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: 3rem 1.5rem 2.5rem;
+  }
+
+  #footer-section .prefooter-header {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    margin-top: 0 !important;
+    width: 100%;
+  }
+
+  #footer-section .prefooter-visual-stage {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 4 / 3.95;
+    overflow: hidden;
+    flex-shrink: 0;
   }
 
   #footer-section .prefooter-map {
-    top: 2.5rem !important;
-    width: 38% !important;
-    transform: translateX(-50%) !important;
+    left: 25% !important;
+    top: 50% !important;
+    width: 51% !important;
+    transform: translate(-50%, -50%) !important;
   }
 
   #footer-section .prefooter-family {
-    top: 2rem !important;
-    width: 82% !important;
-    max-height: 490px;
-    transform: translateX(-50%) !important;
+    left: 66% !important;
+    top: 50% !important;
+    width: 124% !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: translate(-50%, -50%) !important;
   }
 
-  #footer-section .prefooter-map > div > div {
+  #footer-section .prefooter-map>div>div {
     gap: 0.4rem !important;
   }
 
-  #footer-section .prefooter-map > div > div > span:first-child {
+  #footer-section .prefooter-map>div>div>span:first-child {
     width: 0.95rem !important;
     height: 0.95rem !important;
   }
 
-  #footer-section .prefooter-map > div > div > span:first-child > span:last-child {
+  #footer-section .prefooter-map>div>div>span:first-child>span:last-child {
     width: 0.65rem !important;
     height: 0.65rem !important;
     border-width: 2px !important;
   }
 
-  #footer-section .prefooter-map > div > div > span:last-child {
+  #footer-section .prefooter-map>div>div>span:last-child {
     padding: 0.22rem 0.65rem !important;
     font-size: 0.8rem !important;
   }
 
-  #footer-section .prefooter-showcase > div.z-\[12\] {
+  #footer-section .prefooter-controls {
     position: relative !important;
     left: auto !important;
     right: auto !important;
     bottom: auto !important;
     width: 100%;
-    margin-top: auto;
+    margin-top: 0;
   }
 
   #footer-missionary-names {
@@ -1726,7 +1767,7 @@ html.is-smooth-scrolling {
   #footer-missionary-location {
     font-size: 0.95rem !important;
     margin-top: 0.35rem !important;
-    margin-bottom: 1.1rem !important;
+    margin-bottom: 0 !important;
     gap: 0.4rem !important;
   }
 
@@ -1761,37 +1802,37 @@ html.is-smooth-scrolling {
     padding: 3rem 1.5rem 2.75rem;
   }
 
-  #gallery-section-canvas > header,
-  #gallery-section-canvas > [role="group"],
-  #gallery-section-canvas > div:last-child {
+  #gallery-section-canvas>header,
+  #gallery-section-canvas>[role="group"],
+  #gallery-section-canvas>div:last-child {
     position: relative !important;
     top: auto !important;
     inset-inline: auto !important;
     padding-inline: 0 !important;
   }
 
-  #gallery-section-canvas > header p[data-i18n="gallery.eyebrow"] {
+  #gallery-section-canvas>header p[data-i18n="gallery.eyebrow"] {
     font-size: 0.8rem !important;
   }
 
-  #gallery-section-canvas > header h2 {
+  #gallery-section-canvas>header h2 {
     font-size: clamp(2rem, 5vw, 2.75rem) !important;
     margin-top: 0.45rem !important;
   }
 
-  #gallery-section-canvas > header p[data-i18n="gallery.intro"] {
+  #gallery-section-canvas>header p[data-i18n="gallery.intro"] {
     font-size: 1rem !important;
     line-height: 1.5 !important;
     max-width: 36rem !important;
     margin-top: 0.6rem !important;
   }
 
-  #gallery-section-canvas > [role="group"] {
+  #gallery-section-canvas>[role="group"] {
     flex-wrap: wrap !important;
     gap: 0.65rem !important;
   }
 
-  #gallery-section-canvas > [role="group"] .liquid-glass-btn {
+  #gallery-section-canvas>[role="group"] .liquid-glass-btn {
     padding: 0.58rem 1.15rem !important;
     font-size: 0.9rem !important;
     gap: 0.45rem !important;
@@ -1818,27 +1859,27 @@ html.is-smooth-scrolling {
     margin-top: 0.2rem !important;
   }
 
-  #gallery-section-canvas > div:last-child {
+  #gallery-section-canvas>div:last-child {
     gap: 0.85rem !important;
   }
 
-  #gallery-section-canvas > div:last-child > div:first-child {
+  #gallery-section-canvas>div:last-child>div:first-child {
     gap: 0.85rem !important;
   }
 
   #gallery-prev-btn,
   #gallery-next-btn {
-    width: 2.85rem !important;
-    height: 2.85rem !important;
+    width: 3.5rem !important;
+    height: 3.5rem !important;
   }
 
   #gallery-prev-btn svg,
   #gallery-next-btn svg {
-    width: 1.2rem !important;
-    height: 1.2rem !important;
+    width: 1.45rem !important;
+    height: 1.45rem !important;
   }
 
-  #gallery-section-canvas > div:last-child p {
+  #gallery-section-canvas>div:last-child p {
     font-size: 0.92rem !important;
     gap: 0.5rem !important;
     flex-wrap: wrap;
@@ -1851,7 +1892,7 @@ html.is-smooth-scrolling {
     padding-bottom: 1.25rem;
   }
 
-  footer[aria-label="Project footer"] > div:first-child {
+  footer[aria-label="Project footer"]>div:first-child {
     padding: 2.75rem 2rem 1.5rem !important;
   }
 
@@ -1871,7 +1912,7 @@ html.is-smooth-scrolling {
     gap: 0.48rem !important;
   }
 
-  footer[aria-label="Project footer"] ul > li {
+  footer[aria-label="Project footer"] ul>li {
     margin-top: 0 !important;
   }
 
@@ -1897,7 +1938,7 @@ html.is-smooth-scrolling {
     max-width: 100% !important;
   }
 
-  footer[aria-label="Project footer"] .flex.items-center.justify-between > div:last-child {
+  footer[aria-label="Project footer"] .flex.items-center.justify-between>div:last-child {
     gap: 0.75rem !important;
   }
 
@@ -1919,6 +1960,7 @@ html.is-smooth-scrolling {
 }
 
 @media (max-width: 767px) {
+
   /* 0. TopBar & Header móvil */
   #header-slider .top-bar {
     padding: 0.6rem 1rem !important;
@@ -1926,7 +1968,7 @@ html.is-smooth-scrolling {
     flex-wrap: wrap !important;
   }
 
-  #header-slider .top-bar > div:first-child {
+  #header-slider .top-bar>div:first-child {
     gap: 0.45rem 0.85rem !important;
     font-size: 0.8rem !important;
     flex-wrap: wrap !important;
@@ -1936,7 +1978,7 @@ html.is-smooth-scrolling {
     display: none;
   }
 
-  #header-slider .top-bar > div:last-child {
+  #header-slider .top-bar>div:last-child {
     gap: 0.65rem !important;
   }
 
@@ -2017,7 +2059,8 @@ html.is-smooth-scrolling {
     height: 1rem !important;
   }
 
-  #header-slider #slider-explore-btn {
+  #header-slider #slider-explore-btn,
+  #mslider-explore-btn {
     padding: 0.65rem 1.25rem !important;
     font-size: 0.9rem !important;
     gap: 0.5rem !important;
@@ -2075,21 +2118,37 @@ html.is-smooth-scrolling {
 
   /* 2. Pre-footer Mapa + Misioneros móvil */
   #footer-section .prefooter-showcase {
-    min-height: 540px;
-    padding: 2rem 1rem 1.75rem;
+    gap: 0.85rem;
+    padding: 2.25rem 1rem 2rem;
+  }
+
+  #footer-section .prefooter-visual-stage {
+    width: 100vw;
+    max-width: none !important;
+    margin-inline: calc(50% - 50vw);
+    aspect-ratio: 10 / 12;
+    overflow: visible !important;
   }
 
   #footer-section .prefooter-map {
-    top: 2rem !important;
-    width: 46% !important;
-    transform: translateX(-50%) !important;
+    left: 34% !important;
+    top: 48% !important;
+    width: 61% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #footer-section .prefooter-map>div>div>span:last-child {
+    padding: 0.18rem 0.52rem !important;
+    font-size: 0.72rem !important;
   }
 
   #footer-section .prefooter-family {
-    top: 1.5rem !important;
-    width: 96% !important;
-    max-height: 360px;
-    transform: translateX(-50%) !important;
+    left: 70% !important;
+    top: 52% !important;
+    width: 142% !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: translate(-50%, -50%) !important;
   }
 
   #footer-missionary-names {
@@ -2098,7 +2157,7 @@ html.is-smooth-scrolling {
 
   #footer-missionary-location {
     font-size: 0.88rem !important;
-    margin-bottom: 0.9rem !important;
+    margin-bottom: 0 !important;
   }
 
   #footer-section [aria-label="Seleccionar continente de misioneros"] {
@@ -2127,26 +2186,26 @@ html.is-smooth-scrolling {
     gap: 1.25rem;
   }
 
-  #gallery-section-canvas > header p[data-i18n="gallery.eyebrow"] {
+  #gallery-section-canvas>header p[data-i18n="gallery.eyebrow"] {
     font-size: 0.75rem !important;
   }
 
-  #gallery-section-canvas > header h2 {
+  #gallery-section-canvas>header h2 {
     font-size: 1.9rem !important;
     margin-top: 0.4rem !important;
   }
 
-  #gallery-section-canvas > header p[data-i18n="gallery.intro"] {
+  #gallery-section-canvas>header p[data-i18n="gallery.intro"] {
     font-size: 0.95rem !important;
     max-width: 100% !important;
     margin-top: 0.5rem !important;
   }
 
-  #gallery-section-canvas > [role="group"] {
+  #gallery-section-canvas>[role="group"] {
     gap: 0.5rem !important;
   }
 
-  #gallery-section-canvas > [role="group"] .liquid-glass-btn {
+  #gallery-section-canvas>[role="group"] .liquid-glass-btn {
     padding: 0.52rem 0.95rem !important;
     font-size: 0.85rem !important;
   }
@@ -2157,22 +2216,22 @@ html.is-smooth-scrolling {
 
   #gallery-prev-btn,
   #gallery-next-btn {
-    width: 2.65rem !important;
-    height: 2.65rem !important;
+    width: 3.25rem !important;
+    height: 3.25rem !important;
   }
 
   #gallery-prev-btn svg,
   #gallery-next-btn svg {
-    width: 1.1rem !important;
-    height: 1.1rem !important;
+    width: 1.35rem !important;
+    height: 1.35rem !important;
   }
 
-  #gallery-section-canvas > div:last-child p {
+  #gallery-section-canvas>div:last-child p {
     font-size: 0.85rem !important;
   }
 
   /* 4. Footer móvil */
-  footer[aria-label="Project footer"] > div:first-child {
+  footer[aria-label="Project footer"]>div:first-child {
     padding: 2.25rem 1.25rem 1.25rem !important;
   }
 
@@ -2201,5 +2260,139 @@ html.is-smooth-scrolling {
   footer[aria-label="Project footer"] p {
     font-size: 0.9rem !important;
   }
+
+  /* 5. Botones flotantes móviles (Chatbot + WhatsApp) */
+  #floating-actions {
+    position: fixed !important;
+    right: 1rem !important;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 45 !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #chatbot-toggle-btn,
+  #whatsapp-float-btn {
+    display: inline-flex !important;
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+  }
+
+  #chatbot-toggle-btn svg,
+  #whatsapp-float-btn svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+
+  #chatbot-panel {
+    width: min(320px, calc(100vw - 2rem)) !important;
+  }
 }
 
+#gallery-caption-summary {
+  box-shadow:
+    0 12px 30px -12px rgba(7, 38, 40, 0.52),
+    0 8px 22px -6px rgba(14, 91, 93, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.49),
+    inset 0 -4px 8px rgba(14, 91, 93, 0.12),
+    inset 4px 0 8px rgba(255, 255, 255, 0.36),
+    inset -4px 0 8px rgba(255, 255, 255, 0.36);
+}
+
+.pray-btn.is-prayed {
+  filter: drop-shadow(0 3px 6px rgba(14, 91, 93, 0.22));
+}
+
+.pray-badge {
+  background: #0E5B5D;
+  border: 2.5px solid #FFFFFF;
+  padding: 3px 7px;
+  box-shadow: 0 2px 6px rgba(14, 91, 93, 0.25);
+}
+
+.pray-badge.is-pop {
+  animation: prayBadgePop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes prayBadgePop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.26);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Combobox minimalista de moneda en Donar (#donate-currency-combo) */
+.donate-currency-trigger {
+  background: rgba(14, 91, 93, 0.06);
+  border: 1px solid rgba(14, 91, 93, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.donate-currency-trigger:hover,
+.donate-currency-combo.is-open .donate-currency-trigger {
+  background: rgba(14, 91, 93, 0.12);
+  border-color: rgba(14, 91, 93, 0.28);
+}
+
+.donate-currency-combo.is-open .donate-currency-chevron {
+  transform: rotate(180deg);
+}
+
+.donate-currency-menu[hidden] {
+  display: none;
+}
+
+.donate-currency-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  min-width: 82px;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(14, 91, 93, 0.14);
+  box-shadow:
+    0 12px 26px -8px rgba(8, 38, 40, 0.24),
+    0 2px 6px -2px rgba(14, 91, 93, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.donate-currency-opt {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #4E5861;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.donate-currency-opt:hover,
+.donate-currency-opt:focus-visible {
+  outline: none;
+  background: rgba(14, 91, 93, 0.08);
+  color: #0E5B5D;
+}
+
+.donate-currency-opt.is-active {
+  background: rgba(14, 91, 93, 0.14);
+  color: #0E5B5D;
+}

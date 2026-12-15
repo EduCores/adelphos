@@ -27,7 +27,19 @@
   /* -------------------- PRO DECELERATION SMOOTH SCROLL -------------------- */
   let scrollAnimRaf = null;
   let isProgrammaticScrolling = false;
-  function smoothScrollTo(targetOrSelector) {
+  let scrollVeilEl = null;
+
+  function getScrollGlassVeil() {
+    if (!scrollVeilEl) {
+      scrollVeilEl = document.createElement('div');
+      scrollVeilEl.className = 'nav-scroll-glass-veil';
+      scrollVeilEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(scrollVeilEl);
+    }
+    return scrollVeilEl;
+  }
+
+  function smoothScrollTo(targetOrSelector, options) {
     const el =
       typeof targetOrSelector === 'string'
         ? document.querySelector(targetOrSelector)
@@ -49,7 +61,19 @@
     const delta = targetY - startY;
     if (Math.abs(delta) < 2) return;
 
-    const duration = Math.min(1300, Math.max(700, Math.abs(delta) * 0.4));
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const useVeil = Boolean(options && options.withGlassVeil);
+    const veil = useVeil ? getScrollGlassVeil() : null;
+    if (veil) {
+      requestAnimationFrame(() => veil.classList.add('is-active'));
+    }
+
+    const duration = Math.min(1650, Math.max(850, Math.abs(delta) * 0.55));
     const startTime = performance.now();
     const html = document.documentElement;
     html.classList.add('is-smooth-scrolling');
@@ -62,6 +86,7 @@
       }
       isProgrammaticScrolling = false;
       html.classList.remove('is-smooth-scrolling');
+      if (veil) veil.classList.remove('is-active');
       window.removeEventListener('wheel', finish);
       window.removeEventListener('touchstart', finish);
     };
@@ -71,9 +96,13 @@
 
     const tick = (now) => {
       const t = Math.min(1, (now - startTime) / duration);
-      // Ease-out quartic: desplazamiento continuo que desacelera suavemente antes de frenar
-      const eased = 1 - Math.pow(1 - t, 4);
+      // Ease-out quintic: desaceleración suave y elegante antes de llegar a destino
+      const eased = 1 - Math.pow(1 - t, 5);
       window.scrollTo(0, Math.round(startY + delta * eased));
+
+      if (veil && t >= 0.78) {
+        veil.classList.remove('is-active');
+      }
 
       if (t < 1) {
         scrollAnimRaf = requestAnimationFrame(tick);
@@ -272,6 +301,7 @@
         { selector: '#causas', id: 'programas' },
         { selector: '#gallery-section', id: 'galeria' },
         { selector: '#blog', id: 'causas' },
+        { selector: '#testimonios', id: 'nosotros' },
         { selector: '#contacto-form', id: 'contacto' },
       ];
       const navObserver = new IntersectionObserver(
@@ -357,7 +387,7 @@
         const item = D.HEADER_NAV_ITEMS.find((n) => n.id === id);
         if (item) showFeedback('Navigated to ' + item.label[lang]);
         const target = href ? document.querySelector(href) : null;
-        if (target) smoothScrollTo(target);
+        if (target) smoothScrollTo(target, { withGlassVeil: true });
       });
     });
 
@@ -397,7 +427,7 @@
         menuOpen = false;
         if (menuPopover) menuPopover.classList.add('hidden');
         const target = href ? document.querySelector(href) : null;
-        if (target) smoothScrollTo(target);
+        if (target) smoothScrollTo(target, { withGlassVeil: true });
       });
     });
 
@@ -677,8 +707,8 @@
         captionCounter.textContent =
           String(safeActive + 1).padStart(2, '0') + '/' + String(items.length).padStart(2, '0');
       }
-      if (captionTitle && captionTitle.parentElement) {
-        const capWrap = captionTitle.parentElement;
+      const capWrap = document.getElementById('gallery-caption-summary') || (captionTitle && captionTitle.parentElement);
+      if (capWrap) {
         capWrap.classList.remove('gallery-caption-enter');
         void capWrap.offsetWidth;
         capWrap.classList.add('gallery-caption-enter');
@@ -1194,7 +1224,128 @@
     const againBtn = document.getElementById('again');
     const freqBtns = document.querySelectorAll('.donate-freq-btn[data-freq]');
     const freqBadge = document.getElementById('donate-freq-badge');
+    const currencyCombo = document.getElementById('donate-currency-combo');
+    const currencyBtn = document.getElementById('donate-currency-btn');
+    const currencyLabel = document.getElementById('donate-currency-label');
+    const currencySymbol = document.getElementById('donate-currency-symbol');
+    const currencyList = document.getElementById('donate-currency-list');
+    const currencyOpts = document.querySelectorAll('[data-currency-opt]');
     let frequency = 'once';
+
+    const CURRENCIES = {
+      CLP: {
+        code: 'CLP',
+        symbol: '$',
+        min: 1000,
+        rateToCLP: 1,
+        defaultAmount: 100000,
+        presets: [
+          { v: 10000, label: '$10 mil' },
+          { v: 25000, label: '$25 mil' },
+          { v: 50000, label: '$50 mil' },
+          { v: 100000, label: '$100 mil' },
+        ],
+      },
+      US: {
+        code: 'US',
+        symbol: 'US$',
+        min: 1,
+        rateToCLP: 950,
+        defaultAmount: 100,
+        presets: [
+          { v: 10, label: 'US$10' },
+          { v: 25, label: 'US$25' },
+          { v: 50, label: 'US$50' },
+          { v: 100, label: 'US$100' },
+        ],
+      },
+      EURO: {
+        code: 'EURO',
+        symbol: '€',
+        min: 1,
+        rateToCLP: 1030,
+        defaultAmount: 100,
+        presets: [
+          { v: 10, label: '€10' },
+          { v: 25, label: '€25' },
+          { v: 50, label: '€50' },
+          { v: 100, label: '€100' },
+        ],
+      },
+    };
+    let currentCurrency = CURRENCIES.CLP;
+
+    function closeCurrencyMenu() {
+      if (!currencyList || !currencyBtn || !currencyCombo) return;
+      currencyList.hidden = true;
+      currencyBtn.setAttribute('aria-expanded', 'false');
+      currencyCombo.classList.remove('is-open');
+    }
+
+    function openCurrencyMenu() {
+      if (!currencyList || !currencyBtn || !currencyCombo) return;
+      currencyList.hidden = false;
+      currencyBtn.setAttribute('aria-expanded', 'true');
+      currencyCombo.classList.add('is-open');
+    }
+
+    function selectCurrency(code) {
+      const cfg = CURRENCIES[code] || CURRENCIES.CLP;
+      currentCurrency = cfg;
+      if (currencyLabel) currencyLabel.textContent = cfg.code;
+      if (currencySymbol) currencySymbol.textContent = cfg.symbol;
+      currencyOpts.forEach((opt) => {
+        const active = opt.getAttribute('data-currency-opt') === cfg.code;
+        opt.classList.toggle('is-active', active);
+        opt.setAttribute('aria-selected', String(active));
+      });
+      const presetChips = Array.from(chips).filter((c) => c.getAttribute('data-v') !== 'custom');
+      presetChips.forEach((chip, idx) => {
+        const p = cfg.presets[idx];
+        if (!p) return;
+        chip.setAttribute('data-v', String(p.v));
+        const span = chip.querySelector('span');
+        if (span) span.textContent = p.label;
+      });
+      closeCurrencyMenu();
+      setAmount(cfg.defaultAmount);
+    }
+
+    if (currencyBtn) {
+      currencyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currencyList && currencyList.hidden) openCurrencyMenu();
+        else closeCurrencyMenu();
+      });
+    }
+
+    currencyOpts.forEach((opt) => {
+      const pick = () => selectCurrency(opt.getAttribute('data-currency-opt'));
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pick();
+      });
+      opt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick();
+        } else if (e.key === 'Escape') {
+          closeCurrencyMenu();
+          if (currencyBtn) currencyBtn.focus();
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (currencyCombo && !currencyCombo.contains(e.target)) closeCurrencyMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currencyList && !currencyList.hidden) {
+        closeCurrencyMenu();
+        if (currencyBtn) currencyBtn.focus();
+      }
+    });
 
     freqBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1222,32 +1373,34 @@
       if (!impactText) return;
       const n = Number(val);
       const isEn = currentLang === 'EN';
-      if (!n || n < 1000) {
+      const cfg = currentCurrency;
+      if (!n || n < cfg.min) {
         impactText.textContent = isEn
-          ? 'Enter an amount in CLP to see the concrete impact of your gift.'
-          : 'Ingresa un monto en pesos chilenos para conocer el impacto concreto de tu aporte.';
+          ? 'Enter an amount in ' + cfg.code + ' to see the concrete impact of your gift.'
+          : 'Ingresa un monto en ' + cfg.code + ' para conocer el impacto concreto de tu aporte.';
         return;
       }
-      const amt = '<strong class="text-[#F0A023]">$' + formatCLP(n) + ' CLP</strong>';
+      const amt = '<strong class="text-[#F0A023]">' + cfg.symbol + formatCLP(n) + ' ' + cfg.code + '</strong>';
       const monthlySuffix =
         frequency === 'monthly'
           ? isEn
-            ? ' <span class="text-[#0E5B5D] font-semibold">(×12 mo = $' + formatCLP(n * 12) + ' CLP/yr)</span>'
-            : ' <span class="text-[#0E5B5D] font-semibold">(×12 meses = $' + formatCLP(n * 12) + ' CLP/año)</span>'
+            ? ' <span class="text-[#0E5B5D] font-semibold">(×12 mo = ' + cfg.symbol + formatCLP(n * 12) + ' ' + cfg.code + '/yr)</span>'
+            : ' <span class="text-[#0E5B5D] font-semibold">(×12 meses = ' + cfg.symbol + formatCLP(n * 12) + ' ' + cfg.code + '/año)</span>'
           : '';
-      if (n < 25000) {
+      const clpEq = n * cfg.rateToCLP;
+      if (clpEq < 25000) {
         impactText.innerHTML = (isEn
           ? 'With ' + amt + ' you provide school supplies and reading materials for 1 student.'
           : 'Con ' + amt + ' entregas útiles escolares y material de lectura para un estudiante.') + monthlySuffix;
-      } else if (n < 50000) {
+      } else if (clpEq < 50000) {
         impactText.innerHTML = (isEn
           ? 'With ' + amt + ' you secure clean water and hygiene kits for 5 children for a month.'
           : 'Con ' + amt + ' aseguras agua limpia y kits de higiene escolar para 5 niños durante un mes.') + monthlySuffix;
-      } else if (n < 100000) {
+      } else if (clpEq < 100000) {
         impactText.innerHTML = (isEn
           ? 'With ' + amt + ' you support missionary outreach, Bibles, and discipleship for 1 family.'
           : 'Con ' + amt + ' sostienes el envío de misioneros, Biblias y discipulado en terreno.') + monthlySuffix;
-      } else if (n < 250000) {
+      } else if (clpEq < 250000) {
         impactText.innerHTML = (isEn
           ? 'With ' + amt + ' you equip local pastors and strengthen 4 house churches in the field.'
           : 'Con ' + amt + ' equipas a pastores locales y fortaleces 4 congregaciones en terreno.') + monthlySuffix;
@@ -1317,9 +1470,15 @@
         const name = nameInput ? nameInput.value.trim() : '';
         const email = emailInput ? emailInput.value.trim() : '';
         const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        const cfg = currentCurrency;
 
-        if (!Number.isFinite(amt) || amt < 1000) {
-          if (donErr) donErr.textContent = currentLang === 'EN' ? 'Enter a valid amount ($1.000 CLP or more).' : 'Ingresa un monto válido (mínimo $1.000 CLP).';
+        if (!Number.isFinite(amt) || amt < cfg.min) {
+          if (donErr) {
+            const minFmt = cfg.symbol + formatCLP(cfg.min) + ' ' + cfg.code;
+            donErr.textContent = currentLang === 'EN'
+              ? 'Enter a valid amount (' + minFmt + ' or more).'
+              : 'Ingresa un monto válido (mínimo ' + minFmt + ').';
+          }
           return;
         }
         if (name.length < 2) {
@@ -1340,10 +1499,11 @@
                 ? 'monthly '
                 : 'mensual '
               : '';
+          const amtFmt = cfg.symbol + formatCLP(amt) + ' ' + cfg.code;
           tyText.textContent =
             currentLang === 'EN'
-              ? 'Your ' + freqLabel + 'test gift of $' + formatCLP(amt) + ' CLP has been registered. Receipt sent to ' + email + '.'
-              : 'Tu aporte ' + freqLabel + 'de prueba por $' + formatCLP(amt) + ' CLP fue registrado. Enviamos el comprobante a ' + email + '.';
+              ? 'Your ' + freqLabel + 'test gift of ' + amtFmt + ' has been registered. Receipt sent to ' + email + '.'
+              : 'Tu aporte ' + freqLabel + 'de prueba por ' + amtFmt + ' fue registrado. Enviamos el comprobante a ' + email + '.';
         }
         if (donFormWrap) donFormWrap.hidden = true;
         if (donThanks) donThanks.hidden = false;
@@ -1355,15 +1515,15 @@
         if (donThanks) donThanks.hidden = true;
         if (donFormWrap) donFormWrap.hidden = false;
         if (donForm) donForm.reset();
-        setAmount(100000);
+        setAmount(currentCurrency.defaultAmount);
       });
     }
 
     languageListeners.push(() => {
-      const num = parseCLP(amountInput ? amountInput.value : '100000');
-      updateImpact(num || 100000);
+      const num = parseCLP(amountInput ? amountInput.value : String(currentCurrency.defaultAmount));
+      updateImpact(num || currentCurrency.defaultAmount);
     });
-    updateImpact(100000);
+    updateImpact(currentCurrency.defaultAmount);
   }
 
   /* -------------------- 6. FLOATING CHATBOT ASSISTANT -------------------- */
@@ -1606,6 +1766,47 @@
       box.addEventListener('mouseenter', () => { paused = true; });
       box.addEventListener('mouseleave', () => { paused = false; });
     }
+
+    // Botones de oración con contador en globito
+    const PRAY_KEY = 'adelphos_pray_counts_v1';
+    let savedPrays = {};
+    try {
+      savedPrays = JSON.parse(global.localStorage.getItem(PRAY_KEY) || '{}') || {};
+    } catch (_) {
+      savedPrays = {};
+    }
+
+    document.querySelectorAll('[data-pray-btn]').forEach((btn) => {
+      const id = btn.getAttribute('data-pray-btn');
+      const badge = btn.querySelector('[data-pray-badge]');
+      const initial = parseInt(btn.getAttribute('data-pray-count') || '0', 10) || 0;
+      let count = typeof savedPrays[id] === 'number' && savedPrays[id] >= initial ? savedPrays[id] : initial;
+
+      const setActive = (active) => {
+        btn.classList.toggle('is-prayed', active);
+      };
+
+      const sync = () => {
+        btn.setAttribute('data-pray-count', String(count));
+        btn.setAttribute('aria-label', `Orar por este testimonio (${count} oraciones)`);
+        if (badge) badge.textContent = String(count);
+      };
+      sync();
+      setActive(count > initial);
+
+      btn.addEventListener('click', () => {
+        count += 1;
+        savedPrays[id] = count;
+        try { global.localStorage.setItem(PRAY_KEY, JSON.stringify(savedPrays)); } catch (_) {}
+        sync();
+        setActive(true);
+        if (badge) {
+          badge.classList.remove('is-pop');
+          void badge.offsetWidth;
+          badge.classList.add('is-pop');
+        }
+      });
+    });
 
     render(0);
     restartAuto();

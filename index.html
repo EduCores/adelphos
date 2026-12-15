@@ -91,7 +91,7 @@
                 </button>
 
                 <button id="slider-menu-btn" type="button" aria-label="Buscar y abrir menú de navegación"
-                  class="inline-flex items-center justify-center gap-[0.5cqw] rounded-full border border-[#0E5B5D]/15 bg-white/55 px-[0.7cqw] py-[0.3cqw] text-[#1D252C] hover:text-[#0E5B5D] hover:bg-white/80 backdrop-blur-sm transition-colors cursor-pointer">
+                  class="inline-flex items-center justify-center gap-[0.5cqw] rounded-full border border-[#0E5B5D]/15 bg-white/15 px-[0.7cqw] py-[0.3cqw] text-[#1D252C] hover:text-[#0E5B5D] hover:bg-white/80 backdrop-blur-sm transition-colors cursor-pointer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" class="w-[1.25cqw] h-[1.25cqw]" aria-hidden="true">
                     <circle cx="11" cy="11" r="8" />
@@ -123,7 +123,7 @@
                   <span data-nav-text>Inicio</span>
                   <span data-nav-underline aria-hidden="true" class="hidden"></span>
                 </a>
-                <a href="#causas" data-nav-id="nosotros"
+                <a href="#testimonios" data-nav-id="nosotros"
                   class="liquid-glass-nav__item font-body-eden text-[1.22cqw] whitespace-nowrap shrink-0 font-medium text-[#266769] hover:text-[#0E5B5D]">
                   <span data-nav-text>Nosotros</span>
                   <span data-nav-underline aria-hidden="true" class="hidden"></span>
@@ -175,12 +175,12 @@
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
-              <input id="slider-search-input" type="text" placeholder="Search gear or sections..."
-                aria-label="Search gear"
+              <input id="slider-search-input" type="text" placeholder="Buscar misiones o secciones..."
+                aria-label="Buscar misiones o secciones"
                 class="liquid-glass-input min-w-0 flex-1 rounded-xl px-2.5 py-1 text-xs text-[#111518] placeholder:text-[#6B7280]" />
               <button id="slider-search-go" type="button"
                 class="liquid-glass-btn liquid-glass-btn--teal font-medium text-xs gap-1.5 !min-h-[28px] !px-2.5 !py-1 !text-[11px] shrink-0">
-                <span>Go</span>
+                <span>Ir</span>
               </button>
             </div>
             <div class="pt-2 space-y-1">
@@ -193,7 +193,7 @@
               <button type="button" data-jump-target="#testimonios" class="lg-menu-nav-item font-body-eden">Testimonios</button>
               <button type="button" data-jump-target="#contacto-form" class="lg-menu-nav-item font-body-eden">Contacto</button>
               <button type="button" data-jump-target="#donar"
-                class="mt-2 liquid-glass-btn liquid-glass-btn--crimson-gold w-full justify-start !rounded-full !px-4 !py-2 !min-h-[38px] text-sm font-semibold">Donar
+                class="mt-2 liquid-glass-btn liquid-glass-btn--crimson-gold w-full py-3 px-5 text-sm font-semibold gap-2 min-h-[46px]">Donar
                 ahora</button>
             </div>
           </div>
@@ -373,9 +373,6 @@
         </div>
       </section>
 
-
-
-
       <!-- =================================================================
              SECTION 2.5: Causas Urgentes & Programas (Adaptado de Adelphos)
 
@@ -441,7 +438,7 @@
                 class="liquid-glass-btn px-5 py-2 text-xs sm:text-sm font-semibold min-h-[38px] !text-[#2C3A47]"><span
                   data-i18n="causes.tab.oriente">Oriente</span></button>
             </div>
-            <div class="flex items-center gap-2.5 ml-auto">
+            <div class="flex items-center justify-center gap-2.5 w-full sm:w-auto sm:ml-auto">
               <button type="button" data-carousel-prev="causesGrid" aria-label="Misión anterior"
                 class="liquid-glass-btn carousel-arrow-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"
@@ -766,13 +763,34 @@
                   </div>
 
                   <!-- Campo de monto -->
-                  <label for="amount" class="liquid-glass-input flex items-center gap-2 rounded-2xl px-4 py-3">
-                    <span class="font-display-eden text-xl font-bold text-[#0E5B5D]">$</span>
+                  <div class="liquid-glass-input relative z-20 flex items-center gap-2 rounded-2xl px-4 py-3">
+                    <span id="donate-currency-symbol"
+                      class="font-display-eden text-xl font-bold text-[#0E5B5D] shrink-0">$</span>
                     <input id="amount" inputmode="numeric" value="100.000"
-                      aria-label="Monto de la donación en pesos chilenos"
-                      class="w-full bg-transparent font-display-eden text-2xl font-extrabold text-[#0C1824] focus:outline-none tabular-nums" />
-                    <small class="text-xs font-bold tracking-wider text-[#5B6776]">CLP</small>
-                  </label>
+                      aria-label="Monto de la donación"
+                      class="w-full min-w-0 bg-transparent font-display-eden text-2xl font-extrabold text-[#0C1824] focus:outline-none tabular-nums" />
+                    <div id="donate-currency-combo" class="donate-currency-combo relative shrink-0">
+                      <button type="button" id="donate-currency-btn" role="combobox" aria-haspopup="listbox"
+                        aria-expanded="false" aria-controls="donate-currency-list" aria-label="Seleccionar moneda"
+                        class="donate-currency-trigger inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold tracking-wider text-[#0E5B5D] cursor-pointer">
+                        <span id="donate-currency-label">CLP</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round"
+                          class="donate-currency-chevron h-3 w-3 opacity-75 transition-transform duration-200" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
+                      <ul id="donate-currency-list" role="listbox" aria-label="Monedas disponibles" hidden
+                        class="donate-currency-menu">
+                        <li role="option" data-currency-opt="CLP" aria-selected="true" tabindex="0"
+                          class="donate-currency-opt is-active">CLP</li>
+                        <li role="option" data-currency-opt="US" aria-selected="false" tabindex="0"
+                          class="donate-currency-opt">US</li>
+                        <li role="option" data-currency-opt="EURO" aria-selected="false" tabindex="0"
+                          class="donate-currency-opt">EURO</li>
+                      </ul>
+                    </div>
+                  </div>
 
                   <!-- Chips de monto con 5560 Liquid Glass -->
                   <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="chips">
@@ -922,10 +940,10 @@
 
               <div class="mt-[2.2cqw] flex items-center gap-[1.8cqw]">
                 <button id="mslider-explore-btn" type="button"
-                  class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster gap-[1cqw] lg:!px-[2.2cqw] lg:!py-[0.95cqw] lg:lg:!text-[1.35cqw] font-semibold">
+                  class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster gap-[1vw] lg:!px-[2.2vw] lg:!py-[0.95vw] lg:!text-[1.35vw] font-semibold">
                   <span id="mslider-cta-text">Ver programa</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" class="w-[1.35cqw] h-[1.35cqw]" aria-hidden="true">
+                    stroke-linejoin="round" class="w-[1.35vw] h-[1.35vw]" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
                   </svg>
@@ -1383,29 +1401,40 @@
           <div class="absolute inset-x-0 top-[84.4%] z-30 flex flex-col items-center gap-[1.35cqw]">
             <div class="flex items-center justify-center gap-[1.15cqw]">
               <button id="gallery-prev-btn" type="button" aria-label="Foto anterior"
-                class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-[4.15cqw] h-[4.15cqw] !text-[#182634]">
+                class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-[5.25cqw] h-[5.25cqw] !text-[#182634]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  class="w-[1.65cqw] h-[1.65cqw]">
+                  class="w-[2.1cqw] h-[2.1cqw]">
                   <path d="m12 19-7-7 7-7" />
                   <path d="M19 12H5" />
                 </svg>
               </button>
               <button id="gallery-next-btn" type="button" aria-label="Foto siguiente"
-                class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-[4.15cqw] h-[4.15cqw] !text-[#182634]">
+                class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster !p-0 w-[5.25cqw] h-[5.25cqw]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  class="w-[1.65cqw] h-[1.65cqw]">
+                  class="w-[2.1cqw] h-[2.1cqw]">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </button>
             </div>
-            <p aria-live="polite" class="font-body-eden flex items-center gap-[0.9cqw] text-[1.18cqw] text-[#5B6776]">
-              <span id="gallery-caption-title" class="font-semibold text-[#0E5B5D]"></span>
-              <span aria-hidden="true" class="text-[#C2BCB0]">·</span>
-              <span id="gallery-caption-location"></span>
-              <span aria-hidden="true" class="text-[#C2BCB0]">·</span>
-              <span id="gallery-caption-counter" class="tabular-nums font-medium text-[#B3322D]"></span>
-            </p>
+            <div id="gallery-caption-summary" aria-live="polite"
+              class="liquid-glass-card font-body-eden mx-auto flex max-w-3xl flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-2.5 rounded-2xl sm:rounded-full px-5 sm:px-7 py-3 text-xs text-[#36404A]">
+              <div class="flex items-center gap-2">
+                <span aria-hidden="true"
+                  class="inline-block h-2 w-2 rounded-full bg-[#1E989B] shadow-[0_0_0_3px_rgba(30,152,155,0.2)]"></span>
+                <strong id="gallery-caption-title"
+                  class="font-display-eden text-sm sm:text-base font-extrabold text-[#0E5B5D]"></strong>
+              </div>
+              <span aria-hidden="true" class="hidden sm:block h-4 w-px bg-[#0E5B5D]/15"></span>
+              <div class="flex items-center gap-1.5">
+                <span id="gallery-caption-location" class="font-medium text-[#5B6776]"></span>
+              </div>
+              <span aria-hidden="true" class="hidden sm:block h-4 w-px bg-[#0E5B5D]/15"></span>
+              <div class="flex items-center gap-1.5">
+                <strong id="gallery-caption-counter"
+                  class="font-display-eden text-sm sm:text-base font-extrabold text-[#B3322D] tabular-nums"></strong>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1445,7 +1474,14 @@
                         <p class="text-xs font-medium text-[#5B6776]">Coordinadora de voluntarios · Santiago</p>
                       </div>
                     </div>
-                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                    <button type="button" data-pray-btn="t1" data-pray-count="128"
+                      aria-label="Orar por este testimonio (128 oraciones)" title="Sumar una oración"
+                      class="pray-btn relative mr-6 inline-flex shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#0E5B5D] transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E5B5D] rounded-lg">
+                      <img src="./img/pray-hands.png" alt="" aria-hidden="true" draggable="false"
+                        class="h-11 w-11 object-contain select-none" />
+                      <span data-pray-badge
+                        class="pray-badge pointer-events-none absolute -top-1 -right-6 z-10 inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums">128</span>
+                    </button>
                   </div>
                   <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
                     “Trabajar con Adelphos ha sido profundamente transformador. Ver cómo una comunidad en el altiplano o
@@ -1465,7 +1501,14 @@
                         <p class="text-xs font-medium text-[#5B6776]">Donante mensual · Valparaíso</p>
                       </div>
                     </div>
-                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                    <button type="button" data-pray-btn="t2" data-pray-count="94"
+                      aria-label="Orar por este testimonio (94 oraciones)" title="Sumar una oración"
+                      class="pray-btn relative mr-6 inline-flex shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#0E5B5D] transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E5B5D] rounded-lg">
+                      <img src="./img/pray-hands.png" alt="" aria-hidden="true" draggable="false"
+                        class="h-11 w-11 object-contain select-none" />
+                      <span data-pray-badge
+                        class="pray-badge pointer-events-none absolute -top-1 -right-6 z-10 inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums">94</span>
+                    </button>
                   </div>
                   <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
                     “Cada mes recibo un reporte claro de cómo se utilizó mi aporte. Esa transparencia es lo que me hizo
@@ -1484,7 +1527,14 @@
                         <p class="text-xs font-medium text-[#5B6776]">Egresada del programa de empleo</p>
                       </div>
                     </div>
-                    <span class="text-base tracking-widest text-[#F0A023]" aria-label="5 estrellas">★★★★★</span>
+                    <button type="button" data-pray-btn="t3" data-pray-count="156"
+                      aria-label="Orar por este testimonio (156 oraciones)" title="Sumar una oración"
+                      class="pray-btn relative mr-6 inline-flex shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#0E5B5D] transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E5B5D] rounded-lg">
+                      <img src="./img/pray-hands.png" alt="" aria-hidden="true" draggable="false"
+                        class="h-11 w-11 object-contain select-none" />
+                      <span data-pray-badge
+                        class="pray-badge pointer-events-none absolute -top-1 -right-6 z-10 inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums">156</span>
+                    </button>
                   </div>
                   <blockquote class="mt-5 font-body-eden text-base sm:text-lg leading-relaxed text-[#2C3A47]">
                     “Participé en el taller de gastronomía y emprendimiento, y hoy lidero mi propio negocio familiar. No
@@ -1494,7 +1544,7 @@
 
                 <!-- Controles del carrusel de testimonios -->
                 <div class="mt-6 flex items-center justify-between gap-4 pt-4 border-t border-[#0E5B5D]/10">
-                  <div class="flex items-center gap-2" id="tdots" role="tablist" aria-label="Selector de testimonios">
+                  <div class="liquid-glass-card inline-flex items-center gap-2.5 rounded-full px-4 py-2.5" id="tdots" role="tablist" aria-label="Selector de testimonios">
                     <button type="button" data-testi-dot="0" aria-label="Testimonio 1" aria-selected="true"
                       class="h-2.5 w-8 rounded-full bg-[#0E5B5D] transition-all duration-300 cursor-pointer border-0"></button>
                     <button type="button" data-testi-dot="1" aria-label="Testimonio 2" aria-selected="false"
@@ -1503,17 +1553,17 @@
                       class="h-2.5 w-2.5 rounded-full bg-[#0E5B5D]/25 hover:bg-[#0E5B5D]/50 transition-all duration-300 cursor-pointer border-0"></button>
                   </div>
 
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-2.5">
                     <button id="testi-prev-btn" type="button" aria-label="Testimonio anterior"
-                      class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-9 h-9 !text-[#0E5B5D]">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                      class="liquid-glass-btn liquid-glass-btn--poster !p-0 w-12 h-12 !text-[#0E5B5D]">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
                         <path d="M19 12H5" />
                         <path d="m12 19-7-7 7-7" />
                       </svg>
                     </button>
                     <button id="testi-next-btn" type="button" aria-label="Testimonio siguiente"
-                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster !p-0 w-9 h-9">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster !p-0 w-12 h-12">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
@@ -1554,8 +1604,9 @@
               </button>
               <div id="faq-panel-1" class="faq-panel px-6 pb-5 text-sm leading-relaxed text-[#4E5861]">
                 ¡Sí! Puedes organizar un desayuno solidario, cena comunitaria o campaña entre amigos y familia.
-                Escríbenos desde la sección de contacto y te entregamos material informativo, fotos de terreno y
-                acompañamiento oficial de Adelphos.
+                Escríbenos desde la sección de <a href="#contacto-form"
+                  class="font-semibold text-[#0E5B5D] underline decoration-[#0E5B5D]/40 underline-offset-2 hover:text-[#147477] hover:decoration-[#147477] transition-colors">contacto</a>
+                y te entregamos material informativo, fotos de terreno y acompañamiento oficial de Adelphos.
               </div>
             </article>
 
@@ -1794,44 +1845,15 @@
             class="footer-showcase-canvas relative w-full bg-gradient-to-r from-[#EBF3F3] via-[#F2F7F7] to-[#f8f7f2] overflow-hidden select-none">
             <!-- PART A: UPPER EDITORIAL SHOWCASE (Mapa África + Liberia + Familia Misionera + Continentes) -->
             <div class="prefooter-showcase relative w-full aspect-[733/740] overflow-hidden">
-              <!-- Mapa de África en colores Adelphos al lado izquierdo, equilibrado verticalmente -->
-              <div class="prefooter-map pointer-events-none absolute z-[1]"
-                style="left: 28%; top: 44%; width: 34%; transform: translate(-50%, -50%);">
-                <div class="relative w-full">
-                  <img src="./img/africa-map-adelphos.webp" alt="Mapa de África — presencia misionera Adelphos"
-                    draggable="false" loading="lazy" class="block h-auto w-full opacity-[0.28] select-none" />
-                  <!-- Pin identificador de Liberia (costa oeste de África) -->
-                  <div class="absolute z-[4] flex items-center gap-[0.55cqw]"
-                    style="left: 14.5%; top: 42%; transform: translate(-18%, -50%);">
-                    <span class="relative flex h-[1.35cqw] w-[1.35cqw] shrink-0 items-center justify-center">
-                      <span
-                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B3322D] opacity-65"></span>
-                      <span
-                        class="relative inline-flex h-[0.95cqw] w-[0.95cqw] rounded-full border-[0.18cqw] border-white bg-[#B3322D] shadow-[0_2px_8px_rgba(179,50,45,0.6)]"></span>
-                    </span>
-                    <span
-                      class="rounded-full border border-[#0E5B5D]/25 bg-white/92 px-[0.95cqw] py-[0.28cqw] font-body-eden text-[1.05cqw] font-bold tracking-[0.04em] text-[#0E5B5D] shadow-[0_6px_16px_-4px_rgba(14,91,93,0.28)] backdrop-blur-md whitespace-nowrap">
-                      Liberia
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Foto de la familia misionera sin fondo (+25% más grande, equilibrada verticalmente) -->
-              <img src="./img/back_prefooter_nobg.webp" width="1161" height="870" alt="Familia misionera Adelphos"
-                draggable="false" loading="lazy"
-                class="prefooter-family pointer-events-none absolute z-[3] h-auto object-contain"
-                style="left: 63%; top: 44%; width: 84%; transform: translate(-50%, -50%);" />
-
-              <!-- Nombre + Ubicación + Botones horizontales por continente en la parte inferior -->
-              <div class="absolute z-[12] flex flex-col items-center text-center select-text"
-                style="left: 5.5%; right: 5.5%; bottom: 4%;">
+              <!-- Título superior: Nombre + Ubicación -->
+              <header class="prefooter-header absolute z-[12] mt-[14%] flex flex-col items-center text-center select-text"
+                style="left: 5.5%; right: 5.5%; top: 0;">
                 <h2 id="footer-missionary-names"
                   class="font-display-eden text-[3.1cqw] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#0E5B5D]">
                   Samuel &amp; Grace Mensah
                 </h2>
                 <p id="footer-missionary-location"
-                  class="mt-[0.35cqw] mb-[1.35cqw] inline-flex items-center justify-center gap-[0.45cqw] font-body-eden text-[1.22cqw] font-semibold text-[#147477]">
+                  class="mt-[0.45cqw] inline-flex items-center justify-center gap-[0.45cqw] font-body-eden text-[1.22cqw] font-semibold text-[#147477]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                     class="w-[1.2cqw] h-[1.2cqw] text-[#B3322D]" aria-hidden="true">
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -1839,7 +1861,43 @@
                   </svg>
                   <span>Monrovia, Liberia · África</span>
                 </p>
+              </header>
 
+              <!-- Escenario visual: Mapa de África + Familia Misionera -->
+              <div class="prefooter-visual-stage pointer-events-none absolute inset-0">
+                <!-- Mapa de África en colores Adelphos al lado izquierdo, equilibrado verticalmente -->
+                <div class="prefooter-map pointer-events-none absolute z-[1]"
+                  style="left: 28%; top: 56%; width: 39.1%; transform: translate(-50%, -50%);">
+                  <div class="relative w-full">
+                    <img src="./img/africa-map-adelphos.webp" alt="Mapa de África — presencia misionera Adelphos"
+                      draggable="false" loading="lazy" class="block h-auto w-full opacity-[0.28] select-none" />
+                    <!-- Pin identificador de Liberia (costa oeste de África) -->
+                    <div class="absolute z-[4] flex items-center gap-[0.55cqw]"
+                      style="left: 14.5%; top: 42%; transform: translate(-18%, -50%);">
+                      <span class="relative flex h-[1.35cqw] w-[1.35cqw] shrink-0 items-center justify-center">
+                        <span
+                          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B3322D] opacity-65"></span>
+                        <span
+                          class="relative inline-flex h-[0.95cqw] w-[0.95cqw] rounded-full border-[0.18cqw] border-white bg-[#B3322D] shadow-[0_2px_8px_rgba(179,50,45,0.6)]"></span>
+                      </span>
+                      <span
+                        class="rounded-full border border-[#0E5B5D]/25 bg-white/92 px-[0.95cqw] py-[0.28cqw] font-body-eden text-[1.05cqw] font-bold tracking-[0.04em] text-[#0E5B5D] shadow-[0_6px_16px_-4px_rgba(14,91,93,0.28)] backdrop-blur-md whitespace-nowrap">
+                        Liberia
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Foto de la familia misionera sin fondo (+25% más grande, equilibrada verticalmente) -->
+                <img src="./img/back_prefooter_nobg.webp" width="1161" height="870" alt="Familia misionera Adelphos"
+                  draggable="false" loading="lazy"
+                  class="prefooter-family pointer-events-none absolute z-[3] h-auto max-w-none object-contain"
+                  style="left: 68%; top: 56%; width: 103.5%; transform: translate(-50%, -50%);" />
+              </div>
+
+              <!-- Botones horizontales por continente en la parte inferior -->
+              <div class="prefooter-controls absolute z-[12] flex flex-col items-center text-center select-text"
+                style="left: 5.5%; right: 5.5%; bottom: 4%;">
                 <div class="flex flex-wrap items-center justify-center gap-[1.3cqw]" role="tablist"
                   aria-label="Seleccionar continente de misioneros">
                   <button type="button" data-continent-id="africa" aria-pressed="true"
