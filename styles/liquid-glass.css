@@ -1338,15 +1338,6 @@ html.is-smooth-scrolling {
   transition: none;
 }
 
-#mslider-card-thumb {
-  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#mslider-card-thumb.is-fading {
-  opacity: 0.25;
-  transform: scale(0.95);
-}
-
 /* ============================================================================
    RESPONSIVE: TABLET (<= 1023px) & MÓVIL (<= 767px)
    Para secciones basadas en cqw: TopBar, Header, Hero Slider, Mission Slider,
@@ -1463,23 +1454,25 @@ html.is-smooth-scrolling {
     top: auto !important;
     width: 100% !important;
     max-width: 42rem;
-    padding: 8.5rem 1.5rem 2rem !important;
+    padding: calc(8.5rem - 24px) 1.5rem 2rem !important;
   }
 
   #header-slider .hero-content-block h1 {
     font-size: clamp(2.35rem, 5.5vw, 3.35rem) !important;
     line-height: 1.05 !important;
+    letter-spacing: -0.045em !important;
   }
 
   #header-slider #slider-desc {
     font-size: 1rem !important;
     line-height: 1.5 !important;
+    letter-spacing: -0.015em !important;
     max-width: 34rem !important;
-    margin-top: 1rem !important;
+    margin-top: 0.75rem !important;
   }
 
   #header-slider .hero-content-block>div {
-    margin-top: 1.5rem !important;
+    margin-top: 2.6rem !important;
     gap: 1.25rem !important;
     flex-wrap: wrap;
   }
@@ -1576,23 +1569,9 @@ html.is-smooth-scrolling {
     max-width: 36rem;
   }
 
-  #mission-slider .mission-slider-content>div:first-child {
-    padding: 0.35rem 0.85rem !important;
-    gap: 0.45rem !important;
-  }
-
-  #mission-slider .mission-slider-content>div:first-child>span:first-child {
-    width: 0.45rem !important;
-    height: 0.45rem !important;
-  }
-
-  #mslider-kicker {
-    font-size: 0.8rem !important;
-  }
-
   #mission-slider h2 {
     font-size: clamp(1.85rem, 4.5vw, 2.5rem) !important;
-    margin-top: 0.85rem !important;
+    margin-top: 0 !important;
   }
 
   #mslider-desc {
@@ -1622,21 +1601,6 @@ html.is-smooth-scrolling {
     display: none !important;
   }
 
-  #mission-slider .mission-slider-caption {
-    position: relative !important;
-    left: auto !important;
-    bottom: auto !important;
-    gap: 0.55rem !important;
-  }
-
-  #mission-slider .mission-slider-caption>span:first-child {
-    width: 1.5rem !important;
-  }
-
-  #mslider-caption {
-    font-size: 0.85rem !important;
-  }
-
   [data-blog-id] {
     font-size: 0.9rem !important;
     padding: 0.65rem 1.2rem !important;
@@ -1644,6 +1608,7 @@ html.is-smooth-scrolling {
 
   #mission-slider .mission-slider-controls {
     position: relative !important;
+    left: auto !important;
     right: auto !important;
     bottom: auto !important;
     width: 100% !important;
@@ -1653,12 +1618,6 @@ html.is-smooth-scrolling {
     border-radius: 1rem !important;
   }
 
-  #mslider-card-thumb {
-    width: 3.75rem !important;
-    height: 3.25rem !important;
-    border-radius: 0.65rem !important;
-  }
-
   #mslider-card-title {
     font-size: 0.92rem !important;
   }
@@ -1666,6 +1625,11 @@ html.is-smooth-scrolling {
   #mslider-card-index,
   #mslider-card-sub {
     font-size: 0.76rem !important;
+  }
+
+  #mslider-card-sub {
+    gap: 0.5rem !important;
+    margin-top: 0.35rem !important;
   }
 
   #mslider-prev-btn,
@@ -2022,7 +1986,7 @@ html.is-smooth-scrolling {
   }
 
   #header-slider .hero-content-block {
-    padding: 8.5rem 1rem 1.5rem !important;
+    padding: calc(8.5rem - 24px) 1rem 1.5rem !important;
   }
 
   #header-slider .hero-content-block h1 {
@@ -2033,8 +1997,8 @@ html.is-smooth-scrolling {
   #header-slider #slider-desc {
     font-size: 0.95rem !important;
     line-height: 1.5 !important;
-    max-width: 100% !important;
-    margin-top: 0.85rem !important;
+    max-width: 62% !important;
+    margin-top: 0.65rem !important;
   }
 
   #header-slider .hero-cta-row {

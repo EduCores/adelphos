@@ -49,6 +49,35 @@ body {
   background-color: #f8f7f2;
 }
 
+/* Hero background random video layer (behind transparent top of hero images) */
+#header-slider .hero-bg-video-stage {
+  opacity: 0.85;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.28) 26%, #000 58%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.28) 26%, #000 58%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+#header-slider .hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+#header-slider .hero-bg-video.is-active {
+  opacity: 1;
+}
+
 .gallery-canvas {
   container-type: inline-size;
   background-color: transparent;

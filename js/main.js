@@ -417,7 +417,6 @@
       menuBtn.addEventListener('click', () => {
         menuOpen = !menuOpen;
         if (menuPopover) menuPopover.classList.toggle('hidden', !menuOpen);
-        if (menuOpen && searchInput) searchInput.focus();
       });
     }
 
@@ -2286,7 +2285,6 @@
       document.getElementById('mslider-bg-img-2'),
     ];
     const contentEl = slider.querySelector('.mission-slider-content');
-    const thumb = document.getElementById('mslider-card-thumb');
     const bar = document.getElementById('mslider-progress-bar');
 
     // Preload mission slider images for instant crossfade
@@ -2308,7 +2306,6 @@
       set('mslider-callout-title', s.calloutTitle);
       set('mslider-callout-sub', s.calloutSub);
       set('mslider-card-title', s.cardTitle);
-      set('mslider-card-sub', s.cardSub);
       set('mslider-card-index', '0' + (idx + 1) + '/0' + slides.length);
       if (bar) bar.style.width = ((idx + 1) / slides.length) * 100 + '%';
     }
@@ -2326,10 +2323,6 @@
         if (bgLayers[1]) {
           bgLayers[1].classList.add('is-inactive');
           bgLayers[1].classList.remove('is-active');
-        }
-        if (thumb) {
-          thumb.src = s.img;
-          thumb.alt = s.title1 + ' ' + s.title2;
         }
         applyText(s);
         return;
@@ -2369,15 +2362,9 @@
         contentEl.classList.remove('is-entering');
         contentEl.classList.add('is-leaving');
       }
-      if (thumb) thumb.classList.add('is-fading');
 
       textSwapTimer = setTimeout(() => {
         applyText(s);
-        if (thumb) {
-          thumb.src = s.img;
-          thumb.alt = s.title1 + ' ' + s.title2;
-          thumb.classList.remove('is-fading');
-        }
         if (contentEl) {
           contentEl.classList.remove('is-leaving');
           contentEl.classList.add('is-entering');
@@ -2403,13 +2390,11 @@
 
     const prevBtn = document.getElementById('mslider-prev-btn');
     const nextBtn = document.getElementById('mslider-next-btn');
-    const ringBtn = document.getElementById('mslider-360-btn');
     const exploreBtn = document.getElementById('mslider-explore-btn');
     const calloutBtn = document.getElementById('mslider-callout-btn');
 
     if (prevBtn) prevBtn.addEventListener('click', () => { step(-1); startAuto(); });
     if (nextBtn) nextBtn.addEventListener('click', () => { step(1); startAuto(); });
-    if (ringBtn) ringBtn.addEventListener('click', () => { step(1); startAuto(); });
 
     const goToProgram = () => {
       const s = slides[idx];
@@ -2645,11 +2630,202 @@
     });
   }
 
+  /* -------------------- HERO BACKGROUND VIDEO CROSSFADER -------------------- */
+  function initHeroBgVideos() {
+    const sliderEl = document.getElementById('header-slider');
+    const videoA = document.getElementById('hero-bg-video-a');
+    const videoB = document.getElementById('hero-bg-video-b');
+    if (!sliderEl || !videoA || !videoB) return;
+
+    const sources = [
+      './video/back.mp4',
+      './video/back1.mp4',
+      './video/back2.mp4',
+      './video/back5.mp4',
+    ];
+    const videos = [videoA, videoB];
+    const FADE_MS = 1800;
+    const CLIP_MS = 11000;
+
+    videos.forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.loop = false;
+    });
+
+    let bag = [];
+    let currentSrc = null;
+    let activeIdx = -1;
+    let transitioning = false;
+    let switchTimer = null;
+    let cleanupTimer = null;
+    let inViewport = true;
+
+    function refillBag() {
+      const next = sources.slice();
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      if (currentSrc && next.length > 1 && next[next.length - 1] === currentSrc) {
+        const swapIdx = Math.floor(Math.random() * (next.length - 1));
+        [next[next.length - 1], next[swapIdx]] = [next[swapIdx], next[next.length - 1]];
+      }
+      bag = next;
+    }
+
+    function pickNextSource() {
+      if (!bag.length) refillBag();
+      return bag.pop();
+    }
+
+    function resetVideoInstant(video) {
+      video.style.transition = 'none';
+      video.classList.remove('is-active');
+      void video.offsetWidth;
+      video.style.transition = '';
+    }
+
+    function isVisible() {
+      return !document.hidden && inViewport;
+    }
+
+    function scheduleNext(video, ownerIdx) {
+      if (switchTimer) clearTimeout(switchTimer);
+      if (!isVisible()) return;
+      const durMs = Number.isFinite(video.duration) && video.duration > 3 ? video.duration * 1000 : CLIP_MS;
+      const elapsedMs = (video.currentTime || 0) * 1000;
+      const remainingMs = Math.max(0, durMs - elapsedMs);
+      const waitMs = Math.max(1200, Math.min(CLIP_MS, remainingMs - FADE_MS - 500));
+
+      switchTimer = setTimeout(() => {
+        if (activeIdx === ownerIdx && isVisible()) {
+          transitionTo(pickNextSource());
+        }
+      }, waitMs);
+
+      video.onended = () => {
+        if (activeIdx === ownerIdx && !transitioning && isVisible()) {
+          transitionTo(pickNextSource());
+        }
+      };
+    }
+
+    function transitionTo(src, attempt = 0) {
+      if (transitioning) return;
+      transitioning = true;
+      if (switchTimer) clearTimeout(switchTimer);
+      if (cleanupTimer) clearTimeout(cleanupTimer);
+
+      const nextIdx = activeIdx === 0 ? 1 : 0;
+      const incoming = videos[nextIdx];
+      const outgoing = activeIdx >= 0 ? videos[activeIdx] : null;
+
+      resetVideoInstant(incoming);
+      incoming.onended = null;
+      incoming.style.zIndex = '2';
+      if (outgoing) outgoing.style.zIndex = '1';
+
+      let settled = false;
+      let fallbackTimer = null;
+
+      const finishSetup = () => {
+        incoming.removeEventListener('canplay', onReady);
+        incoming.removeEventListener('loadeddata', onReady);
+        incoming.removeEventListener('error', onError);
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+      };
+
+      const startCrossfade = () => {
+        if (settled) return;
+        settled = true;
+        finishSetup();
+
+        const playPromise = incoming.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+
+        requestAnimationFrame(() => {
+          incoming.classList.add('is-active');
+        });
+
+        activeIdx = nextIdx;
+        currentSrc = src;
+
+        cleanupTimer = setTimeout(() => {
+          if (outgoing) {
+            outgoing.pause();
+            outgoing.onended = null;
+            resetVideoInstant(outgoing);
+            outgoing.style.zIndex = '0';
+          }
+          transitioning = false;
+          scheduleNext(incoming, nextIdx);
+        }, FADE_MS + 100);
+      };
+
+      const onReady = () => startCrossfade();
+      const onError = () => {
+        if (settled) return;
+        settled = true;
+        finishSetup();
+        transitioning = false;
+        if (attempt + 1 < sources.length) {
+          transitionTo(pickNextSource(), attempt + 1);
+        }
+      };
+
+      incoming.addEventListener('canplay', onReady, { once: true });
+      incoming.addEventListener('loadeddata', onReady, { once: true });
+      incoming.addEventListener('error', onError, { once: true });
+      fallbackTimer = setTimeout(startCrossfade, 6000);
+
+      incoming.src = src;
+      incoming.load();
+    }
+
+    function syncPlaybackState() {
+      const activeVideo = activeIdx >= 0 ? videos[activeIdx] : null;
+      if (!isVisible()) {
+        if (switchTimer) clearTimeout(switchTimer);
+        if (activeVideo && !activeVideo.paused) activeVideo.pause();
+        return;
+      }
+      if (activeVideo) {
+        if (activeVideo.paused) {
+          const p = activeVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        if (!transitioning) scheduleNext(activeVideo, activeIdx);
+      } else if (!transitioning) {
+        transitionTo(pickNextSource());
+      }
+    }
+
+    document.addEventListener('visibilitychange', syncPlaybackState);
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          inViewport = entries.some((e) => e.isIntersecting);
+          syncPlaybackState();
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(sliderEl);
+    }
+
+    transitionTo(pickNextSource());
+  }
+
   /* -------------------- BOOTSTRAP -------------------- */
   document.addEventListener('DOMContentLoaded', () => {
     const enquiry = initEnquiryModal();
     initAnchorSmoothScroll();
     initHeaderSlider(enquiry.open);
+    initHeroBgVideos();
     initMissionSlider(enquiry.open);
     initHeroKpis();
     initHorizontalCarousels();

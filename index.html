@@ -34,12 +34,18 @@
       <section aria-label="Header and Hero Slider" data-component="DecodedHeaderSlider" class="w-full">
         <div id="header-slider" data-testid="decoded-header-slider"
           class="slider-canvas relative w-full aspect-[1752/2097] overflow-hidden select-none bg-[#f8f7f2]">
+          <!-- BACKDROP VIDEO LAYER (última capa, visible por transparencia superior del hero) -->
+          <div id="hero-bg-video-stage" aria-hidden="true"
+            class="hero-bg-video-stage pointer-events-none absolute top-0 left-0 right-0 z-0 h-[48%] overflow-hidden">
+            <video id="hero-bg-video-a" class="hero-bg-video" muted playsinline preload="auto"></video>
+            <video id="hero-bg-video-b" class="hero-bg-video" muted playsinline preload="auto"></video>
+          </div>
           <img id="slider-bg-img" src="./img/back_slider1B.webp" alt="Misión humanitaria Adelphos en terreno"
             draggable="false"
-            class="pointer-events-none absolute inset-0 top-0 left-0 z-0 m-0 block h-full w-full p-0 object-cover object-top opacity-100 scale-100 transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
+            class="pointer-events-none absolute inset-0 top-0 left-0 z-[2] m-0 block h-full w-full p-0 object-cover object-top opacity-100 scale-100 transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
           <img id="slider-bg-img-2" src="./img/back_slider2B.webp" alt="Misión humanitaria Adelphos en comunidad"
             draggable="false"
-            class="pointer-events-none absolute inset-0 top-0 left-0 z-[1] m-0 block h-full w-full p-0 object-cover object-top opacity-0 scale-[1.03] transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
+            class="pointer-events-none absolute inset-0 top-0 left-0 z-[3] m-0 block h-full w-full p-0 object-cover object-top opacity-0 scale-[1.03] transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]" />
 
           <!-- 360° Interactive Orbit Halo -->
           <div id="slider-360-halo" aria-live="polite"
@@ -927,15 +933,8 @@
 
             <!-- LEFT MISSION SLIDE CONTENT -->
             <div class="mission-slider-content absolute z-[12] select-text" style="left: 5.034%; top: 18%; width: 44%;">
-              <div
-                class="inline-flex items-center gap-[0.65cqw] rounded-full border border-white/35 bg-[#0E5B5D]/65 px-[1.2cqw] py-[0.42cqw] backdrop-blur-sm shadow-[0_4px_12px_-4px_rgba(0,0,0,0.28)]">
-                <span aria-hidden="true" class="inline-block h-[0.55cqw] w-[0.55cqw] rounded-full bg-[#F0A023]"></span>
-                <span id="mslider-kicker"
-                  class="font-body-eden text-[0.95cqw] font-semibold tracking-[0.04em] text-white">Latinoamérica</span>
-              </div>
-
               <h2
-                class="mt-[1.45cqw] font-display-eden text-[4.55cqw] font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)]">
+                class="font-display-eden text-[4.55cqw] font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)]">
                 <span id="mslider-title-1" class="block">Comedores y</span>
                 <span id="mslider-title-2" class="block text-[#9AEAE8]">Ayuda en Terreno</span>
               </h2>
@@ -957,15 +956,6 @@
                   </svg>
                 </button>
               </div>
-            </div>
-
-            <!-- Bottom-Left Caption -->
-            <div class="mission-slider-caption absolute z-[11] flex items-center gap-[0.8cqw]"
-              style="left: 5.034%; bottom: 5.895%;">
-              <span class="h-[1px] w-[2.1cqw] bg-white/65" aria-hidden="true"></span>
-              <span id="mslider-caption"
-                class="font-body-eden text-[1.02cqw] font-medium tracking-[0.02em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">Chile
-                &amp; Perú · Bolivia &amp; Guatemala</span>
             </div>
 
             <!-- UPPER-RIGHT CALLOUT + DOTTED LEADER -->
@@ -1006,59 +996,40 @@
               </button>
             </div>
 
-            <!-- MID-RIGHT 360° RING -->
-            <button id="mslider-360-btn" type="button" aria-label="Siguiente programa regional"
-              class="mission-slider-desktop group absolute z-[15] flex items-center justify-center rounded-full bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
-              style="left: 86.395%; top: 46.737%; width: 7.891%; height: 12.211%;">
-              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true"
-                class="h-full w-full transition-transform duration-500 group-hover:rotate-45">
-                <circle cx="40" cy="40" r="35" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" />
-                <path d="M40 5 A 35 35 0 0 1 73.5 50" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
-                <path d="M70 46 L73.8 51 L77 45.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-              <span
-                class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]">
-                <span class="font-display-eden text-[1.55cqw] font-semibold leading-none tabular-nums">360°</span>
-                <span class="mt-[0.22cqw] font-body-eden text-[0.74cqw] text-white/90">En Terreno</span>
-              </span>
-            </button>
-
-            <!-- BOTTOM-RIGHT SLIDER SWITCHER CARD -->
+            <!-- BOTTOM-LEFT SLIDER SWITCHER CARD -->
             <div role="region" aria-label="Controles de programas por región"
-              class="mission-slider-controls absolute z-[16] flex items-center gap-[1.1cqw] rounded-[1.5cqw] border border-white/28 bg-[#0E282A]/78 p-[0.85cqw] text-white shadow-[0_18px_36px_-10px_rgba(0,0,0,0.45)] backdrop-blur-md"
-              style="right: 1.497%; bottom: 7.579%; width: 22%;">
-              <img id="mslider-card-thumb" src="./img/real/mission-latam.webp" alt="Comedores y Ayuda en Terreno"
-                class="h-[5.4cqw] w-[6.6cqw] shrink-0 rounded-[0.9cqw] object-cover border border-white/25" />
-              <div class="min-w-0 flex-1 pr-[0.3cqw]">
-                <div class="flex items-center justify-between gap-1">
+              class="mission-slider-controls absolute z-[16] flex items-center rounded-[1.6cqw] border border-white/28 p-[1.4cqw] text-white shadow-[0_18px_36px_-10px_rgba(0,0,0,0.45)] backdrop-blur-md"
+              style="left: 5.034%; bottom: 6.2%; width: 38%; background-color: color-mix(in oklab, #0e282a00 78%, transparent);">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
                   <span id="mslider-card-title"
-                    class="truncate font-body-eden text-[1.15cqw] font-semibold leading-tight text-white">Latinoamérica</span>
+                    class="truncate font-body-eden text-[1.65cqw] font-semibold leading-tight text-white">Latinoamérica</span>
                   <span id="mslider-card-index"
-                    class="font-body-eden text-[0.88cqw] text-[#F0A023] tabular-nums shrink-0">01/03</span>
+                    class="font-body-eden text-[1.22cqw] text-[#F0A023] tabular-nums shrink-0">01/03</span>
                 </div>
                 <p id="mslider-card-sub"
-                  class="mt-[0.3cqw] line-clamp-2 font-body-eden text-[0.88cqw] leading-[1.3] text-white/80">
-                  Ayuda en terreno
+                  class="mt-[0.55cqw] flex items-center gap-[0.75cqw] font-body-eden text-[1.15cqw] font-medium tracking-[0.02em] leading-[1.35] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+                  <span class="h-[1px] w-[1.8cqw] min-w-[14px] shrink-0 bg-white/65" aria-hidden="true"></span>
+                  <span id="mslider-caption" class="truncate">Chile &amp; Perú · Bolivia &amp; Guatemala</span>
                 </p>
-                <div class="mt-[0.55cqw] flex items-center justify-between gap-2">
-                  <div class="h-[0.22cqw] flex-1 overflow-hidden rounded-full bg-white/22">
+                <div class="mt-[1.05cqw] flex items-center justify-between gap-3">
+                  <div class="h-[0.32cqw] min-h-[3px] flex-1 overflow-hidden rounded-full bg-white/22">
                     <div id="mslider-progress-bar" class="h-full rounded-full bg-[#F0A023] transition-all duration-300"
                       style="width: 33.333%"></div>
                   </div>
-                  <div class="flex items-center gap-[0.45cqw] shrink-0">
+                  <div class="flex items-center gap-[0.65cqw] shrink-0">
                     <button id="mslider-prev-btn" type="button" aria-label="Programa anterior"
-                      class="inline-flex h-[1.8cqw] w-[1.8cqw] items-center justify-center rounded-[0.80cqw] border border-white/30 bg-white/12 text-white hover:bg-white/28 transition-colors cursor-pointer">
+                      class="inline-flex h-[2.6cqw] w-[2.6cqw] items-center justify-center rounded-[0.9cqw] border border-white/30 bg-white/12 text-white hover:bg-white/28 transition-colors cursor-pointer">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        class="w-[0.95cqw] h-[0.95cqw]">
+                        class="w-[1.25cqw] h-[1.25cqw]">
                         <path d="m12 19-7-7 7-7" />
                         <path d="M19 12H5" />
                       </svg>
                     </button>
                     <button id="mslider-next-btn" type="button" aria-label="Siguiente programa"
-                      class="inline-flex h-[1.8cqw] w-[1.8cqw] items-center justify-center rounded-[0.80cqw] border border-white/40 bg-white/22 text-white hover:bg-[#F0A023] hover:text-[#111518] transition-colors cursor-pointer">
+                      class="inline-flex h-[2.6cqw] w-[2.6cqw] items-center justify-center rounded-[0.9cqw] border border-white/40 bg-white/22 text-white hover:bg-[#F0A023] hover:text-[#111518] transition-colors cursor-pointer">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        class="w-[0.95cqw] h-[0.95cqw]">
+                        class="w-[1.25cqw] h-[1.25cqw]">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
