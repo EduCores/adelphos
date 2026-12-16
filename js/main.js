@@ -8,6 +8,14 @@
 
   const D = global.AdelphosData;
 
+  function debounce(fn, wait = 150) {
+    let timer = null;
+    return function debounced(...args) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), wait);
+    };
+  }
+
   let currentLang = 'ES';
   const languageListeners = [];
 
@@ -280,7 +288,7 @@
     }
 
     window.addEventListener('scroll', updateFloatingNav, { passive: true });
-    window.addEventListener('resize', syncNavIndicator);
+    window.addEventListener('resize', debounce(syncNavIndicator, 150));
     requestAnimationFrame(syncNavIndicator);
 
     function updateNavActiveOnly() {
@@ -344,6 +352,7 @@
     let autoplayTimer = null;
     let bgAutoplayTimer = null;
     let isHovered = false;
+    let heroInView = true;
     const prefersReducedMotion =
       global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -351,7 +360,7 @@
       if (bgAutoplayTimer) clearInterval(bgAutoplayTimer);
       bgAutoplayTimer = setInterval(() => {
         const videoOpen = videoModal && !videoModal.classList.contains('hidden');
-        if (isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
+        if (!heroInView || document.hidden || isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
         bgSlideIndex = bgSlideIndex === 0 ? 1 : 0;
         syncHeroBgSlider();
       }, 6500);
@@ -360,7 +369,7 @@
       if (autoplayTimer) clearInterval(autoplayTimer);
       autoplayTimer = setInterval(() => {
         const videoOpen = videoModal && !videoModal.classList.contains('hidden');
-        if (isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
+        if (!heroInView || document.hidden || isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
         slideIndex = D.stepIndex(slideIndex, 1, D.HERO_SLIDES.length);
         renderSlide();
       }, 6000);
@@ -471,7 +480,7 @@
         }
       };
       syncDonarPlacement();
-      window.addEventListener('resize', syncDonarPlacement);
+      window.addEventListener('resize', debounce(syncDonarPlacement, 150));
     }
 
     const openVideo = () => videoModal && videoModal.classList.remove('hidden');
@@ -494,6 +503,12 @@
       sliderEl.addEventListener('mouseleave', () => {
         isHovered = false;
       });
+      if ('IntersectionObserver' in global) {
+        const heroObs = new IntersectionObserver((entries) => {
+          heroInView = entries.some((e) => e.isIntersecting);
+        }, { threshold: 0.05 });
+        heroObs.observe(sliderEl);
+      }
     }
 
     renderSlide();
@@ -940,13 +955,13 @@
       }
     });
 
-    window.addEventListener('resize', () => {
+    window.addEventListener('resize', debounce(() => {
       const nextMode = getGalleryLayoutMode();
       if (nextMode !== lastLayoutMode) {
         lastLayoutMode = nextMode;
         renderGallery();
       }
-    });
+    }, 150));
 
     renderGallery();
   }
@@ -1740,6 +1755,7 @@
     let idx = 0;
     let timer = null;
     let paused = false;
+    let testiInView = true;
     const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function render(nextIdx) {
@@ -1761,7 +1777,7 @@
     function restartAuto() {
       if (timer) clearInterval(timer);
       timer = setInterval(() => {
-        if (!paused) render(idx + 1);
+        if (!paused && testiInView && !document.hidden) render(idx + 1);
       }, 5000);
     }
 
@@ -1789,6 +1805,12 @@
     if (box) {
       box.addEventListener('mouseenter', () => { paused = true; });
       box.addEventListener('mouseleave', () => { paused = false; });
+      if ('IntersectionObserver' in global) {
+        const testiObs = new IntersectionObserver((entries) => {
+          testiInView = entries.some((e) => e.isIntersecting);
+        }, { threshold: 0.05 });
+        testiObs.observe(box);
+      }
     }
 
     // Botones de oración con contador en globito
@@ -2276,6 +2298,7 @@
 
     let idx = 0;
     let hovered = false;
+    let missionInView = true;
     let timer = null;
     let activeLayer = 0;
     let textSwapTimer = null;
@@ -2384,7 +2407,7 @@
     function startAuto() {
       if (timer) clearInterval(timer);
       timer = setInterval(() => {
-        if (!hovered) step(1);
+        if (!hovered && missionInView && !document.hidden) step(1);
       }, 6000);
     }
 
@@ -2413,6 +2436,12 @@
 
     slider.addEventListener('mouseenter', () => { hovered = true; });
     slider.addEventListener('mouseleave', () => { hovered = false; });
+    if ('IntersectionObserver' in global) {
+      const missionObs = new IntersectionObserver((entries) => {
+        missionInView = entries.some((e) => e.isIntersecting);
+      }, { threshold: 0.05 });
+      missionObs.observe(slider);
+    }
 
     render(false);
     startAuto();
@@ -2465,11 +2494,11 @@
     ['causesGrid', 'blog-missions-track', 'blog-ministry-track'].forEach((id) => {
       syncOffscreenCards(document.getElementById(id), false);
     });
-    window.addEventListener('resize', () => {
+    window.addEventListener('resize', debounce(() => {
       ['causesGrid', 'blog-missions-track', 'blog-ministry-track'].forEach((id) => {
         syncOffscreenCards(document.getElementById(id), false);
       });
-    });
+    }, 150));
 
     const getStepWidth = (track, visibleCards) => {
       const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 24;
@@ -2820,12 +2849,26 @@
     transitionTo(pickNextSource());
   }
 
+  /* -------------------- PAUSE OFFSCREEN CSS ANIMATIONS -------------------- */
+  function initOffscreenAnimationPause() {
+    if (!('IntersectionObserver' in global)) return;
+    const targets = document.querySelectorAll('.testi-badge-spin, .animate-ping');
+    if (!targets.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      });
+    }, { threshold: 0.01 });
+    targets.forEach((el) => obs.observe(el));
+  }
+
   /* -------------------- BOOTSTRAP -------------------- */
   document.addEventListener('DOMContentLoaded', () => {
     const enquiry = initEnquiryModal();
     initAnchorSmoothScroll();
     initHeaderSlider(enquiry.open);
     initHeroBgVideos();
+    initOffscreenAnimationPause();
     initMissionSlider(enquiry.open);
     initHeroKpis();
     initHorizontalCarousels();
