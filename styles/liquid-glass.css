@@ -1070,7 +1070,7 @@ footer.project-footer {
 }
 
 footer.project-footer .footer-content {
-  padding-top: calc(var(--footer-art-h) * 0.94);
+  padding-top: calc(var(--footer-art-h) * 0.90);
 }
 
 footer.project-footer .footer-col-heading {
@@ -2119,7 +2119,7 @@ html.is-smooth-scrolling {
   }
 
   #header-slider .hero-content-block {
-    padding: calc(8.5rem - 24px) 1rem 1.5rem !important;
+    padding: calc(8.5rem - 14px) 1rem 1.5rem !important;
   }
 
   #header-slider .hero-content-block h1 {
@@ -2134,8 +2134,11 @@ html.is-smooth-scrolling {
     margin-top: 0.65rem !important;
   }
 
+  #header-slider .hero-content-block>div {
+    margin-top: 1.4rem !important;
+  }
+
   #header-slider .hero-cta-row {
-    margin-top: 1.25rem !important;
     gap: 0.65rem 0.75rem !important;
     flex-wrap: wrap !important;
   }

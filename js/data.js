@@ -53,8 +53,8 @@
       titleItalicWord: { ES: 'para', EN: 'for' },
       titleLine2: { ES: 'Las Naciones', EN: 'All Nations' },
       description: {
-        ES: 'Equipamos y sostenemos a misioneros que predican el Evangelio y fortalecen iglesias locales.',
-        EN: 'Equipping and supporting missionaries who preach the Gospel, disciple families, and strengthen local churches.',
+        ES: 'Equipamos y sostenemos a misioneros que predican el Evangelio e iglesias locales.',
+        EN: 'Equipping and supporting missionaries who preach the Gospel, and local churches.',
       },
       calloutTitle: { ES: 'Obra Misionera', EN: 'Mission Outreach' },
       calloutSub: { ES: 'En 3 continentes', EN: 'Across 3 continents' },
