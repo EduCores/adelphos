@@ -136,7 +136,7 @@
   const SOCIAL_HANDLE = 'adelphos_cl';
 
   /* -------------------- SECTION 3: GALLERY CAROUSEL -------------------- */
-  const GALLERY_CANVAS = { width: 800, height: 751 };
+  const GALLERY_CANVAS = { width: 800, height: 348 };
 
   const GALLERY_REGIONS = [
     { id: 'all', label: 'Todo el mundo', subtitle: 'Selección global de nuestras misiones humanitarias en terreno' },
@@ -146,11 +146,11 @@
   ];
 
   const CAROUSEL_SLOTS = [
-    { offset: -2, rect: { x: -58, y: 344, width: 154, height: 193 }, zIndex: 10, radiusCqw: 1.5, shadowClass: 'shadow-[0_14px_28px_-12px_rgba(14,40,42,0.34)]' },
-    { offset: -1, rect: { x: 96, y: 311, width: 207, height: 259 }, zIndex: 20, radiusCqw: 1.85, shadowClass: 'shadow-[0_22px_42px_-14px_rgba(14,40,42,0.34)]' },
-    { offset: 0, rect: { x: 270, y: 278, width: 260, height: 326 }, zIndex: 30, radiusCqw: 2.15, shadowClass: 'shadow-[0_32px_58px_-16px_rgba(12,34,36,0.46)]' },
-    { offset: 1, rect: { x: 497, y: 311, width: 207, height: 259 }, zIndex: 20, radiusCqw: 1.85, shadowClass: 'shadow-[0_22px_42px_-14px_rgba(14,40,42,0.34)]' },
-    { offset: 2, rect: { x: 704, y: 344, width: 154, height: 193 }, zIndex: 10, radiusCqw: 1.5, shadowClass: 'shadow-[0_14px_28px_-12px_rgba(14,40,42,0.34)]' },
+    { offset: -2, rect: { x: -58, y: 77, width: 154, height: 193 }, zIndex: 10, radiusCqw: 1.5, shadowClass: 'shadow-[0_14px_28px_-12px_rgba(14,40,42,0.34)]' },
+    { offset: -1, rect: { x: 96, y: 44, width: 207, height: 259 }, zIndex: 20, radiusCqw: 1.85, shadowClass: 'shadow-[0_22px_42px_-14px_rgba(14,40,42,0.34)]' },
+    { offset: 0, rect: { x: 270, y: 11, width: 260, height: 326 }, zIndex: 30, radiusCqw: 2.15, shadowClass: 'shadow-[0_32px_58px_-16px_rgba(12,34,36,0.46)]' },
+    { offset: 1, rect: { x: 497, y: 44, width: 207, height: 259 }, zIndex: 20, radiusCqw: 1.85, shadowClass: 'shadow-[0_22px_42px_-14px_rgba(14,40,42,0.34)]' },
+    { offset: 2, rect: { x: 704, y: 77, width: 154, height: 193 }, zIndex: 10, radiusCqw: 1.5, shadowClass: 'shadow-[0_14px_28px_-12px_rgba(14,40,42,0.34)]' },
   ];
 
   const GLOBAL_GALLERY_ITEMS = [

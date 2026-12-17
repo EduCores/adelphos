@@ -2397,14 +2397,14 @@ html.is-smooth-scrolling {
   #chatbot-toggle-btn,
   #whatsapp-float-btn {
     display: inline-flex !important;
-    width: 3.25rem !important;
-    height: 3.25rem !important;
+    width: 3.9rem !important;
+    height: 3.9rem !important;
   }
 
   #chatbot-toggle-btn svg,
   #whatsapp-float-btn svg {
-    width: 1.5rem !important;
-    height: 1.5rem !important;
+    width: 1.8rem !important;
+    height: 1.8rem !important;
   }
 
   #chatbot-panel {
