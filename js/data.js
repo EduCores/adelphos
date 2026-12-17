@@ -259,6 +259,8 @@
     },
   ];
 
+  const CURRENT_YEAR = new Date().getFullYear();
+
   const I18N = {
     ES: {
       'header.donate': 'Donar',
@@ -322,7 +324,7 @@
       'footer.col.4': 'Participa',
       'footer.col.5': 'Contacto',
       'footer.hq': 'Adelphos ONG Misionera · Santiago, Chile y Misiones Globales.',
-      'footer.copy': '© 2026 Adelphos ONG Misionera. Todos los derechos reservados.',
+      'footer.copy': '© ' + CURRENT_YEAR + ' Adelphos. Todos los derechos reservados.',
       'footer.bar.eyebrow': 'Sección 05',
       'footer.bar.title': 'Editorial y Pie de Página',
       'footer.bar.desc': 'Sección institucional con paleta teal, carmesí y dorado y botones liquid glass.',
@@ -415,7 +417,7 @@
       'footer.col.4': 'Legal',
       'footer.col.5': 'Contact',
       'footer.hq': 'Adelphos Missionary NGO · Santiago, Chile & Global Outreach.',
-      'footer.copy': '© 2026 Adelphos Missionary NGO. All rights reserved.',
+      'footer.copy': '© ' + CURRENT_YEAR + ' Adelphos. All rights reserved.',
       'footer.bar.eyebrow': 'Section 05',
       'footer.bar.title': 'Editorial & Footer Layout',
       'footer.bar.desc': 'Institutional footer with teal, crimson, and marigold palette and liquid glass buttons.',

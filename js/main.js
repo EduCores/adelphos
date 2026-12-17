@@ -36,6 +36,11 @@
   let scrollAnimRaf = null;
   let isProgrammaticScrolling = false;
   let scrollVeilEl = null;
+  let isScrollVeilActive = false;
+  let scrollVeilReleaseTimer = null;
+  let activeScrollCleanup = null;
+  let onScrollVeilStateChange = null;
+  let onProgrammaticScrollTarget = null;
 
   function getScrollGlassVeil() {
     if (!scrollVeilEl) {
@@ -54,11 +59,6 @@
         : targetOrSelector;
     if (!el) return;
 
-    if (scrollAnimRaf) {
-      cancelAnimationFrame(scrollAnimRaf);
-      scrollAnimRaf = null;
-    }
-
     const isTopHero = el.id === 'header-slider';
     const offset = isTopHero ? 0 : 68;
     const rect = el.getBoundingClientRect();
@@ -67,18 +67,51 @@
 
     const startY = window.scrollY;
     const delta = targetY - startY;
-    if (Math.abs(delta) < 2) return;
-
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      window.scrollTo(0, targetY);
+    if (Math.abs(delta) < 2) {
+      if (activeScrollCleanup) activeScrollCleanup();
       return;
     }
 
-    const useVeil = Boolean(options && options.withGlassVeil);
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      if (activeScrollCleanup) activeScrollCleanup();
+      window.scrollTo(0, targetY);
+      if (onProgrammaticScrollTarget) onProgrammaticScrollTarget(el);
+      return;
+    }
+
+    const useVeil =
+      options && typeof options.withGlassVeil === 'boolean'
+        ? options.withGlassVeil
+        : true;
+
+    if (activeScrollCleanup) {
+      activeScrollCleanup({ keepVeil: useVeil });
+    }
+
+    if (onProgrammaticScrollTarget) {
+      onProgrammaticScrollTarget(el);
+    }
+
     const veil = useVeil ? getScrollGlassVeil() : null;
     if (veil) {
+      if (scrollVeilReleaseTimer) {
+        clearTimeout(scrollVeilReleaseTimer);
+        scrollVeilReleaseTimer = null;
+      }
+      isScrollVeilActive = true;
+      if (onScrollVeilStateChange) onScrollVeilStateChange(true);
       requestAnimationFrame(() => veil.classList.add('is-active'));
+    } else {
+      if (scrollVeilReleaseTimer) {
+        clearTimeout(scrollVeilReleaseTimer);
+        scrollVeilReleaseTimer = null;
+      }
+      if (scrollVeilEl) scrollVeilEl.classList.remove('is-active');
+      if (isScrollVeilActive) {
+        isScrollVeilActive = false;
+        if (onScrollVeilStateChange) onScrollVeilStateChange(false);
+      }
     }
 
     const duration = Math.min(1650, Math.max(850, Math.abs(delta) * 0.55));
@@ -87,17 +120,41 @@
     html.classList.add('is-smooth-scrolling');
     isProgrammaticScrolling = true;
 
-    const finish = () => {
+    let veilDeactivated = false;
+    const deactivateVeil = () => {
+      if (!veil || veilDeactivated) return;
+      veilDeactivated = true;
+      veil.classList.remove('is-active');
+      if (scrollVeilReleaseTimer) clearTimeout(scrollVeilReleaseTimer);
+      scrollVeilReleaseTimer = setTimeout(() => {
+        scrollVeilReleaseTimer = null;
+        isScrollVeilActive = false;
+        if (onScrollVeilStateChange) onScrollVeilStateChange(false);
+      }, 300);
+    };
+
+    let cleaned = false;
+    const cleanupScroll = (opts) => {
+      if (cleaned) return;
+      cleaned = true;
       if (scrollAnimRaf) {
         cancelAnimationFrame(scrollAnimRaf);
         scrollAnimRaf = null;
       }
       isProgrammaticScrolling = false;
       html.classList.remove('is-smooth-scrolling');
-      if (veil) veil.classList.remove('is-active');
       window.removeEventListener('wheel', finish);
       window.removeEventListener('touchstart', finish);
+      if (activeScrollCleanup === cleanupScroll) {
+        activeScrollCleanup = null;
+      }
+      if (!(opts && opts.keepVeil)) {
+        deactivateVeil();
+      }
     };
+
+    const finish = () => cleanupScroll();
+    activeScrollCleanup = cleanupScroll;
 
     window.addEventListener('wheel', finish, { passive: true, once: true });
     window.addEventListener('touchstart', finish, { passive: true, once: true });
@@ -109,7 +166,7 @@
       window.scrollTo(0, Math.round(startY + delta * eased));
 
       if (veil && t >= 0.78) {
-        veil.classList.remove('is-active');
+        deactivateVeil();
       }
 
       if (t < 1) {
@@ -241,7 +298,6 @@
       // Feature items
       D.HERO_FEATURE_ITEMS.forEach((feat, idx) => {
         setText('slider-feat-title-' + idx, feat.title[lang]);
-        setText('slider-feat-sub-' + idx, feat.sub[lang]);
       });
 
       // Nav links + sliding indicator
@@ -265,6 +321,14 @@
 
     const navContainer = document.querySelector('nav.liquid-glass-nav');
     const navIndicator = navContainer ? navContainer.querySelector('.liquid-glass-nav__indicator') : null;
+    const navHomeAnchor =
+      navContainer && navContainer.parentNode
+        ? document.createComment('liquid-glass-nav-anchor')
+        : null;
+    if (navHomeAnchor && navContainer && navContainer.parentNode) {
+      navContainer.parentNode.insertBefore(navHomeAnchor, navContainer);
+    }
+
     function syncNavIndicator() {
       if (!navContainer || !navIndicator) return;
       const activeEl = navContainer.querySelector('.liquid-glass-nav__item.is-active');
@@ -280,15 +344,45 @@
 
     function updateFloatingNav() {
       if (!navContainer) return;
-      const shouldFloat = window.scrollY > 180;
-      if (navContainer.classList.contains('is-floating') !== shouldFloat) {
+      const isDesktopNav = window.innerWidth >= 900;
+      const shouldFloat = isDesktopNav && (window.scrollY > 180 || isScrollVeilActive);
+      const isCurrentlyFloating = navContainer.classList.contains('is-floating');
+      const needsPortal = shouldFloat && navContainer.parentNode !== document.body;
+      const needsRestore =
+        !shouldFloat &&
+        navHomeAnchor &&
+        navHomeAnchor.parentNode &&
+        navContainer.parentNode !== navHomeAnchor.parentNode;
+
+      if (isCurrentlyFloating !== shouldFloat || needsPortal || needsRestore) {
         navContainer.classList.toggle('is-floating', shouldFloat);
+        if (shouldFloat) {
+          if (navContainer.parentNode !== document.body) {
+            document.body.appendChild(navContainer);
+          }
+        } else if (
+          navHomeAnchor &&
+          navHomeAnchor.parentNode &&
+          navContainer.parentNode !== navHomeAnchor.parentNode
+        ) {
+          navHomeAnchor.parentNode.insertBefore(navContainer, navHomeAnchor.nextSibling);
+        }
+        syncNavIndicator();
         requestAnimationFrame(syncNavIndicator);
       }
     }
 
+    onScrollVeilStateChange = () => updateFloatingNav();
+
     window.addEventListener('scroll', updateFloatingNav, { passive: true });
-    window.addEventListener('resize', debounce(syncNavIndicator, 150));
+    window.addEventListener(
+      'resize',
+      debounce(() => {
+        updateFloatingNav();
+        syncNavIndicator();
+      }, 150),
+    );
+    updateFloatingNav();
     requestAnimationFrame(syncNavIndicator);
 
     function updateNavActiveOnly() {
@@ -303,15 +397,25 @@
       syncNavIndicator();
     }
 
+    const sectionNavMap = [
+      { selector: '#header-slider', id: 'home' },
+      { selector: '#causas', id: 'programas' },
+      { selector: '#gallery-section', id: 'galeria' },
+      { selector: '#blog', id: 'causas' },
+      { selector: '#testimonios', id: 'nosotros' },
+      { selector: '#contacto-form', id: 'contacto' },
+    ];
+
+    onProgrammaticScrollTarget = (targetEl) => {
+      if (!targetEl || !targetEl.matches) return;
+      const match = sectionNavMap.find((s) => targetEl.matches(s.selector));
+      if (match && activeNav !== match.id) {
+        activeNav = match.id;
+        updateNavActiveOnly();
+      }
+    };
+
     if ('IntersectionObserver' in window) {
-      const sectionNavMap = [
-        { selector: '#header-slider', id: 'home' },
-        { selector: '#causas', id: 'programas' },
-        { selector: '#gallery-section', id: 'galeria' },
-        { selector: '#blog', id: 'causas' },
-        { selector: '#testimonios', id: 'nosotros' },
-        { selector: '#contacto-form', id: 'contacto' },
-      ];
       const navObserver = new IntersectionObserver(
         (entries) => {
           if (isProgrammaticScrolling) return;
@@ -1585,8 +1689,8 @@
       if (!messagesEl) return;
       const bubble = document.createElement('div');
       bubble.className = isUser
-        ? 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0E5B5D] px-3 py-2 text-white leading-relaxed shadow-xs'
-        : 'max-w-[90%] rounded-2xl rounded-tl-sm border border-white/80 bg-white/85 p-3 leading-relaxed shadow-xs';
+        ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-gradient-to-r from-[#0E5B5D] to-[#147477] px-3.5 py-2 text-white leading-relaxed shadow-[0_6px_14px_-6px_rgba(14,91,93,0.45)]'
+        : 'max-w-[92%] rounded-xl rounded-tl-sm border border-[#0E5B5D]/12 bg-white/90 px-3.5 py-2.5 leading-relaxed text-[#2C3A47] shadow-[0_4px_12px_-6px_rgba(14,91,93,0.18)]';
       bubble.textContent = text;
       messagesEl.appendChild(bubble);
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -1671,6 +1775,7 @@
     const stories = {
       b1: {
         region: 'Latinoamérica',
+        datetime: '2026-01-08',
         date: '8 de enero, 2026',
         title: 'Programa de liderazgo juvenil inspira a una nueva generación',
         img: './img/real/program-edu-latam.webp',
@@ -1678,6 +1783,7 @@
       },
       b2: {
         region: 'África',
+        datetime: '2026-02-22',
         date: '22 de febrero, 2026',
         title: 'Comedores solidarios: 12.000 raciones servidas este trimestre',
         img: './img/real/africa-mali-food.webp',
@@ -1685,6 +1791,7 @@
       },
       b3: {
         region: 'Oriente',
+        datetime: '2026-03-15',
         date: '15 de marzo, 2026',
         title: 'Iglesias locales que multiplican el Evangelio en zonas rurales',
         img: './img/real/oriente-yemen-clinic.webp',
@@ -1692,21 +1799,24 @@
       },
       n1: {
         region: 'Ministerio Adelphos',
-        date: 'Nuestros Programas',
+        datetime: '2026-01-14',
+        date: '14 de enero, 2026',
         title: 'OCC CHILE',
         img: 'https://static.wixstatic.com/media/258bd6_2e836543f99f4ff29e7bfa94e59c55ac~mv2.jpg',
         body: 'Celebrando diez años de ministerio de OCC Chile. Agradecidos al Señor de ser parte del ministerio que realizan con los niños de Chile y el mundo.',
       },
       n2: {
         region: 'Oficina Adelphos',
-        date: 'Encuentro Misionero',
+        datetime: '2026-02-18',
+        date: '18 de febrero, 2026',
         title: 'MISIONES',
         img: 'https://static.wixstatic.com/media/258bd6_84a002c3543c46fbb26258ee924ad2b5~mv2.jpg',
         body: 'Desayuno misionero en la oficina de Adelphos, compartiendo visión, oración y próximos pasos para las misiones en terreno.',
       },
       n3: {
         region: 'Comunidad',
-        date: 'Marcamos la diferencia',
+        datetime: '2026-03-20',
+        date: '20 de marzo, 2026',
         title: 'ALCANCE COMUNITARIO',
         img: 'https://static.wixstatic.com/media/11062b_2fc1b2b79d304d32ac577331184ba183~mv2.jpg',
         body: 'Ayudamos a quienes más lo necesitan a través de redes solidarias, apoyo directo a familias y acompañamiento continuo en comunidad.',
@@ -1721,7 +1831,11 @@
         const story = stories[key];
         if (!story) return;
         if (regionEl) regionEl.textContent = story.region;
-        if (dateEl) dateEl.textContent = story.date;
+        if (dateEl) {
+          dateEl.textContent = story.date;
+          if (story.datetime) dateEl.setAttribute('datetime', story.datetime);
+          else dateEl.removeAttribute('datetime');
+        }
         if (titleEl) titleEl.textContent = story.title;
         if (imgEl) {
           imgEl.src = story.img;
@@ -2254,7 +2368,7 @@
         kicker: 'Latinoamérica · Chile, Perú y Bolivia',
         title1: 'Comedores y',
         title2: 'Ayuda en Terreno',
-        desc: 'Acompañamiento comunitario, comedores solidarios y apoyo escolar junto a familias en Chile, Perú, Bolivia y Guatemala.',
+        desc: 'Acompañamiento comunitario, comedores solidarios y apoyo escolar junto a las familias.',
         img: './img/real/mission-latam.webp',
         alt: 'Voluntarios y niños en comunidad andina de Latinoamérica',
         caption: 'Chile & Perú · Bolivia & Guatemala',
@@ -2269,7 +2383,7 @@
         kicker: 'África · Liberia, Ghana y Kenia',
         title1: 'Escuelas y',
         title2: 'Futuro en África',
-        desc: 'Envío de misioneros, discipulado y plantación de iglesias llevando la Palabra de Dios a Liberia, Ghana, Kenia y Tanzania.',
+        desc: 'Envío de misioneros, discipulado y plantación de iglesias llevando la Palabra de Dios a cada comunidad.',
         img: './img/real/hero-africa.webp',
         alt: 'Estudiantes en comunidad escolar acompañada por misiones en África Occidental',
         caption: 'Liberia & Ghana · Kenia & Tanzania',
@@ -2284,7 +2398,7 @@
         kicker: 'Oriente · Líbano, Jordania y Nepal',
         title1: 'Educación y',
         title2: 'Esperanza Viva',
-        desc: 'Refuerzo escolar, útiles, abrigo y acompañamiento cercano para niños y familias en Líbano, Jordania, India y Nepal.',
+        desc: 'Refuerzo escolar, útiles, abrigo y acompañamiento cercano para niños y familias.',
         img: './img/real/oriente-lebanon-school2.webp',
         alt: 'Niño escribiendo en su cuaderno en aula comunitaria de Líbano',
         caption: 'Líbano & Jordania · India & Nepal',

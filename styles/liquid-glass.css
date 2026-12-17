@@ -298,6 +298,31 @@
     inset 0 -3px 6px rgba(15, 23, 42, 0.18);
 }
 
+#enquiry-modal [data-basket-tier]:not(.liquid-glass-btn--active) {
+  --glint-tl: rgba(148, 163, 184, 0.14);
+  --glint-bl: rgba(148, 163, 184, 0.12);
+  --glint-br: rgba(196, 148, 72, 0.16);
+  --glint-tr: rgba(148, 163, 184, 0.12);
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+#enquiry-modal [data-basket-tier].liquid-glass-btn--active {
+  border-color: rgba(255, 252, 238, 0.94);
+  box-shadow:
+    0 11px 22px -6px rgba(142, 86, 12, 0.28),
+    0 4px 9px -2px rgba(142, 86, 12, 0.16),
+    0 0 0 1px rgba(212, 138, 24, 0.34),
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 6px rgba(142, 86, 12, 0.22),
+    inset 3.5px 0 6px rgba(255, 255, 255, 0.82),
+    inset -3.5px 0 6px rgba(255, 255, 255, 0.8),
+    inset 0 0 14px rgba(255, 244, 196, 0.48);
+}
+
+#enquiry-modal [data-basket-tier]:focus-visible {
+  outline-color: rgba(212, 138, 24, 0.72);
+}
+
 /* ============================================================================
    5560 LIQUID CRYSTAL GLASS PROGRESS BAR
    ============================================================================ */
@@ -447,6 +472,7 @@
   border-radius: 9999px;
   isolation: isolate;
   overflow: hidden;
+  user-select: none;
   background: linear-gradient(168deg,
       rgba(255, 255, 255, 0.22) 0%,
       rgba(255, 255, 255, 0.04) 48%,
@@ -879,7 +905,7 @@
     top: 0.85rem;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 60;
+    z-index: 48;
     padding: 0.34rem 0.44rem;
     gap: 0.2rem;
     background: linear-gradient(168deg,
@@ -984,26 +1010,99 @@
   letter-spacing: -0.02em;
 }
 
-.hero-spec-icon {
-  border-radius: 9999px;
+.liquid-glass-btn.hero-spec-icon,
+.liquid-glass-btn.hero-spec-icon:hover,
+.liquid-glass-btn.hero-spec-icon:active {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border-width: 2px;
   cursor: default;
   padding: 0;
-}
-
-.hero-spec-icon::before {
-  inset: 2px;
-}
-
-.hero-spec-icon:hover,
-.hero-spec-icon:active {
   transform: none;
   filter: none;
+  box-shadow:
+    0 11px 22px -6px rgba(14, 91, 93, 0.4),
+    0 4px 9px -2px rgba(14, 91, 93, 0.22),
+    0 0 0 1px rgba(14, 91, 93, 0.3),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 3px rgba(6, 44, 46, 0.24),
+    inset 2px 0 4px rgba(255, 255, 255, 0.32),
+    inset -2px 0 4px rgba(255, 255, 255, 0.32),
+    inset 0 0 12px rgba(190, 248, 248, 0.22);
+}
+
+.liquid-glass-btn.hero-spec-icon::before {
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 252, 252, 0.76);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(6, 44, 46, 0.16);
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(255, 255, 255, 0.14) 100%);
+}
+
+.liquid-glass-btn.hero-spec-icon::after {
+  border-radius: 50%;
 }
 
 @media (min-width: 1024px) {
   #header-slider .hero-specs-desktop {
     bottom: calc(3.2% + 4px) !important;
   }
+}
+
+/* Footer ilustrado superior (back_footer.png como cabeza con degradado hacia el cuerpo teal) */
+footer.project-footer {
+  --footer-art-h: 40cqw;
+  isolation: isolate;
+  margin-top: clamp(28px, 2.4cqw, 40px);
+  background: linear-gradient(180deg,
+      transparent 0%,
+      transparent calc(var(--footer-art-h) * 0.54),
+      rgba(14, 91, 93, 0.92) calc(var(--footer-art-h) * 0.74),
+      #0E5B5D var(--footer-art-h),
+      #0C5254 80%,
+      #0A4648 100%);
+}
+
+footer.project-footer .footer-content {
+  padding-top: calc(var(--footer-art-h) * 0.72);
+}
+
+.footer-top-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--footer-art-h);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer-top-art__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
+}
+
+.footer-top-art__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(14, 91, 93, 0) 0%,
+      rgba(14, 91, 93, 0) 52%,
+      rgba(14, 91, 93, 0.58) 74%,
+      #0E5B5D 100%);
+  pointer-events: none;
 }
 
 /* ============================================================================
@@ -1139,7 +1238,7 @@ html.is-smooth-scrolling {
 .nav-scroll-glass-veil {
   position: fixed;
   inset: 0;
-  z-index: 55;
+  z-index: 46;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.26) 0%, rgba(235, 243, 243, 0.34) 100%);
@@ -1341,7 +1440,7 @@ html.is-smooth-scrolling {
   .liquid-glass-badge,
   .liquid-glass-nav,
   .donate-currency-trigger,
-  [class*="backdrop-blur"] {
+  [class*="backdrop-blur"]:not(#slider-menu-popover) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -1439,10 +1538,10 @@ html.is-smooth-scrolling {
   }
 
   #header-slider #header-donar-btn {
-    padding: 0.55rem 1.15rem !important;
-    font-size: 0.9rem !important;
-    gap: 0.45rem !important;
-    min-height: 2.4rem !important;
+    padding: 0.7rem 1.4rem !important;
+    font-size: 0.95rem !important;
+    gap: 0.55rem !important;
+    min-height: 0 !important;
   }
 
   #header-slider #header-donar-btn svg {
@@ -1553,13 +1652,8 @@ html.is-smooth-scrolling {
   }
 
   #header-slider .hero-specs-desktop span[id^="slider-feat-title"] {
-    font-size: 0.98rem !important;
+    font-size: 0.86rem !important;
     margin-top: 0.42rem !important;
-  }
-
-  #header-slider .hero-specs-desktop span[id^="slider-feat-sub"] {
-    font-size: 0.84rem !important;
-    margin-top: 0.12rem !important;
   }
 
   /* 1b. Mission Slider (#mission-slider) */
@@ -1571,6 +1665,23 @@ html.is-smooth-scrolling {
     justify-content: space-between;
     padding: 2rem 1.75rem;
     gap: 1.5rem;
+  }
+
+  #mission-slider .mission-slider-bottom-stack {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    gap: 1.25rem !important;
+    margin-top: auto;
+  }
+
+  #mission-slider .mission-slider-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem !important;
   }
 
   #mission-slider .mission-slider-content {
@@ -1593,20 +1704,15 @@ html.is-smooth-scrolling {
     margin-top: 0.75rem !important;
   }
 
-  #mission-slider .mission-slider-content>div:last-child {
-    margin-top: 1.35rem !important;
-    gap: 1rem !important;
-  }
-
   #mslider-explore-btn {
-    padding: 0.7rem 1.4rem !important;
-    font-size: 0.95rem !important;
-    gap: 0.55rem !important;
+    padding: 0.85rem 1.65rem !important;
+    font-size: 1.05rem !important;
+    gap: 0.6rem !important;
   }
 
   #mslider-explore-btn svg {
-    width: 1.05rem !important;
-    height: 1.05rem !important;
+    width: 1.15rem !important;
+    height: 1.15rem !important;
   }
 
   #mission-slider .mission-slider-desktop {
@@ -1861,12 +1967,14 @@ html.is-smooth-scrolling {
 
   /* 4. Footer */
   footer[aria-label="Project footer"] {
+    --footer-art-h: 320px;
+    margin-top: 28px;
     min-height: auto !important;
     padding-bottom: 1.25rem;
   }
 
   footer[aria-label="Project footer"]>div:first-child {
-    padding: 2.75rem 2rem 1.5rem !important;
+    padding: calc(var(--footer-art-h) * 0.72) 2rem 1.5rem !important;
   }
 
   footer[aria-label="Project footer"] .grid.grid-cols-5 {
@@ -1901,7 +2009,7 @@ html.is-smooth-scrolling {
   }
 
   footer[aria-label="Project footer"] .flex.items-center.justify-between {
-    margin-top: 1.75rem !important;
+    margin-top: 2.5rem !important;
     gap: 1.5rem !important;
   }
 
@@ -1909,6 +2017,15 @@ html.is-smooth-scrolling {
     font-size: 0.94rem !important;
     line-height: 1.55 !important;
     max-width: 100% !important;
+  }
+
+  footer[aria-label="Project footer"] .footer-brand-copy {
+    gap: 1rem !important;
+  }
+
+  footer[aria-label="Project footer"] .footer-brand-mark {
+    height: 3.1rem !important;
+    width: auto !important;
   }
 
   footer[aria-label="Project footer"] .flex.items-center.justify-between>div:last-child {
@@ -1980,21 +2097,21 @@ html.is-smooth-scrolling {
   }
 
   #header-slider #header-donar-btn {
-    padding: 0.5rem 0.95rem !important;
-    font-size: 0.875rem !important;
-    gap: 0.4rem !important;
-    min-height: 2.25rem !important;
+    padding: 0.65rem 1.25rem !important;
+    font-size: 0.9rem !important;
+    gap: 0.5rem !important;
+    min-height: 0 !important;
   }
 
   #header-slider #header-donar-btn svg {
-    width: 1rem !important;
-    height: 1rem !important;
+    width: 1.05rem !important;
+    height: 1.05rem !important;
   }
 
   /* 1. Hero Slider móvil */
   #header-slider {
     min-height: 600px;
-    padding-bottom: 1.75rem;
+    padding-bottom: calc(1.75rem - 15px);
   }
 
   #header-slider .hero-content-block {
@@ -2021,22 +2138,27 @@ html.is-smooth-scrolling {
 
   #header-slider .hero-cta-row #header-donar-btn {
     margin-left: auto;
-    padding: 0.6rem 1.05rem !important;
-    font-size: 0.88rem !important;
-    gap: 0.4rem !important;
+    padding: 0.65rem 1.25rem !important;
+    font-size: 0.9rem !important;
+    gap: 0.5rem !important;
     min-height: 0 !important;
   }
 
   #header-slider .hero-cta-row #header-donar-btn svg {
-    width: 1rem !important;
-    height: 1rem !important;
+    width: 1.05rem !important;
+    height: 1.05rem !important;
   }
 
-  #header-slider #slider-explore-btn,
-  #mslider-explore-btn {
+  #header-slider #slider-explore-btn {
     padding: 0.65rem 1.25rem !important;
     font-size: 0.9rem !important;
     gap: 0.5rem !important;
+  }
+
+  #mslider-explore-btn {
+    padding: 0.78rem 1.5rem !important;
+    font-size: 0.98rem !important;
+    gap: 0.55rem !important;
   }
 
   #header-slider #slider-video-btn {
@@ -2049,7 +2171,7 @@ html.is-smooth-scrolling {
   }
 
   #header-slider .hero-specs-desktop {
-    padding: calc(1rem + 29px) 0.35rem 0 !important;
+    padding: calc(1rem + 44px) 0.35rem 0 !important;
     gap: 1.25rem !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -2064,6 +2186,16 @@ html.is-smooth-scrolling {
     min-height: 430px !important;
     padding: 1.5rem 1.25rem;
     gap: 1.25rem;
+  }
+
+  #mission-slider .mission-slider-bottom-stack {
+    gap: 1.1rem !important;
+  }
+
+  #mission-slider .mission-slider-footer-row {
+    flex-direction: column-reverse !important;
+    align-items: flex-start !important;
+    gap: 1.35rem !important;
   }
 
   #mission-slider h2 {
@@ -2193,8 +2325,13 @@ html.is-smooth-scrolling {
   }
 
   /* 4. Footer móvil */
+  footer[aria-label="Project footer"] {
+    --footer-art-h: 220px;
+    margin-top: 28px;
+  }
+
   footer[aria-label="Project footer"]>div:first-child {
-    padding: 2.25rem 1.25rem 1.25rem !important;
+    padding: calc(var(--footer-art-h) * 0.72) 1.25rem 1.25rem !important;
   }
 
   footer[aria-label="Project footer"] .grid.grid-cols-5 {
@@ -2221,6 +2358,22 @@ html.is-smooth-scrolling {
 
   footer[aria-label="Project footer"] p {
     font-size: 0.9rem !important;
+  }
+
+  footer[aria-label="Project footer"] .footer-brand-copy {
+    gap: 0.85rem !important;
+    align-items: flex-start !important;
+  }
+
+  footer[aria-label="Project footer"] .footer-brand-mark {
+    height: 2.75rem !important;
+    width: auto !important;
+  }
+
+  footer[aria-label="Project footer"] .flex.items-center.justify-between>div:last-child {
+    width: 100% !important;
+    justify-content: center !important;
+    align-self: center !important;
   }
 
   /* 5. Botones flotantes móviles (Chatbot + WhatsApp) */
@@ -2311,19 +2464,18 @@ html.is-smooth-scrolling {
   transform: rotate(180deg);
 }
 
-.donate-currency-menu[hidden] {
-  display: none;
-}
-
 .donate-currency-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 82px;
   list-style: none;
   margin: 0;
-  padding: 4px;
+  padding: 5px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px) saturate(140%);
@@ -2333,6 +2485,10 @@ html.is-smooth-scrolling {
     0 12px 26px -8px rgba(8, 38, 40, 0.24),
     0 2px 6px -2px rgba(14, 91, 93, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.donate-currency-menu[hidden] {
+  display: none;
 }
 
 .donate-currency-opt {
@@ -2357,4 +2513,38 @@ html.is-smooth-scrolling {
 .donate-currency-opt.is-active {
   background: rgba(14, 91, 93, 0.14);
   color: #0E5B5D;
+}
+
+/* Panel Chatbot Adelphos (radios reducidos y estilo consolidado) */
+#chatbot-panel {
+  border-radius: 16px;
+  animation: chatbotPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#chatbot-panel::before {
+  border-radius: 12px;
+}
+
+#chatbot-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+#chatbot-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#chatbot-messages::-webkit-scrollbar-thumb {
+  background: rgba(14, 91, 93, 0.22);
+  border-radius: 9999px;
+}
+
+@keyframes chatbotPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
