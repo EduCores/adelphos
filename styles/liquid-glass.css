@@ -2036,12 +2036,12 @@ html.is-smooth-scrolling {
     gap: 0.75rem !important;
   }
 
-  footer[aria-label="Project footer"] button[data-social-name] {
+  footer[aria-label="Project footer"] [data-social-name] {
     width: 3.15rem !important;
     height: 3.15rem !important;
   }
 
-  footer[aria-label="Project footer"] button[data-social-name] svg {
+  footer[aria-label="Project footer"] [data-social-name] svg {
     width: 1.45rem !important;
     height: 1.45rem !important;
   }
