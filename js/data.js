@@ -67,28 +67,6 @@
       thumbAlt: 'Misioneros en campaña evangelística comunitaria',
       bgTransform: 'none',
     },
-    {
-      id: 'educacion-futuro',
-      indexLabel: '03',
-      kicker: { ES: 'Iglesias, Biblias y liderazgo', EN: 'Churches, Bibles & leadership' },
-      titleLine1: { ES: 'Sembramos', EN: 'Planting' },
-      titleItalicWord: { ES: 'la', EN: 'the' },
-      titleLine2: { ES: 'Palabra Eterna', EN: 'Eternal Word' },
-      description: {
-        ES: 'Entregamos Escrituras, capacitamos pastores y nuevas congregaciones en el mundo.',
-        EN: 'Distributing Scriptures, training local pastors, and nurturing new congregations around the world.',
-      },
-      calloutTitle: { ES: 'Capacitación', EN: 'Pastoral Training' },
-      calloutSub: { ES: 'Líderes locales', EN: 'Local leaders' },
-      cardTitle: { ES: 'Iglesias', EN: 'Churches' },
-      cardSub: {
-        ES: 'Plantación de iglesias y discipulado bíblico',
-        EN: 'Church planting and biblical discipleship',
-      },
-      thumbSrc: './img/slider3.webp',
-      thumbAlt: 'Estudiantes y voluntarios en proyecto educativo',
-      bgTransform: 'none',
-    },
   ];
 
   const HEADER_NAV_ITEMS = [

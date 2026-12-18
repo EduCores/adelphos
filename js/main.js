@@ -238,6 +238,7 @@
     let view360 = false;
 
     const bgImg = document.getElementById('slider-bg-img');
+    const bgImg2 = document.getElementById('slider-bg-img-2');
     const halo360 = document.getElementById('slider-360-halo');
     const btn360 = document.getElementById('slider-360-btn');
     const ring360Svg = document.getElementById('slider-360-svg');
@@ -259,12 +260,27 @@
       global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let textSwapTimer = null;
 
+    function syncHeroBgSlider() {
+      if (!bgImg || !bgImg2) return;
+      const showSecond = slideIndex === 1;
+      bgImg.classList.toggle('opacity-100', !showSecond);
+      bgImg.classList.toggle('opacity-0', showSecond);
+      bgImg.classList.toggle('scale-100', !showSecond);
+      bgImg.classList.toggle('scale-[1.03]', showSecond);
+
+      bgImg2.classList.toggle('opacity-100', showSecond);
+      bgImg2.classList.toggle('opacity-0', !showSecond);
+      bgImg2.classList.toggle('scale-100', showSecond);
+      bgImg2.classList.toggle('scale-[1.03]', !showSecond);
+    }
+
     function renderSlide(animate = false) {
       const slide = D.HERO_SLIDES[slideIndex] || D.HERO_SLIDES[0];
 
       if (bgImg) {
         bgImg.style.transform = 'none';
       }
+      syncHeroBgSlider();
 
       const setText = (id, text) => {
         const el = document.getElementById(id);
@@ -467,37 +483,11 @@
       });
     }
 
-    const bgImg2 = document.getElementById('slider-bg-img-2');
-    let bgSlideIndex = 0;
-
-    function syncHeroBgSlider() {
-      if (!bgImg || !bgImg2) return;
-      const showSecond = bgSlideIndex === 1;
-      bgImg.classList.toggle('opacity-100', !showSecond);
-      bgImg.classList.toggle('opacity-0', showSecond);
-      bgImg.classList.toggle('scale-100', !showSecond);
-      bgImg.classList.toggle('scale-[1.03]', showSecond);
-
-      bgImg2.classList.toggle('opacity-100', showSecond);
-      bgImg2.classList.toggle('opacity-0', !showSecond);
-      bgImg2.classList.toggle('scale-100', showSecond);
-      bgImg2.classList.toggle('scale-[1.03]', !showSecond);
-    }
-
     let autoplayTimer = null;
-    let bgAutoplayTimer = null;
     let isHovered = false;
     let heroInView = true;
 
     function startAutoplay() {
-      if (bgAutoplayTimer) clearInterval(bgAutoplayTimer);
-      bgAutoplayTimer = setInterval(() => {
-        const videoOpen = videoModal && !videoModal.classList.contains('hidden');
-        if (!heroInView || document.hidden || isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
-        bgSlideIndex = bgSlideIndex === 0 ? 1 : 0;
-        syncHeroBgSlider();
-      }, 6500);
-
       if (prefersReducedMotion) return;
       if (autoplayTimer) clearInterval(autoplayTimer);
       autoplayTimer = setInterval(() => {
@@ -546,7 +536,7 @@
       searchGo.addEventListener('click', () => {
         const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
         if (q.includes('alloy') || q.includes('7075')) slideIndex = 1;
-        else if (q.includes('summit') || q.includes('terrain')) slideIndex = 2;
+        else if (q.includes('summit') || q.includes('terrain')) slideIndex = Math.min(1, D.HERO_SLIDES.length - 1);
         else slideIndex = 0;
         menuOpen = false;
         if (menuPopover) menuPopover.classList.add('hidden');
