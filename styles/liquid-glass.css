@@ -1719,8 +1719,55 @@ html.is-smooth-scrolling {
     height: 1.15rem !important;
   }
 
-  #mission-slider .mission-slider-desktop {
+  #mission-slider svg.mission-slider-desktop {
     display: none !important;
+  }
+
+  #mission-slider .mission-slider-callout {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    align-self: flex-end;
+  }
+
+  #mslider-callout-btn {
+    padding: 0.6rem 0.9rem !important;
+    gap: 0.75rem !important;
+  }
+
+  #mslider-callout-btn > span:first-child {
+    gap: 0.65rem !important;
+  }
+
+  #mslider-callout-btn .mslider-callout-pin {
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+  }
+
+  #mslider-callout-btn .mslider-callout-pin svg {
+    width: 1.05rem !important;
+    height: 1.05rem !important;
+  }
+
+  #mslider-callout-btn .mslider-callout-arrow {
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+  }
+
+  #mslider-callout-btn .mslider-callout-arrow svg {
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+  }
+
+  #mslider-callout-title {
+    font-size: 0.92rem !important;
+  }
+
+  #mslider-callout-sub {
+    font-size: 0.8rem !important;
   }
 
   [data-blog-id] {
@@ -2217,6 +2264,10 @@ html.is-smooth-scrolling {
     max-width: 100%;
   }
 
+  #mission-slider .mission-slider-desktop {
+    display: none !important;
+  }
+
   /* 2. Pre-footer Mapa + Misioneros móvil */
   #footer-section .prefooter-showcase {
     gap: 0.85rem;
@@ -2397,14 +2448,14 @@ html.is-smooth-scrolling {
   #chatbot-toggle-btn,
   #whatsapp-float-btn {
     display: inline-flex !important;
-    width: 3.9rem !important;
-    height: 3.9rem !important;
+    width: 4.5rem !important;
+    height: 4.5rem !important;
   }
 
   #chatbot-toggle-btn svg,
   #whatsapp-float-btn svg {
-    width: 1.8rem !important;
-    height: 1.8rem !important;
+    width: 2.07rem !important;
+    height: 2.07rem !important;
   }
 
   #chatbot-panel {
@@ -2554,4 +2605,102 @@ html.is-smooth-scrolling {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+/* Transición suave de título y párrafo en el slider principal */
+#header-slider .hero-content-block h1,
+#header-slider #slider-desc {
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+#header-slider .hero-content-block h1.is-swapping,
+#header-slider #slider-desc.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Modal lector (ancho automático) y scrollbar liquid-glass para modales */
+#blog-reader-modal > .liquid-glass-card {
+  width: auto;
+  min-width: min(22.5rem, calc(100vw - 2rem));
+  max-width: min(47.5rem, calc(100vw - 2rem));
+}
+
+.modal-glass-scroll {
+  margin-right: 10px;
+}
+
+.modal-glass-scroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.modal-glass-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 91, 93, 0.08);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  margin-block: 22px;
+}
+
+#blog-reader-modal .modal-glass-scroll::-webkit-scrollbar-track {
+  margin-top: 62px;
+  margin-bottom: 22px;
+}
+
+.modal-glass-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background: linear-gradient(180deg, rgba(30, 152, 155, 0.72), rgba(14, 91, 93, 0.84));
+  background-clip: padding-box;
+}
+
+.modal-glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(30, 152, 155, 0.90), rgba(14, 91, 93, 0.96));
+  background-clip: padding-box;
+}
+
+.modal-glass-scroll::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #147477, #0A4648);
+  background-clip: padding-box;
+}
+
+.modal-glass-scroll::-webkit-scrollbar-button,
+.modal-glass-scroll::-webkit-scrollbar-corner {
+  display: none;
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .modal-glass-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: rgba(14, 91, 93, 0.72) rgba(14, 91, 93, 0.08);
+  }
+}
+
+/* Callout de región en #mission-slider: contraste cristalino y legible sobre fotografía */
+#mslider-callout-btn {
+  background: linear-gradient(168deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(246, 250, 250, 0.88) 55%,
+      rgba(240, 247, 247, 0.92) 100%) !important;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 14px 28px -8px rgba(7, 28, 30, 0.45),
+    0 4px 12px -2px rgba(14, 91, 93, 0.22),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+#mslider-callout-title {
+  color: #0C1824;
+  font-size: clamp(0.84rem, 1.18cqw, 1.02rem);
+  line-height: 1.2;
+}
+
+#mslider-callout-sub {
+  color: #2C3A47;
+  font-size: clamp(0.74rem, 0.96cqw, 0.86rem);
+  line-height: 1.25;
 }

@@ -253,7 +253,13 @@
     const videoCloseBtns = document.querySelectorAll('[data-close-video]');
     const videoEnquiryBtn = document.getElementById('slider-video-enquiry');
 
-    function renderSlide() {
+    const heroTitleEl = document.querySelector('#header-slider .hero-content-block h1');
+    const heroDescEl = document.getElementById('slider-desc');
+    const prefersReducedMotion =
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let textSwapTimer = null;
+
+    function renderSlide(animate = false) {
       const slide = D.HERO_SLIDES[slideIndex] || D.HERO_SLIDES[0];
 
       if (bgImg) {
@@ -265,11 +271,36 @@
         if (el) el.textContent = text;
       };
 
-      setText('slider-kicker', slide.kicker[lang]);
-      setText('slider-title-1', slide.titleLine1[lang]);
-      setText('slider-title-italic', slide.titleItalicWord[lang]);
-      setText('slider-title-2', slide.titleLine2[lang]);
-      setText('slider-desc', slide.description[lang]);
+      const applyHeroCopy = (s) => {
+        setText('slider-kicker', s.kicker[lang]);
+        setText('slider-title-1', s.titleLine1[lang]);
+        setText('slider-title-italic', s.titleItalicWord[lang]);
+        setText('slider-title-2', s.titleLine2[lang]);
+        setText('slider-desc', s.description[lang]);
+      };
+
+      if (textSwapTimer) {
+        clearTimeout(textSwapTimer);
+        textSwapTimer = null;
+      }
+
+      if (animate && !prefersReducedMotion && (heroTitleEl || heroDescEl)) {
+        if (heroTitleEl) heroTitleEl.classList.add('is-swapping');
+        if (heroDescEl) heroDescEl.classList.add('is-swapping');
+        textSwapTimer = setTimeout(() => {
+          textSwapTimer = null;
+          const currentSlide = D.HERO_SLIDES[slideIndex] || D.HERO_SLIDES[0];
+          applyHeroCopy(currentSlide);
+          requestAnimationFrame(() => {
+            if (heroTitleEl) heroTitleEl.classList.remove('is-swapping');
+            if (heroDescEl) heroDescEl.classList.remove('is-swapping');
+          });
+        }, 320);
+      } else {
+        if (heroTitleEl) heroTitleEl.classList.remove('is-swapping');
+        if (heroDescEl) heroDescEl.classList.remove('is-swapping');
+        applyHeroCopy(slide);
+      }
       setText('slider-cta-text', lang === 'EN' ? 'Missions' : 'Misiones');
       setText('slider-watch-label', lang === 'EN' ? 'Watch Video' : 'Ver Video');
       setText('slider-adventure-ready', lang === 'EN' ? 'Active Field Outreach' : 'Misión Activa en Terreno');
@@ -457,8 +488,6 @@
     let bgAutoplayTimer = null;
     let isHovered = false;
     let heroInView = true;
-    const prefersReducedMotion =
-      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function startAutoplay() {
       if (bgAutoplayTimer) clearInterval(bgAutoplayTimer);
@@ -475,13 +504,13 @@
         const videoOpen = videoModal && !videoModal.classList.contains('hidden');
         if (!heroInView || document.hidden || isHovered || view360 || searchOpen || menuOpen || videoOpen) return;
         slideIndex = D.stepIndex(slideIndex, 1, D.HERO_SLIDES.length);
-        renderSlide();
-      }, 6000);
+        renderSlide(true);
+      }, 10000);
     }
 
     function stepSlide(delta) {
       slideIndex = D.stepIndex(slideIndex, delta, D.HERO_SLIDES.length);
-      renderSlide();
+      renderSlide(true);
       startAutoplay();
       const s = D.HERO_SLIDES[slideIndex];
       showFeedback('Slide ' + s.indexLabel + ' · ' + s.cardTitle[lang]);
@@ -1771,6 +1800,40 @@
     const titleEl = document.getElementById('blog-modal-title');
     const imgEl = document.getElementById('blog-modal-img');
     const bodyEl = document.getElementById('blog-modal-body');
+    const modalCard = modal.querySelector('.liquid-glass-card');
+    const modalScroll = modal.querySelector('.blog-modal-scroll');
+
+    const syncModalWidth = () => {
+      if (!modalCard || !imgEl || modal.classList.contains('hidden')) return;
+      const viewportMax = Math.max(280, window.innerWidth - 32);
+      const minCard = Math.min(360, viewportMax);
+      const maxCard = Math.min(760, viewportMax);
+      const nw = imgEl.naturalWidth;
+      const nh = imgEl.naturalHeight;
+      if (!nw || !nh) {
+        modalCard.style.width = Math.min(540, viewportMax) + 'px';
+        return;
+      }
+      const csScroll = modalScroll ? getComputedStyle(modalScroll) : null;
+      const padX = csScroll
+        ? (parseFloat(csScroll.paddingLeft) || 0) +
+          (parseFloat(csScroll.paddingRight) || 0) +
+          (parseFloat(csScroll.marginLeft) || 0) +
+          (parseFloat(csScroll.marginRight) || 0)
+        : 74;
+      const csCard = getComputedStyle(modalCard);
+      const borderX = (parseFloat(csCard.borderLeftWidth) || 0) + (parseFloat(csCard.borderRightWidth) || 0);
+      const chromeX = Math.ceil(padX + borderX);
+      const maxImgH = window.innerHeight * 0.48;
+      const maxImgW = Math.max(200, maxCard - chromeX);
+      const scale = Math.min(1, maxImgH / nh, maxImgW / nw);
+      const renderedImgW = Math.round(nw * scale);
+      const targetCardW = Math.max(minCard, Math.min(maxCard, renderedImgW + chromeX));
+      modalCard.style.width = targetCardW + 'px';
+    };
+
+    if (imgEl) imgEl.addEventListener('load', syncModalWidth);
+    window.addEventListener('resize', syncModalWidth);
 
     const stories = {
       b1: {
@@ -1843,6 +1906,7 @@
         }
         if (bodyEl) bodyEl.textContent = story.body;
         modal.classList.remove('hidden');
+        syncModalWidth();
       });
     });
 
@@ -2776,19 +2840,37 @@
   /* -------------------- HERO BACKGROUND VIDEO CROSSFADER -------------------- */
   function initHeroBgVideos() {
     const sliderEl = document.getElementById('header-slider');
+    const stageEl = document.getElementById('hero-bg-video-stage');
     const videoA = document.getElementById('hero-bg-video-a');
     const videoB = document.getElementById('hero-bg-video-b');
     if (!sliderEl || !videoA || !videoB) return;
 
-    const sources = [
-      './video/back.mp4',
-      './video/back1.mp4',
-      './video/back2.mp4',
-      './video/back5.mp4',
+    const clips = [
+      { id: 'video1', webm: './video/video1_opt.webm', mp4: './video/video1_opt.mp4', light: true },
+      { id: 'video2', webm: './video/video2_opt.webm', mp4: './video/video2_opt.mp4', light: false },
+      { id: 'video3', webm: './video/video3_opt.webm', mp4: './video/video3_opt.mp4', light: true },
+      { id: 'video4', webm: './video/video4_opt.webm', mp4: './video/video4_opt.mp4', light: true },
+      { id: 'video5', webm: './video/video5_opt.webm', mp4: './video/video5_opt.mp4', light: true },
+      { id: 'video6', webm: './video/video6_opt.webm', mp4: './video/video6_opt.mp4', light: true },
+      { id: 'video7', webm: './video/video7_opt.webm', mp4: './video/video7_opt.mp4', light: true },
+      { id: 'video8', webm: './video/video8_opt.webm', mp4: './video/video8_opt.mp4', light: true },
+      { id: 'video9', webm: './video/video9_opt.webm', mp4: './video/video9_opt.mp4', light: true },
     ];
     const videos = [videoA, videoB];
     const FADE_MS = 1800;
     const CLIP_MS = 11000;
+    const PRELOAD_BY_PROFILE = {
+      conserve: 'none',
+      balanced: 'metadata',
+      high: 'auto',
+    };
+
+    const supportsVp9 = Boolean(
+      videoA.canPlayType('video/webm; codecs="vp9"') ||
+      videoA.canPlayType('video/webm; codecs="vp09.00.10.08"')
+    );
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let slowObserved = false;
 
     videos.forEach((v) => {
       v.muted = true;
@@ -2798,28 +2880,73 @@
     });
 
     let bag = [];
-    let currentSrc = null;
+    let currentClipId = null;
     let activeIdx = -1;
     let transitioning = false;
     let switchTimer = null;
     let cleanupTimer = null;
     let inViewport = true;
 
-    function refillBag() {
-      const next = sources.slice();
+    function getNetworkProfile() {
+      if (
+        slowObserved ||
+        (conn && (
+          conn.saveData === true ||
+          conn.effectiveType === 'slow-2g' ||
+          conn.effectiveType === '2g' ||
+          (typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 1.5)
+        ))
+      ) {
+        return 'conserve';
+      }
+      if (
+        conn &&
+        conn.effectiveType === '4g' &&
+        typeof conn.downlink === 'number' &&
+        conn.downlink >= 8 &&
+        !conn.saveData &&
+        global.innerWidth >= 1024
+      ) {
+        return 'high';
+      }
+      return 'balanced';
+    }
+
+    function getActivePool(profile) {
+      return profile === 'conserve' ? clips.filter((c) => c.light) : clips;
+    }
+
+    function getCandidates(clip, profile) {
+      if (profile === 'high') {
+        return supportsVp9 ? [clip.mp4, clip.webm] : [clip.mp4];
+      }
+      return supportsVp9 ? [clip.webm, clip.mp4] : [clip.mp4];
+    }
+
+    if (conn && typeof conn.addEventListener === 'function') {
+      conn.addEventListener('change', () => {
+        slowObserved = false;
+        bag = [];
+      });
+    }
+
+    function refillBag(profile) {
+      const next = getActivePool(profile).slice();
       for (let i = next.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [next[i], next[j]] = [next[j], next[i]];
       }
-      if (currentSrc && next.length > 1 && next[next.length - 1] === currentSrc) {
+      if (currentClipId && next.length > 1 && next[next.length - 1].id === currentClipId) {
         const swapIdx = Math.floor(Math.random() * (next.length - 1));
         [next[next.length - 1], next[swapIdx]] = [next[swapIdx], next[next.length - 1]];
       }
       bag = next;
     }
 
-    function pickNextSource() {
-      if (!bag.length) refillBag();
+    function pickNextClip(profile) {
+      const activeIds = new Set(getActivePool(profile).map((c) => c.id));
+      bag = bag.filter((c) => activeIds.has(c.id));
+      if (!bag.length) refillBag(profile);
       return bag.pop();
     }
 
@@ -2844,19 +2971,24 @@
 
       switchTimer = setTimeout(() => {
         if (activeIdx === ownerIdx && isVisible()) {
-          transitionTo(pickNextSource());
+          transitionTo(pickNextClip(getNetworkProfile()));
         }
       }, waitMs);
 
       video.onended = () => {
         if (activeIdx === ownerIdx && !transitioning && isVisible()) {
-          transitionTo(pickNextSource());
+          transitionTo(pickNextClip(getNetworkProfile()));
         }
       };
     }
 
-    function transitionTo(src, attempt = 0) {
-      if (transitioning) return;
+    function transitionTo(clip, attempt = 0, formatIdx = 0) {
+      if (transitioning || !clip) return;
+      const profile = getNetworkProfile();
+      const candidates = getCandidates(clip, profile);
+      const src = candidates[formatIdx];
+      if (!src) return;
+
       transitioning = true;
       if (switchTimer) clearTimeout(switchTimer);
       if (cleanupTimer) clearTimeout(cleanupTimer);
@@ -2870,6 +3002,11 @@
       incoming.style.zIndex = '2';
       if (outgoing) outgoing.style.zIndex = '1';
 
+      if (stageEl) stageEl.dataset.videoProfile = profile;
+      incoming.preload = PRELOAD_BY_PROFILE[profile] || 'metadata';
+      incoming.dataset.videoSrc = src;
+
+      const loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
       let settled = false;
       let fallbackTimer = null;
 
@@ -2895,7 +3032,7 @@
         });
 
         activeIdx = nextIdx;
-        currentSrc = src;
+        currentClipId = clip.id;
 
         cleanupTimer = setTimeout(() => {
           if (outgoing) {
@@ -2909,21 +3046,37 @@
         }, FADE_MS + 100);
       };
 
-      const onReady = () => startCrossfade();
+      const onReady = () => {
+        const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        if (now - loadStartedAt > 2500) {
+          slowObserved = true;
+        }
+        startCrossfade();
+      };
+
       const onError = () => {
         if (settled) return;
         settled = true;
         finishSetup();
         transitioning = false;
-        if (attempt + 1 < sources.length) {
-          transitionTo(pickNextSource(), attempt + 1);
+        if (formatIdx + 1 < candidates.length) {
+          transitionTo(clip, attempt, formatIdx + 1);
+        } else {
+          const nextProfile = getNetworkProfile();
+          const pool = getActivePool(nextProfile);
+          if (attempt + 1 < pool.length) {
+            transitionTo(pickNextClip(nextProfile), attempt + 1, 0);
+          }
         }
       };
 
       incoming.addEventListener('canplay', onReady, { once: true });
       incoming.addEventListener('loadeddata', onReady, { once: true });
       incoming.addEventListener('error', onError, { once: true });
-      fallbackTimer = setTimeout(startCrossfade, 6000);
+      fallbackTimer = setTimeout(() => {
+        slowObserved = true;
+        startCrossfade();
+      }, 6000);
 
       incoming.src = src;
       incoming.load();
@@ -2943,7 +3096,7 @@
         }
         if (!transitioning) scheduleNext(activeVideo, activeIdx);
       } else if (!transitioning) {
-        transitionTo(pickNextSource());
+        transitionTo(pickNextClip(getNetworkProfile()));
       }
     }
 
@@ -2960,7 +3113,7 @@
       observer.observe(sliderEl);
     }
 
-    transitionTo(pickNextSource());
+    transitionTo(pickNextClip(getNetworkProfile()));
   }
 
   /* -------------------- PAUSE OFFSCREEN CSS ANIMATIONS -------------------- */

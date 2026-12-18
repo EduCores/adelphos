@@ -36,7 +36,7 @@
           class="slider-canvas relative w-full aspect-[1752/2097] overflow-hidden select-none bg-[#f8f7f2]">
           <!-- BACKDROP VIDEO LAYER (última capa, visible por transparencia superior del hero) -->
           <div id="hero-bg-video-stage" aria-hidden="true"
-            class="hero-bg-video-stage pointer-events-none absolute top-0 left-0 right-0 z-0 h-[48%] overflow-hidden">
+            class="hero-bg-video-stage pointer-events-none absolute -top-[10%] left-0 right-0 z-0 h-[48%] overflow-hidden">
             <video id="hero-bg-video-a" class="hero-bg-video" muted playsinline preload="metadata"></video>
             <video id="hero-bg-video-b" class="hero-bg-video" muted playsinline preload="metadata"></video>
           </div>
@@ -938,27 +938,28 @@
                 stroke-dasharray="2.5 2.5" />
             </svg>
 
-            <div class="mission-slider-desktop absolute z-[15]" style="left: 73.741%; top: 17.263%; width: 19.5%;">
+            <div class="mission-slider-desktop mission-slider-callout absolute z-[15]"
+              style="left: 73.741%; top: 17.263%; min-width: 19.5%; width: max-content; max-width: 24.5%;">
               <button id="mslider-callout-btn" type="button"
-                class="liquid-glass-btn liquid-glass-btn--poster w-full !justify-between !px-[1.15cqw] !py-[0.85cqw]">
-                <span class="flex items-center gap-[0.85cqw] text-left">
+                class="liquid-glass-btn liquid-glass-btn--poster w-full !justify-between gap-[0.75cqw] !px-[1.15cqw] !py-[0.85cqw]">
+                <span class="flex items-center gap-[0.75cqw] text-left min-w-0">
                   <span aria-hidden="true"
-                    class="flex h-[2.4cqw] w-[2.4cqw] shrink-0 items-center justify-center rounded-full border border-[#0E5B5D]/40 bg-white/65 text-[#0E5B5D]">
+                    class="mslider-callout-pin flex h-[2.4cqw] w-[2.4cqw] shrink-0 items-center justify-center rounded-full border border-[#0E5B5D]/35 bg-[#0E5B5D]/12 text-[#0E5B5D]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                       class="w-[1.2cqw] h-[1.2cqw]">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
                   </span>
-                  <span class="leading-tight">
+                  <span class="leading-tight min-w-0">
                     <span id="mslider-callout-title"
-                      class="block font-body-eden text-[1.12cqw] font-semibold text-[#111518]">Latinoamérica</span>
+                      class="block font-body-eden font-bold text-[#0C1824]">Latinoamérica</span>
                     <span id="mslider-callout-sub"
-                      class="block font-body-eden text-[0.95cqw] text-[#4E5861]">Comunidades activas</span>
+                      class="block font-body-eden font-medium text-[#2C3A47]">Comunidades activas</span>
                   </span>
                 </span>
                 <span aria-hidden="true"
-                  class="flex h-[2.1cqw] w-[2.1cqw] shrink-0 items-center justify-center rounded-full bg-white/75 text-[#0E5B5D]">
+                  class="mslider-callout-arrow flex h-[2.1cqw] w-[2.1cqw] shrink-0 items-center justify-center rounded-full bg-[#0E5B5D]/12 text-[#0E5B5D]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     class="w-[1.05cqw] h-[1.05cqw]">
                     <path d="M5 12h14" />
@@ -1795,7 +1796,7 @@
       <!-- Modal lector de crónica del Blog -->
       <div id="blog-reader-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title"
         class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
-        <div class="liquid-glass-card relative w-full max-w-2xl overflow-hidden rounded-3xl p-6 sm:p-8 text-[#0C1824]">
+        <div class="liquid-glass-card relative max-h-[96vh] flex flex-col overflow-hidden rounded-3xl text-[#0C1824]">
           <button type="button" data-close-blog-modal aria-label="Cerrar crónica"
             class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster absolute !absolute right-4 top-4 !z-[12] !p-0 !w-9 !h-9 !min-h-0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
@@ -1803,7 +1804,7 @@
               <path d="m6 6 12 12" />
             </svg>
           </button>
-          <div class="space-y-4">
+          <div class="blog-modal-scroll modal-glass-scroll space-y-4 overflow-y-auto p-6 sm:p-8">
             <div class="flex items-center pr-10">
               <span id="blog-modal-region" class="glass-lens-pill glass-lens-pill--teal relative normal-case"></span>
             </div>
@@ -1813,9 +1814,9 @@
               <time id="blog-modal-date"
                 class="block text-xs font-semibold uppercase tracking-wider text-[#147477]"></time>
             </div>
-            <div class="overflow-hidden rounded-2xl">
+            <div>
               <img id="blog-modal-img" src="" alt="" loading="lazy" decoding="async"
-                class="max-h-60 w-full object-cover" />
+                class="mx-auto block h-auto w-auto max-w-full max-h-[48vh] rounded-2xl" />
             </div>
             <p id="blog-modal-body" class="editorial-paragraph text-[#2C3A47]"></p>
             <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
@@ -2235,23 +2236,25 @@
   <div id="gallery-collection-modal" role="dialog" aria-modal="true"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#081A1C]/72 backdrop-blur-sm p-4"
     data-close-collection>
-    <div class="liquid-glass-card relative w-full max-w-[880px] max-h-[86vh] !overflow-y-auto rounded-3xl p-6 sm:p-7"
+    <div class="liquid-glass-card relative w-full max-w-[880px] max-h-[96vh] flex flex-col overflow-hidden rounded-3xl"
       onclick="event.stopPropagation()">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#DED8CC]">
-        <div>
-          <p id="collection-region-label" class="text-xs font-bold uppercase tracking-[0.12em] text-[#B3322D]"></p>
-          <h3 id="collection-title" class="font-display-eden mt-0.5 text-2xl font-bold text-[#0E5B5D]"></h3>
-          <p id="collection-subtitle" class="mt-1 text-sm text-[#4F5B66]"></p>
+      <div class="modal-glass-scroll overflow-y-auto p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#DED8CC]">
+          <div>
+            <p id="collection-region-label" class="text-xs font-bold uppercase tracking-[0.12em] text-[#B3322D]"></p>
+            <h3 id="collection-title" class="font-display-eden mt-0.5 text-2xl font-bold text-[#0E5B5D]"></h3>
+            <p id="collection-subtitle" class="mt-1 text-sm text-[#4F5B66]"></p>
+          </div>
+          <button type="button" data-close-collection aria-label="Cerrar colección completa"
+            class="liquid-glass-btn !p-0 !w-9 !h-9 !min-h-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
-        <button type="button" data-close-collection aria-label="Cerrar colección completa"
-          class="liquid-glass-btn !p-0 !w-9 !h-9 !min-h-0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
+        <div id="gallery-collection-grid" class="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
       </div>
-      <div id="gallery-collection-grid" class="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
     </div>
   </div>
 
