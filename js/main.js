@@ -463,7 +463,7 @@
 
       const shouldFloatMobile = !isDesktopNav && (window.scrollY > 120 || isScrollVeilActive);
       syncPortal(menuBtn, menuBtnHomeAnchor, shouldFloatMobile);
-      syncPortal(menuPopover, menuPopoverHomeAnchor, shouldFloatMobile);
+      syncPortal(menuPopover, menuPopoverHomeAnchor, !isDesktopNav);
     }
 
     onScrollVeilStateChange = () => updateFloatingNav();

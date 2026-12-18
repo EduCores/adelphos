@@ -2890,6 +2890,7 @@ html.is-smooth-scrolling {
     z-index: 49 !important;
     width: min(19rem, calc(100vw - 1.5rem)) !important;
     max-height: calc(100vh - 5.5rem) !important;
+    max-height: calc(100dvh - 5.5rem) !important;
     overflow-y: auto !important;
   }
 }
@@ -2898,6 +2899,8 @@ html.is-smooth-scrolling {
 @media (max-width: 767px) {
   #slider-menu-popover,
   #slider-menu-popover.is-floating {
+    position: fixed !important;
+    z-index: 49 !important;
     width: min(23.5rem, calc(100vw - 1.25rem)) !important;
     left: 50% !important;
     right: auto !important;
@@ -2918,6 +2921,7 @@ html.is-smooth-scrolling {
       inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
       inset 0 -1.5px 2px rgba(255, 255, 255, 0.45) !important;
     max-height: calc(100vh - 5rem) !important;
+    max-height: calc(100dvh - 5.25rem) !important;
     overflow-y: auto !important;
   }
 
@@ -2978,6 +2982,12 @@ html.is-smooth-scrolling {
 
 /* Escala tipográfica móvil ampliada para todas las secciones posteriores al slider principal */
 @media (max-width: 767px) {
+  /* Más espacio horizontal útil en móviles: padding lateral uniforme de 12px en secciones y footer */
+  :is(#causas, #donar, #blog, #testimonios, #faq, #contacto-form, #boletin, #footer-legal-section),
+  footer[aria-label="Project footer"] > div:first-child {
+    padding-inline: calc(var(--spacing, 0.25rem) * 3) !important;
+  }
+
   :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .editorial-eyebrow {
     font-size: 0.9rem !important;
   }
