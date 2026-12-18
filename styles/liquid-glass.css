@@ -2212,7 +2212,7 @@ html.is-smooth-scrolling {
 
   #mslider-explore-btn {
     padding: 0.78rem 1.5rem !important;
-    font-size: 0.98rem !important;
+    font-size: 1.1rem !important;
     gap: 0.55rem !important;
   }
 
@@ -2254,11 +2254,12 @@ html.is-smooth-scrolling {
   }
 
   #mission-slider h2 {
-    font-size: clamp(1.65rem, 7vw, 2.25rem) !important;
+    font-size: clamp(1.95rem, 8vw, 2.55rem) !important;
   }
 
   #mslider-desc {
-    font-size: 0.92rem !important;
+    font-size: 1.1rem !important;
+    line-height: 1.55 !important;
   }
 
   #mission-slider .mission-slider-controls {
@@ -2292,7 +2293,7 @@ html.is-smooth-scrolling {
 
   #footer-section .prefooter-map>div>div>span:last-child {
     padding: 0.18rem 0.52rem !important;
-    font-size: 0.72rem !important;
+    font-size: 0.85rem !important;
   }
 
   #footer-section .prefooter-family {
@@ -2305,11 +2306,11 @@ html.is-smooth-scrolling {
   }
 
   #footer-missionary-names {
-    font-size: 1.5rem !important;
+    font-size: 1.85rem !important;
   }
 
   #footer-missionary-location {
-    font-size: 0.88rem !important;
+    font-size: 1.05rem !important;
     margin-bottom: 0 !important;
   }
 
@@ -2319,17 +2320,17 @@ html.is-smooth-scrolling {
 
   #footer-section [aria-label="Seleccionar continente de misioneros"] .liquid-glass-btn {
     padding: 0.55rem 1.05rem !important;
-    font-size: 0.88rem !important;
+    font-size: 1rem !important;
   }
 
   #footer-trait-caption {
-    font-size: 0.88rem !important;
+    font-size: 1.04rem !important;
     margin-top: 0.65rem !important;
   }
 
   /* Botones "Leer crónica/noticia completa" en móvil */
   [data-blog-id] {
-    font-size: 0.85rem !important;
+    font-size: 1rem !important;
     padding: 0.65rem 1.1rem !important;
   }
 
@@ -2340,16 +2341,16 @@ html.is-smooth-scrolling {
   }
 
   #gallery-section-canvas>header p[data-i18n="gallery.eyebrow"] {
-    font-size: 0.75rem !important;
+    font-size: 0.9rem !important;
   }
 
   #gallery-section-canvas>header h2 {
-    font-size: 1.9rem !important;
+    font-size: 2.2rem !important;
     margin-top: 0.4rem !important;
   }
 
   #gallery-section-canvas>header p[data-i18n="gallery.intro"] {
-    font-size: 0.95rem !important;
+    font-size: 1.1rem !important;
     max-width: 100% !important;
     margin-top: 0.5rem !important;
   }
@@ -2360,7 +2361,7 @@ html.is-smooth-scrolling {
 
   #gallery-section-canvas>[role="group"] .liquid-glass-btn {
     padding: 0.52rem 0.95rem !important;
-    font-size: 0.85rem !important;
+    font-size: 0.98rem !important;
   }
 
   #gallery-carousel-stage {
@@ -2380,7 +2381,7 @@ html.is-smooth-scrolling {
   }
 
   #gallery-section-canvas>div:last-child p {
-    font-size: 0.85rem !important;
+    font-size: 1.02rem !important;
   }
 
   /* 4. Footer móvil */
@@ -2399,14 +2400,14 @@ html.is-smooth-scrolling {
   }
 
   footer[aria-label="Project footer"] h3 {
-    font-size: 1.02rem !important;
+    font-size: 1.18rem !important;
     margin-bottom: 0.65rem !important;
   }
 
   footer[aria-label="Project footer"] li button,
   footer[aria-label="Project footer"] li a,
   footer[aria-label="Project footer"] li {
-    font-size: 0.9rem !important;
+    font-size: 1.05rem !important;
   }
 
   footer[aria-label="Project footer"] .flex.items-center.justify-between {
@@ -2416,7 +2417,7 @@ html.is-smooth-scrolling {
   }
 
   footer[aria-label="Project footer"] p {
-    font-size: 0.9rem !important;
+    font-size: 1.04rem !important;
   }
 
   footer[aria-label="Project footer"] .footer-brand-copy {
@@ -2726,4 +2727,222 @@ html.is-smooth-scrolling {
   color: #2C3A47;
   font-size: clamp(0.74rem, 0.96cqw, 0.86rem);
   line-height: 1.25;
+}
+
+/* Botón menú/búsqueda flotante centrado y agrandado en móviles al hacer scroll */
+@keyframes mobile-float-btn-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (max-width: 899px) {
+  #slider-menu-btn.is-floating {
+    position: fixed !important;
+    top: 0.75rem !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 48 !important;
+    padding: 0.65rem 1.35rem !important;
+    gap: 0.75rem !important;
+    min-height: 48px !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    background: linear-gradient(168deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(248, 247, 242, 0.42) 52%,
+        rgba(255, 255, 255, 0.52) 100%) !important;
+    backdrop-filter: blur(12px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+    color: #0E5B5D !important;
+    box-shadow:
+      0 14px 32px -8px rgba(15, 23, 42, 0.28),
+      0 4px 12px -2px rgba(15, 23, 42, 0.14),
+      0 0 0 1px rgba(14, 91, 93, 0.12),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.9) !important;
+    animation: mobile-float-btn-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #slider-menu-btn.is-floating svg {
+    width: 1.65rem !important;
+    height: 1.65rem !important;
+  }
+
+  #slider-menu-popover.is-floating {
+    position: fixed !important;
+    top: 4.35rem !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 49 !important;
+    width: min(19rem, calc(100vw - 1.5rem)) !important;
+    max-height: calc(100vh - 5.5rem) !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Menú popover ampliado y de alta legibilidad en móviles (fijo y flotante) */
+@media (max-width: 767px) {
+  #slider-menu-popover,
+  #slider-menu-popover.is-floating {
+    width: min(23.5rem, calc(100vw - 1.25rem)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    padding: 1.15rem !important;
+    border-radius: 1.5rem !important;
+    background: linear-gradient(168deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(248, 247, 242, 0.54) 52%,
+        rgba(255, 255, 255, 0.64) 100%) !important;
+    backdrop-filter: blur(16px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    box-shadow:
+      0 20px 44px -12px rgba(15, 23, 42, 0.28),
+      0 6px 16px -4px rgba(15, 23, 42, 0.14),
+      0 0 0 1px rgba(14, 91, 93, 0.08),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+      inset 0 -1.5px 2px rgba(255, 255, 255, 0.45) !important;
+    max-height: calc(100vh - 5rem) !important;
+    overflow-y: auto !important;
+  }
+
+  #slider-menu-popover:not(.is-floating) {
+    top: 3.75rem !important;
+  }
+
+  #slider-menu-popover.is-floating {
+    top: 4.5rem !important;
+  }
+
+  #slider-menu-popover [role="search"] {
+    gap: 0.6rem !important;
+    padding-bottom: 0.85rem !important;
+  }
+
+  #slider-menu-popover [role="search"] svg {
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+  }
+
+  #slider-search-input {
+    font-size: 1rem !important;
+    padding: 0.65rem 0.9rem !important;
+    min-height: 44px !important;
+    border-radius: 0.9rem !important;
+  }
+
+  #slider-search-go {
+    min-height: 44px !important;
+    padding: 0.55rem 1.05rem !important;
+    font-size: 0.95rem !important;
+  }
+
+  #slider-menu-popover p {
+    font-size: 0.82rem !important;
+    padding: 0.25rem 0.75rem 0.35rem !important;
+    color: #475569 !important;
+  }
+
+  #slider-menu-popover .lg-menu-nav-item {
+    font-size: 1.15rem !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    color: #0E5B5D !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+    padding: 0.72rem 1.05rem !important;
+    min-height: 46px !important;
+  }
+
+  #slider-menu-popover button[data-jump-target="#donar"] {
+    margin-top: 0.75rem !important;
+    min-height: 54px !important;
+    padding: 0.85rem 1.25rem !important;
+    font-size: 1.12rem !important;
+  }
+}
+
+/* Escala tipográfica móvil ampliada para todas las secciones posteriores al slider principal */
+@media (max-width: 767px) {
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .editorial-eyebrow {
+    font-size: 0.9rem !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .editorial-title {
+    font-size: clamp(2rem, 8.2vw, 2.55rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) :is(.editorial-intro, .editorial-paragraph) {
+    font-size: 1.08rem !important;
+    line-height: 1.55 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) :is(.text-\[10px\], .text-\[11px\]) {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-xs {
+    font-size: 0.98rem !important;
+    line-height: 1.45 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-sm {
+    font-size: 1.06rem !important;
+    line-height: 1.5 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-base {
+    font-size: 1.14rem !important;
+    line-height: 1.5 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-lg {
+    font-size: 1.28rem !important;
+    line-height: 1.32 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-xl {
+    font-size: 1.42rem !important;
+    line-height: 1.25 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-2xl {
+    font-size: 1.7rem !important;
+    line-height: 1.18 !important;
+  }
+
+  :is(#causas, #donar, #blog, #gallery-section, #testimonios, #faq, #contacto-form, #footer-section, #boletin, #footer-legal-section) .text-3xl {
+    font-size: 2.05rem !important;
+    line-height: 1.12 !important;
+  }
+
+  :is(#donar, #contacto-form, #boletin) :is(input, textarea, select) {
+    font-size: 1.05rem !important;
+  }
+
+  #mslider-card-title {
+    font-size: 1.12rem !important;
+  }
+
+  #mslider-card-index,
+  #mslider-card-sub {
+    font-size: 0.95rem !important;
+  }
+
+  /* Mantener píldoras y contadores compactos sin desbordar */
+  :is(#causas, #blog, #gallery-section) .glass-lens-pill {
+    font-size: 0.86rem !important;
+  }
+
+  :is(#causas, #blog) .pray-badge {
+    font-size: 0.78rem !important;
+  }
 }

@@ -376,6 +376,48 @@
       navContainer.parentNode.insertBefore(navHomeAnchor, navContainer);
     }
 
+    const menuBtnHomeAnchor =
+      menuBtn && menuBtn.parentNode
+        ? document.createComment('slider-menu-btn-anchor')
+        : null;
+    if (menuBtnHomeAnchor && menuBtn && menuBtn.parentNode) {
+      menuBtn.parentNode.insertBefore(menuBtnHomeAnchor, menuBtn);
+    }
+
+    const menuPopoverHomeAnchor =
+      menuPopover && menuPopover.parentNode
+        ? document.createComment('slider-menu-popover-anchor')
+        : null;
+    if (menuPopoverHomeAnchor && menuPopover && menuPopover.parentNode) {
+      menuPopover.parentNode.insertBefore(menuPopoverHomeAnchor, menuPopover);
+    }
+
+    function syncPortal(el, homeAnchor, floating) {
+      if (!el) return;
+      const isCurrentlyFloating = el.classList.contains('is-floating');
+      const needsPortal = floating && el.parentNode !== document.body;
+      const needsRestore =
+        !floating &&
+        homeAnchor &&
+        homeAnchor.parentNode &&
+        el.parentNode !== homeAnchor.parentNode;
+
+      if (isCurrentlyFloating !== floating || needsPortal || needsRestore) {
+        el.classList.toggle('is-floating', floating);
+        if (floating) {
+          if (el.parentNode !== document.body) {
+            document.body.appendChild(el);
+          }
+        } else if (
+          homeAnchor &&
+          homeAnchor.parentNode &&
+          el.parentNode !== homeAnchor.parentNode
+        ) {
+          homeAnchor.parentNode.insertBefore(el, homeAnchor.nextSibling);
+        }
+      }
+    }
+
     function syncNavIndicator() {
       if (!navContainer || !navIndicator) return;
       const activeEl = navContainer.querySelector('.liquid-glass-nav__item.is-active');
@@ -390,33 +432,38 @@
     }
 
     function updateFloatingNav() {
-      if (!navContainer) return;
       const isDesktopNav = window.innerWidth >= 900;
-      const shouldFloat = isDesktopNav && (window.scrollY > 180 || isScrollVeilActive);
-      const isCurrentlyFloating = navContainer.classList.contains('is-floating');
-      const needsPortal = shouldFloat && navContainer.parentNode !== document.body;
-      const needsRestore =
-        !shouldFloat &&
-        navHomeAnchor &&
-        navHomeAnchor.parentNode &&
-        navContainer.parentNode !== navHomeAnchor.parentNode;
-
-      if (isCurrentlyFloating !== shouldFloat || needsPortal || needsRestore) {
-        navContainer.classList.toggle('is-floating', shouldFloat);
-        if (shouldFloat) {
-          if (navContainer.parentNode !== document.body) {
-            document.body.appendChild(navContainer);
-          }
-        } else if (
+      if (navContainer) {
+        const shouldFloat = isDesktopNav && (window.scrollY > 180 || isScrollVeilActive);
+        const isCurrentlyFloating = navContainer.classList.contains('is-floating');
+        const needsPortal = shouldFloat && navContainer.parentNode !== document.body;
+        const needsRestore =
+          !shouldFloat &&
           navHomeAnchor &&
           navHomeAnchor.parentNode &&
-          navContainer.parentNode !== navHomeAnchor.parentNode
-        ) {
-          navHomeAnchor.parentNode.insertBefore(navContainer, navHomeAnchor.nextSibling);
+          navContainer.parentNode !== navHomeAnchor.parentNode;
+
+        if (isCurrentlyFloating !== shouldFloat || needsPortal || needsRestore) {
+          navContainer.classList.toggle('is-floating', shouldFloat);
+          if (shouldFloat) {
+            if (navContainer.parentNode !== document.body) {
+              document.body.appendChild(navContainer);
+            }
+          } else if (
+            navHomeAnchor &&
+            navHomeAnchor.parentNode &&
+            navContainer.parentNode !== navHomeAnchor.parentNode
+          ) {
+            navHomeAnchor.parentNode.insertBefore(navContainer, navHomeAnchor.nextSibling);
+          }
+          syncNavIndicator();
+          requestAnimationFrame(syncNavIndicator);
         }
-        syncNavIndicator();
-        requestAnimationFrame(syncNavIndicator);
       }
+
+      const shouldFloatMobile = !isDesktopNav && (window.scrollY > 120 || isScrollVeilActive);
+      syncPortal(menuBtn, menuBtnHomeAnchor, shouldFloatMobile);
+      syncPortal(menuPopover, menuPopoverHomeAnchor, shouldFloatMobile);
     }
 
     onScrollVeilStateChange = () => updateFloatingNav();
@@ -514,6 +561,7 @@
         activeNav = id;
         menuOpen = false;
         if (menuPopover) menuPopover.classList.add('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
         if (id === 'technology') slideIndex = 1;
         renderSlide();
         const item = D.HEADER_NAV_ITEMS.find((n) => n.id === id);
@@ -540,22 +588,40 @@
         else slideIndex = 0;
         menuOpen = false;
         if (menuPopover) menuPopover.classList.add('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
         renderSlide();
         showFeedback(q ? 'Filtered slider for "' + q + '"' : 'Showing all slides');
       });
     }
 
     if (menuBtn) {
-      menuBtn.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         menuOpen = !menuOpen;
+        menuBtn.setAttribute('aria-expanded', String(menuOpen));
         if (menuPopover) menuPopover.classList.toggle('hidden', !menuOpen);
       });
     }
+
+    document.addEventListener('click', (e) => {
+      if (!menuOpen) return;
+      if (
+        (menuPopover && menuPopover.contains(e.target)) ||
+        (menuBtn && menuBtn.contains(e.target))
+      ) {
+        return;
+      }
+      menuOpen = false;
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      if (menuPopover) menuPopover.classList.add('hidden');
+    });
 
     document.querySelectorAll('[data-jump-target]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const href = btn.getAttribute('data-jump-target');
         menuOpen = false;
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
         if (menuPopover) menuPopover.classList.add('hidden');
         const target = href ? document.querySelector(href) : null;
         if (target) smoothScrollTo(target, { withGlassVeil: true });
