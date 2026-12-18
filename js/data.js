@@ -49,9 +49,9 @@
       id: 'salud-movil',
       indexLabel: '02',
       kicker: { ES: 'Envío de obreros y discipulado', EN: 'Sending workers & discipleship' },
-      titleLine1: { ES: 'Palabra Viva', EN: 'Living Word' },
-      titleItalicWord: { ES: 'para', EN: 'for' },
-      titleLine2: { ES: 'Las Naciones', EN: 'All Nations' },
+      titleLine1: { ES: 'Palabra', EN: 'Living' },
+      titleItalicWord: { ES: 'Viva', EN: 'Word' },
+      titleLine2: { ES: 'para Las Naciones', EN: 'for All Nations' },
       description: {
         ES: 'Equipamos y sostenemos a misioneros que predican el Evangelio e iglesias locales.',
         EN: 'Equipping and supporting missionaries who preach the Gospel, and local churches.',
