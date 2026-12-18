@@ -1856,12 +1856,22 @@
     const titleEl = document.getElementById('blog-modal-title');
     const imgEl = document.getElementById('blog-modal-img');
     const bodyEl = document.getElementById('blog-modal-body');
+    const prevBtn = document.getElementById('blog-modal-prev');
+    const nextBtn = document.getElementById('blog-modal-next');
+    const counterEl = document.getElementById('blog-modal-counter');
+    const thumbsEl = document.getElementById('blog-modal-thumbs');
     const modalCard = modal.querySelector('.liquid-glass-card');
     const modalScroll = modal.querySelector('.blog-modal-scroll');
+    let activeImages = [];
+    let activeImageIndex = 0;
 
     const syncModalWidth = () => {
       if (!modalCard || !imgEl || modal.classList.contains('hidden')) return;
       const viewportMax = Math.max(280, window.innerWidth - 32);
+      if (activeImages.length > 1) {
+        modalCard.style.width = Math.min(580, viewportMax) + 'px';
+        return;
+      }
       const minCard = Math.min(360, viewportMax);
       const maxCard = Math.min(760, viewportMax);
       const nw = imgEl.naturalWidth;
@@ -1916,6 +1926,64 @@
         img: './img/real/oriente-yemen-clinic.webp',
         body: 'Nuevos obreros capacitados comenzaron recorridos quincenales por comunidades aisladas, proyectando discipular y acompañar a más de 3.000 familias durante 2026 con Escrituras y formación pastoral.',
       },
+      b4: {
+        region: 'Cuba',
+        datetime: '2026-12-18',
+        date: '18 de diciembre, 2026',
+        title: '15 nuevos bautismos de fe junto al pastor Juan',
+        img: './img/real/cronica-bautismos-pastor-juan-portada.webp',
+        images: [
+          {
+            src: './img/real/cronica-bautismos-pastor-juan-portada.webp',
+            alt: 'Pastor Juan y su esposa en la iglesia donde se realizaron los bautismos',
+          },
+          {
+            src: './img/real/cronica-bautismos-pastor-juan-1.webp',
+            alt: 'Preparación para el bautismo en un tambor junto al pastor Juan',
+          },
+          {
+            src: './img/real/cronica-bautismos-pastor-juan-2.webp',
+            alt: 'Pastor Juan realizando el bautismo por inmersión en el tambor',
+          },
+        ],
+        body: 'En una iglesia, el pastor Juan realizó bautismos en un tambor porque no había agua corriente. 15 nuevas personas se bautizaron, recibieron a Cristo y participan activamente de la iglesia del Señor.',
+      },
+      b5: {
+        region: 'Cuba',
+        datetime: '2026-12-18',
+        date: '18 de diciembre, 2026',
+        title: 'Nuevos misioneros y 2 pozos de Samaria',
+        img: './img/real/cronica-cuba-manzanillo-1.webp',
+        images: [
+          {
+            src: './img/real/cronica-cuba-manzanillo-1.webp',
+            alt: 'Bautismos en el mar durante el viaje reciente a Manzanillo, Cuba oriental',
+          },
+          {
+            src: './img/real/cronica-cuba-manzanillo-2.webp',
+            alt: 'Hermanos y nuevos creyentes reunidos en la costa de Manzanillo, Cuba',
+          },
+        ],
+        body: 'Dos nuevos misioneros se suman en Manzanillo, Cuba oriental. Juan y Meyker se suman a otros 28 misioneros, para un total de 30. En un lugar donde hay luz eléctrica cada 3 horas y es muy difícil acceder al agua, levantaron 2 pozos de Samaria. Hoy la iglesia, los hermanos y los vecinos tienen agua fresca que van a buscar a la iglesia, y el agua se da libremente a quien la necesite, lo que ayuda a ganar almas.',
+      },
+      b6: {
+        region: 'Chile · Ministerio Carcelario',
+        datetime: '2026-12-18',
+        date: '18 de diciembre, 2026',
+        title: 'Carta de Mayker — Ministerio Carcelario: "De muerte a vida"',
+        img: './img/real/cronica-ministerio-carcelario-santiago-1.webp',
+        images: [
+          {
+            src: './img/real/cronica-ministerio-carcelario-santiago-1.webp',
+            alt: 'Equipo de capellanes del Ministerio Carcelario en Santiago de Chile',
+          },
+          {
+            src: './img/real/cronica-ministerio-carcelario-santiago-2.webp',
+            alt: 'Capellanes listos para visitar y predicar en la cárcel de Santiago de Chile',
+          },
+        ],
+        body: 'Carta de Mayker — Ministerio Carcelario, Santiago de Chile ("De muerte a vida"): "Dios me dio la oportunidad de volver a ser capellán en la cárcel en Santiago de Chile. Doy gracias a Dios por esta puerta abierta y por tener el privilegio de visitar y predicar en aquel lugar; siempre hay frutos y personas que pasan de muerte a vida."',
+      },
       n1: {
         region: 'Ministerio Adelphos',
         datetime: '2026-01-14',
@@ -1940,6 +2008,49 @@
         img: 'https://static.wixstatic.com/media/11062b_2fc1b2b79d304d32ac577331184ba183~mv2.jpg',
         body: 'Ayudamos a quienes más lo necesitan a través de redes solidarias, apoyo directo a familias y acompañamiento continuo en comunidad.',
       },
+      n4: {
+        region: 'Ministerio Adelphos · Chile',
+        datetime: '2026-12-18',
+        date: '18 de diciembre, 2026',
+        title: 'CONFERENCIA DE PASTORES EN CHILE',
+        img: './img/real/noticia-conferencia-pastores-chile-1.webp',
+        images: [
+          {
+            src: './img/real/noticia-conferencia-pastores-chile-1.webp',
+            alt: 'Pastores compartiendo en mesa de comunión durante la conferencia de Adelphos en Chile',
+          },
+          {
+            src: './img/real/noticia-conferencia-pastores-chile-2.webp',
+            alt: 'Más de 40 pastores reunidos en el salón de la conferencia de Adelphos en Chile',
+          },
+          {
+            src: './img/real/noticia-conferencia-pastores-chile-3.webp',
+            alt: 'Pastores orando y reflexionando juntos en la conferencia de Adelphos en Chile',
+          },
+        ],
+        body: 'Más de 40 pastores participaron en nuestra conferencia de Adelphos en Chile. Durante la jornada compartimos mesas de comunión, tiempos profundos de oración, enseñanza bíblica y testimonios del campo misionero, fortaleciendo la unidad entre iglesias locales y renovando la visión de seguir llevando el Evangelio hasta lo último de la tierra.',
+      },
+    };
+
+    const renderModalImage = (index) => {
+      if (!activeImages.length) return;
+      activeImageIndex = (index + activeImages.length) % activeImages.length;
+      const item = activeImages[activeImageIndex];
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+      }
+      if (counterEl) {
+        counterEl.textContent = (activeImageIndex + 1) + ' / ' + activeImages.length;
+      }
+      if (thumbsEl) {
+        thumbsEl.querySelectorAll('.blog-modal-thumb').forEach((thumb, i) => {
+          const isCurrent = i === activeImageIndex;
+          thumb.classList.toggle('is-active', isCurrent);
+          if (isCurrent) thumb.setAttribute('aria-current', 'true');
+          else thumb.removeAttribute('aria-current');
+        });
+      }
     };
 
     const closeModal = () => modal.classList.add('hidden');
@@ -1956,15 +2067,42 @@
           else dateEl.removeAttribute('datetime');
         }
         if (titleEl) titleEl.textContent = story.title;
-        if (imgEl) {
-          imgEl.src = story.img;
-          imgEl.alt = story.title;
+        activeImages = Array.isArray(story.images) && story.images.length
+          ? story.images
+          : [{ src: story.img, alt: story.title }];
+        const hasGallery = activeImages.length > 1;
+        if (prevBtn) prevBtn.classList.toggle('hidden', !hasGallery);
+        if (nextBtn) nextBtn.classList.toggle('hidden', !hasGallery);
+        if (counterEl) counterEl.classList.toggle('hidden', !hasGallery);
+        if (thumbsEl) {
+          thumbsEl.innerHTML = '';
+          thumbsEl.classList.toggle('hidden', !hasGallery);
+          if (hasGallery) {
+            activeImages.forEach((item, i) => {
+              const thumbBtn = document.createElement('button');
+              thumbBtn.type = 'button';
+              thumbBtn.className = 'blog-modal-thumb';
+              thumbBtn.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' de ' + activeImages.length);
+              const thumbImg = document.createElement('img');
+              thumbImg.src = item.src;
+              thumbImg.alt = item.alt;
+              thumbImg.className = 'h-full w-full object-cover';
+              thumbImg.style.objectPosition = '50% 20%';
+              thumbBtn.appendChild(thumbImg);
+              thumbBtn.addEventListener('click', () => renderModalImage(i));
+              thumbsEl.appendChild(thumbBtn);
+            });
+          }
         }
+        renderModalImage(0);
         if (bodyEl) bodyEl.textContent = story.body;
         modal.classList.remove('hidden');
         syncModalWidth();
       });
     });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => renderModalImage(activeImageIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderModalImage(activeImageIndex + 1));
 
     modal.querySelectorAll('[data-close-blog-modal]').forEach((el) => {
       el.addEventListener('click', closeModal);
@@ -1973,7 +2111,108 @@
       if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (activeImages.length > 1 && e.key === 'ArrowLeft') renderModalImage(activeImageIndex - 1);
+      else if (activeImages.length > 1 && e.key === 'ArrowRight') renderModalImage(activeImageIndex + 1);
+    });
+  }
+
+  /* -------------------- CARD INLINE PHOTO SLIDERS -------------------- */
+  function initCardPhotoSliders() {
+    document.querySelectorAll('[data-card-slider]').forEach((slider) => {
+      if (slider.dataset.cardSliderInit === 'true') return;
+      const slides = Array.from(slider.querySelectorAll('.card-slider-img'));
+      if (slides.length <= 1) return;
+      slider.dataset.cardSliderInit = 'true';
+
+      const prevBtn = slider.querySelector('[data-card-slider-prev]');
+      const nextBtn = slider.querySelector('[data-card-slider-next]');
+      const counterEl = slider.querySelector('[data-card-slider-counter]');
+      const dotsEl = slider.querySelector('[data-card-slider-dots]');
+      let idx = 0;
+
+      const dots = [];
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'card-slider-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' de ' + slides.length);
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goTo(i);
+          });
+          dotsEl.appendChild(dot);
+          dots.push(dot);
+        });
+      }
+
+      const goTo = (nextIdx) => {
+        idx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((img, i) => {
+          img.classList.toggle('is-active', i === idx);
+        });
+        dots.forEach((dot, i) => {
+          const active = i === idx;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (counterEl) {
+          const label = (idx + 1) + ' / ' + slides.length;
+          counterEl.textContent = label;
+          counterEl.setAttribute('aria-label', 'Foto ' + (idx + 1) + ' de ' + slides.length);
+        }
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goTo(idx - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goTo(idx + 1);
+        });
+      }
+
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let tracking = false;
+
+      slider.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        deltaX = 0;
+        tracking = true;
+      }, { passive: true });
+
+      slider.addEventListener('touchmove', (e) => {
+        if (!tracking || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 10) {
+          tracking = false;
+          return;
+        }
+        deltaX = dx;
+      }, { passive: true });
+
+      slider.addEventListener('touchend', () => {
+        if (!tracking) return;
+        tracking = false;
+        if (Math.abs(deltaX) > 32) {
+          goTo(deltaX < 0 ? idx + 1 : idx - 1);
+        }
+      }, { passive: true });
+
+      goTo(0);
     });
   }
 
@@ -2849,6 +3088,7 @@
       let tracking = false;
 
       viewport.addEventListener('touchstart', (e) => {
+        if (e.target && e.target.closest('[data-card-slider]')) return;
         if (e.touches.length !== 1) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -3201,6 +3441,7 @@
     initDonateSection();
     initGalleryCarousel();
     initBlogReader();
+    initCardPhotoSliders();
     initTestimonials();
     initYearSelects();
     initLiquidGlassSelects();

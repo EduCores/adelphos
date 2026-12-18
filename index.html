@@ -259,7 +259,7 @@
           <!-- Sello circular giratorio en Hero (medio-izquierda, sin fondo) -->
           <div
             class="testi-badge-rot pointer-events-none absolute z-[13] hidden md:flex h-[16cqw] w-[16cqw] items-center justify-center"
-            style="left: 18%; top: 43%; transform: translate(-50%, -50%);" aria-hidden="true">
+            style="left: 30%; top: 48%; transform: translate(-50%, -50%);" aria-hidden="true">
             <svg class="testi-badge-spin h-[15.5cqw] w-[15.5cqw]" viewBox="0 0 104 104">
               <defs>
                 <path id="hero-badge-circ" d="M52 52m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
@@ -688,12 +688,35 @@
           <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_0.95fr] gap-8 items-stretch">
             <!-- Columna izquierda: Video + Calculadora en vivo -->
             <div class="flex flex-col justify-between gap-5">
-              <div
-                class="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/25 bg-black/40 shadow-[0_26px_60px_-16px_rgba(0,0,0,0.55)]">
-                <iframe src="https://www.youtube.com/embed/K3asFDcqv8o"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen loading="lazy" title="Video Fundación Adelphos"
-                  class="h-full w-full border-0"></iframe>
+              <div class="space-y-3">
+                <div
+                  class="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/25 bg-black/40 shadow-[0_26px_60px_-16px_rgba(0,0,0,0.55)]">
+                  <iframe src="https://www.youtube.com/embed/ELN2JNtvHak?rel=0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"
+                    title="Video Fundación Adelphos" class="h-full w-full border-0"></iframe>
+                </div>
+                <a href="https://www.youtube.com/@ongadelphos8068/" target="_blank" rel="noopener noreferrer"
+                  data-social-name="YouTube"
+                  class="group flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-white/95 backdrop-blur-md transition-colors hover:bg-white/18 hover:border-[#F0A023]/55">
+                  <span class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-[#F0A023] shrink-0"
+                      aria-hidden="true">
+                      <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+                    </svg>
+                    <span>Más videos en nuestro canal de YouTube</span>
+                  </span>
+                  <span
+                    class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#9AEAE8] group-hover:text-[#F0A023] transition-colors">
+                    <span>@ongadelphos8068</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
               </div>
 
               <!-- Calculadora dinámica de impacto -->
@@ -1076,28 +1099,204 @@
             </div>
 
             <div class="carousel-track" id="blog-missions-track">
-              <!-- Post 1 -->
+              <!-- Post 6 (Última publicada) -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden" data-card-slider>
+                  <img src="./img/real/cronica-ministerio-carcelario-santiago-1.webp"
+                    alt="Equipo de capellanes del Ministerio Carcelario en Santiago de Chile" loading="lazy"
+                    style="object-position: 50% 25%;"
+                    class="card-slider-img is-active group-hover:scale-105" />
+                  <img src="./img/real/cronica-ministerio-carcelario-santiago-2.webp"
+                    alt="Capellanes listos para visitar y predicar en la cárcel de Santiago de Chile" loading="lazy"
+                    style="object-position: 50% 30%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5 z-[3]">
+                    Chile
+                  </span>
+                  <span class="glass-lens-pill absolute right-3.5 top-3.5 z-[3]" data-card-slider-counter
+                    aria-label="Foto 1 de 2">1 / 2</span>
+                  <button type="button" data-card-slider-prev aria-label="Foto anterior"
+                    class="card-slider-nav card-slider-nav--prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" data-card-slider-next aria-label="Siguiente foto"
+                    class="card-slider-nav card-slider-nav--next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                  <div class="card-slider-dots" data-card-slider-dots role="tablist" aria-label="Seleccionar fotografía"></div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-12-18"
+                    class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18 de diciembre, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    Carta de Mayker — Ministerio Carcelario: "De muerte a vida"
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Mayker vuelve a servir como capellán en la cárcel de Santiago de Chile, llevando la Palabra donde siempre hay frutos y vidas transformadas.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b6"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 5 -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden" data-card-slider>
+                  <img src="./img/real/cronica-cuba-manzanillo-1.webp"
+                    alt="Bautismos en el mar durante el viaje reciente a Manzanillo, Cuba oriental" loading="lazy"
+                    style="object-position: 50% 35%;"
+                    class="card-slider-img is-active group-hover:scale-105" />
+                  <img src="./img/real/cronica-cuba-manzanillo-2.webp"
+                    alt="Hermanos y nuevos creyentes reunidos en la costa de Manzanillo, Cuba" loading="lazy"
+                    style="object-position: 50% 42%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5 z-[3]">
+                    Cuba
+                  </span>
+                  <span class="glass-lens-pill absolute right-3.5 top-3.5 z-[3]" data-card-slider-counter
+                    aria-label="Foto 1 de 2">1 / 2</span>
+                  <button type="button" data-card-slider-prev aria-label="Foto anterior"
+                    class="card-slider-nav card-slider-nav--prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" data-card-slider-next aria-label="Siguiente foto"
+                    class="card-slider-nav card-slider-nav--next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                  <div class="card-slider-dots" data-card-slider-dots role="tablist" aria-label="Seleccionar fotografía"></div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-12-18"
+                    class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18 de diciembre, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    Nuevos misioneros y 2 pozos de Samaria
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Juan y Meyker se suman a 28 misioneros en Manzanillo, Cuba oriental, donde levantaron 2 pozos de Samaria que bendicen a la iglesia y vecinos.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b5"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 4 -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden" data-card-slider>
+                  <img src="./img/real/cronica-bautismos-pastor-juan-portada.webp"
+                    alt="Pastor Juan y su esposa en la iglesia donde se realizaron los bautismos" loading="lazy"
+                    style="object-position: 50% 20%;"
+                    class="card-slider-img is-active group-hover:scale-105" />
+                  <img src="./img/real/cronica-bautismos-pastor-juan-1.webp"
+                    alt="Preparación para el bautismo en un tambor junto al pastor Juan" loading="lazy"
+                    style="object-position: 50% 42%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <img src="./img/real/cronica-bautismos-pastor-juan-2.webp"
+                    alt="Pastor Juan realizando el bautismo por inmersión en el tambor" loading="lazy"
+                    style="object-position: 50% 38%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5 z-[3]">
+                    Cuba
+                  </span>
+                  <span class="glass-lens-pill absolute right-3.5 top-3.5 z-[3]" data-card-slider-counter
+                    aria-label="Foto 1 de 3">1 / 3</span>
+                  <button type="button" data-card-slider-prev aria-label="Foto anterior"
+                    class="card-slider-nav card-slider-nav--prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" data-card-slider-next aria-label="Siguiente foto"
+                    class="card-slider-nav card-slider-nav--next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                  <div class="card-slider-dots" data-card-slider-dots role="tablist" aria-label="Seleccionar fotografía"></div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime="2026-12-18"
+                    class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18 de diciembre, 2026</time>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    15 nuevos bautismos de fe junto al pastor Juan
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Sin agua corriente, el pastor Juan bautizó en un tambor a 15 personas que hoy participan en la iglesia.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="b4"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer crónica completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 3 -->
               <article
                 class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
                 <div class="relative aspect-[16/10] w-full overflow-hidden">
-                  <img src="./img/real/program-edu-latam.webp" alt="Liderazgo juvenil en Latinoamérica" loading="lazy"
+                  <img src="./img/real/oriente-yemen-clinic.webp" alt="Alianzas médicas en Oriente" loading="lazy"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
-                    Latinoamérica
+                  <span class="glass-lens-pill glass-lens-pill--gold absolute left-3.5 top-3.5">
+                    Oriente
                   </span>
                 </div>
                 <div class="flex flex-1 flex-col p-6">
-                  <time datetime="2026-01-08" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">8 de
-                    enero, 2026</time>
+                  <time datetime="2026-03-15" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">15
+                    de
+                    marzo, 2026</time>
                   <h3
                     class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
-                    Programa de liderazgo juvenil inspira a una nueva generación
+                    Iglesias locales que multiplican el Evangelio en zonas rurales
                   </h3>
                   <p class="editorial-paragraph mt-2.5 flex-1">
-                    Cuarenta jóvenes de cinco comunas lanzaron bibliotecas y huertos comunitarios propios.
+                    Nuevos obreros capacitados nos permitirán discipular a 3.000 familias adicionales este año.
                   </p>
                   <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
-                    <button type="button" data-blog-id="b1"
+                    <button type="button" data-blog-id="b3"
                       class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
                       <span>Leer crónica completa</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
@@ -1146,29 +1345,28 @@
                 </div>
               </article>
 
-              <!-- Post 3 -->
+              <!-- Post 1 -->
               <article
                 class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
                 <div class="relative aspect-[16/10] w-full overflow-hidden">
-                  <img src="./img/real/oriente-yemen-clinic.webp" alt="Alianzas médicas en Oriente" loading="lazy"
+                  <img src="./img/real/program-edu-latam.webp" alt="Liderazgo juvenil en Latinoamérica" loading="lazy"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span class="glass-lens-pill glass-lens-pill--gold absolute left-3.5 top-3.5">
-                    Oriente
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
+                    Latinoamérica
                   </span>
                 </div>
                 <div class="flex flex-1 flex-col p-6">
-                  <time datetime="2026-03-15" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">15
-                    de
-                    marzo, 2026</time>
+                  <time datetime="2026-01-08" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">8 de
+                    enero, 2026</time>
                   <h3
                     class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
-                    Iglesias locales que multiplican el Evangelio en zonas rurales
+                    Programa de liderazgo juvenil inspira a una nueva generación
                   </h3>
                   <p class="editorial-paragraph mt-2.5 flex-1">
-                    Nuevos obreros capacitados nos permitirán discipular a 3.000 familias adicionales este año.
+                    Cuarenta jóvenes de cinco comunas lanzaron bibliotecas y huertos comunitarios propios.
                   </p>
                   <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
-                    <button type="button" data-blog-id="b3"
+                    <button type="button" data-blog-id="b1"
                       class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
                       <span>Leer crónica completa</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
@@ -1217,74 +1415,58 @@
             </div>
 
             <div class="carousel-track" id="blog-ministry-track">
-              <!-- Noticia 1: OCC CHILE -->
+              <!-- Noticia 4 (Última publicada): CONFERENCIA DE PASTORES EN CHILE -->
               <article
                 class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
-                  <img src="https://static.wixstatic.com/media/258bd6_2e836543f99f4ff29e7bfa94e59c55ac~mv2.jpg"
-                    onerror="this.src='./img/real/mission-latam.webp'" alt="OCC Chile — Diez años de ministerio"
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]" data-card-slider>
+                  <img src="./img/real/noticia-conferencia-pastores-chile-1.webp"
+                    alt="Pastores compartiendo en mesa de comunión durante la conferencia de Adelphos en Chile"
+                    loading="lazy" style="object-position: 50% 35%;"
+                    class="card-slider-img is-active group-hover:scale-105" />
+                  <img src="./img/real/noticia-conferencia-pastores-chile-2.webp"
+                    alt="Más de 40 pastores reunidos en el salón de la conferencia de Adelphos en Chile"
+                    loading="lazy" style="object-position: 50% 40%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <img src="./img/real/noticia-conferencia-pastores-chile-3.webp"
+                    alt="Pastores orando y reflexionando juntos en la conferencia de Adelphos en Chile"
+                    loading="lazy" style="object-position: 50% 38%;"
+                    class="card-slider-img group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5 z-[3]">
                     Ministerio
                   </span>
+                  <span class="glass-lens-pill absolute right-3.5 top-3.5 z-[3]" data-card-slider-counter
+                    aria-label="Foto 1 de 3">1 / 3</span>
+                  <button type="button" data-card-slider-prev aria-label="Foto anterior"
+                    class="card-slider-nav card-slider-nav--prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" data-card-slider-next aria-label="Siguiente foto"
+                    class="card-slider-nav card-slider-nav--next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-3.5 h-3.5"
+                      aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                  <div class="card-slider-dots" data-card-slider-dots role="tablist" aria-label="Seleccionar fotografía"></div>
                 </div>
                 <div class="flex flex-1 flex-col p-6">
                   <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Nuestros Programas</span>
-                    <time datetime="2026-01-14" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">14
-                      de enero, 2026</time>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Encuentro Pastoral</span>
+                    <time datetime="2026-12-18"
+                      class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18 de diciembre, 2026</time>
                   </div>
                   <h3
                     class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
-                    OCC CHILE
+                    CONFERENCIA DE PASTORES EN CHILE
                   </h3>
                   <p class="editorial-paragraph mt-2.5 flex-1">
-                    Celebrando diez años de ministerio de OCC Chile. Agradecidos al Señor de ser parte del ministerio
-                    que realizan con los niños de Chile y el mundo.
+                    Más de 40 pastores participaron en nuestra conferencia de Adelphos en Chile, compartiendo tiempos de comunión, oración y visión misionera.
                   </p>
                   <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
-                    <button type="button" data-blog-id="n1"
-                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
-                      <span>Leer noticia completa</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
-                        aria-hidden="true">
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Noticia 2: MISIONES -->
-              <article
-                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
-                  <img src="https://static.wixstatic.com/media/258bd6_84a002c3543c46fbb26258ee924ad2b5~mv2.jpg"
-                    onerror="this.src='./img/slider1.webp'" alt="Desayuno misionero en la oficina de Adelphos"
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span class="glass-lens-pill glass-lens-pill--crimson absolute left-3.5 top-3.5">
-                    Oficina Adelphos
-                  </span>
-                </div>
-                <div class="flex flex-1 flex-col p-6">
-                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Encuentro Misionero</span>
-                    <time datetime="2026-02-18" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18
-                      de febrero, 2026</time>
-                  </div>
-                  <h3
-                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
-                    MISIONES
-                  </h3>
-                  <p class="editorial-paragraph mt-2.5 flex-1">
-                    Desayuno misionero en la oficina de Adelphos junto a pastores, voluntarios y colaboradores para
-                    compartir testimonios y coordinar próximos envíos.
-                  </p>
-                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
-                    <button type="button" data-blog-id="n2"
+                    <button type="button" data-blog-id="n4"
                       class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
                       <span>Leer noticia completa</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
@@ -1337,6 +1519,86 @@
                   </div>
                 </div>
               </article>
+
+              <!-- Noticia 2: MISIONES -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
+                  <img src="https://static.wixstatic.com/media/258bd6_84a002c3543c46fbb26258ee924ad2b5~mv2.jpg"
+                    onerror="this.src='./img/slider1.webp'" alt="Desayuno misionero en la oficina de Adelphos"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--crimson absolute left-3.5 top-3.5">
+                    Oficina Adelphos
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Encuentro Misionero</span>
+                    <time datetime="2026-02-18" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">18
+                      de febrero, 2026</time>
+                  </div>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    MISIONES
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Desayuno misionero en la oficina de Adelphos junto a pastores, voluntarios y colaboradores para
+                    compartir testimonios y coordinar próximos envíos.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="n2"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer noticia completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Noticia 1: OCC CHILE -->
+              <article
+                class="liquid-glass-card group flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#101C22]">
+                  <img src="https://static.wixstatic.com/media/258bd6_2e836543f99f4ff29e7bfa94e59c55ac~mv2.jpg"
+                    onerror="this.src='./img/real/mission-latam.webp'" alt="OCC Chile — Diez años de ministerio"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="glass-lens-pill glass-lens-pill--teal absolute left-3.5 top-3.5">
+                    Ministerio
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#147477]">Nuestros Programas</span>
+                    <time datetime="2026-01-14" class="text-xs font-semibold uppercase tracking-wider text-[#147477]">14
+                      de enero, 2026</time>
+                  </div>
+                  <h3
+                    class="mt-2 font-display-eden text-xl font-bold leading-snug text-[#0C1824] group-hover:text-[#0E5B5D] transition-colors">
+                    OCC CHILE
+                  </h3>
+                  <p class="editorial-paragraph mt-2.5 flex-1">
+                    Celebrando diez años de ministerio de OCC Chile. Agradecidos al Señor de ser parte del ministerio
+                    que realizan con los niños de Chile y el mundo.
+                  </p>
+                  <div class="mt-5 pt-4 border-t border-[#0E5B5D]/12">
+                    <button type="button" data-blog-id="n1"
+                      class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-4 py-3 lg:!text-[1.35cqw] font-semibold tracking-[-0.01em] gap-2">
+                      <span>Leer noticia completa</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"
+                        aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -1367,17 +1629,16 @@
             class="relative z-30 flex items-center justify-center gap-[1.15cqw] px-[4%]">
             <button type="button" data-region-tab="all" aria-pressed="true"
               class="liquid-glass-btn liquid-glass-btn--teal liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em]"><span
-                data-i18n="gallery.tab.all">Todo
-                el mundo</span></button>
-            <button type="button" data-region-tab="latam" aria-pressed="false"
+                data-i18n="gallery.tab.all">Todas</span></button>
+            <button type="button" data-region-tab="peru" aria-pressed="false"
               class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
-                data-i18n="gallery.tab.latam">Latinoamérica</span></button>
-            <button type="button" data-region-tab="africa" aria-pressed="false"
+                data-i18n="gallery.tab.peru">Perú · Amazonas</span></button>
+            <button type="button" data-region-tab="chile" aria-pressed="false"
               class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
-                data-i18n="gallery.tab.africa">África</span></button>
-            <button type="button" data-region-tab="orient" aria-pressed="false"
+                data-i18n="gallery.tab.chile">Chile</span></button>
+            <button type="button" data-region-tab="cuba" aria-pressed="false"
               class="liquid-glass-btn liquid-glass-btn--poster px-[2.1cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] !text-[#2C3A47]"><span
-                data-i18n="gallery.tab.orient">Oriente</span></button>
+                data-i18n="gallery.tab.cuba">Cuba</span></button>
             <button id="gallery-ver-mas-btn" type="button"
               class="liquid-glass-btn liquid-glass-btn--gold liquid-glass-btn--poster px-[2.2cqw] py-[0.82cqw] text-[1.32cqw] font-semibold tracking-[-0.01em] gap-[0.6cqw]">
               <span data-i18n="gallery.more">Ver Más</span>
@@ -1814,9 +2075,28 @@
               <time id="blog-modal-date"
                 class="block text-xs font-semibold uppercase tracking-wider text-[#147477]"></time>
             </div>
-            <div>
-              <img id="blog-modal-img" src="" alt="" loading="lazy" decoding="async"
-                class="mx-auto block h-auto w-auto max-w-full max-h-[48vh] rounded-2xl" />
+            <div class="space-y-3">
+              <div class="relative flex items-center justify-center rounded-2xl bg-[#0C1824]/[0.04] overflow-hidden">
+                <img id="blog-modal-img" src="" alt="" loading="lazy" decoding="async"
+                  class="mx-auto block h-auto w-auto max-w-full max-h-[48vh] rounded-2xl" />
+                <button id="blog-modal-prev" type="button" aria-label="Foto anterior"
+                  class="hidden liquid-glass-btn carousel-arrow-btn !absolute left-3 top-1/2 -translate-y-1/2 !w-9 !h-9 !min-h-0 !p-0 z-[4]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button id="blog-modal-next" type="button" aria-label="Siguiente foto"
+                  class="hidden liquid-glass-btn liquid-glass-btn--teal carousel-arrow-btn !absolute right-3 top-1/2 -translate-y-1/2 !w-9 !h-9 !min-h-0 !p-0 z-[4]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-4 h-4"
+                    aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <span id="blog-modal-counter"
+                  class="hidden glass-lens-pill !absolute right-3 bottom-3 z-[4] text-[11px] font-semibold"></span>
+              </div>
+              <div id="blog-modal-thumbs" class="hidden flex items-center justify-center gap-2.5"></div>
             </div>
             <p id="blog-modal-body" class="editorial-paragraph text-[#2C3A47]"></p>
             <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
@@ -2105,13 +2385,14 @@
                     </p>
                   </div>
                   <div class="flex items-center gap-[1.05cqw] pt-[0.2cqw] shrink-0">
-                    <button type="button" data-social-name="LinkedIn" aria-label="Follow on LinkedIn"
+                    <a href="https://www.youtube.com/channel/UCN0KJtRr_eGrmNKOn3qbDfg/videos" target="_blank"
+                      rel="noopener noreferrer" data-social-name="YouTube" aria-label="Seguir en YouTube"
                       class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.82cqw] lg:!h-[3.82cqw] !min-h-0">
-                      <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.87cqw] h-[1.87cqw]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" class="w-[1.87cqw] h-[1.87cqw]" aria-hidden="true">
                         <path
-                          d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
                       </svg>
-                    </button>
+                    </a>
                     <a href="https://www.instagram.com/adelphoschile/" target="_blank" rel="noopener noreferrer"
                       data-social-name="Instagram" aria-label="Seguir en Instagram"
                       class="liquid-glass-btn liquid-glass-btn--crimson-gold liquid-glass-btn--poster !p-0 lg:!w-[3.82cqw] lg:!h-[3.82cqw] !min-h-0">
