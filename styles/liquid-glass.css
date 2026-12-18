@@ -521,6 +521,7 @@
   padding: 0.48cqw 1.18cqw;
   border-radius: 9999px;
   border: 1px solid transparent;
+  font-size: calc(1.22cqw + 2px);
   color: #266769;
   transition:
     background-color 180ms ease,
@@ -924,7 +925,7 @@
   }
 
   .liquid-glass-nav.is-floating .liquid-glass-nav__item {
-    font-size: 0.86rem;
+    font-size: 0.985rem;
     padding: 0.4rem 0.92rem;
   }
 
@@ -1532,7 +1533,7 @@ html.is-smooth-scrolling {
   }
 
   #header-slider .liquid-glass-nav__item {
-    font-size: 0.8125rem !important;
+    font-size: 0.9375rem !important;
     padding: 0.35rem 0.62rem !important;
   }
 
