@@ -1078,6 +1078,70 @@ footer.project-footer .footer-col-heading {
   color: #eb9b42;
 }
 
+.footer-motto {
+  position: relative;
+}
+
+.footer-motto__text {
+  background: linear-gradient(105deg,
+      rgba(154, 234, 232, 0.45) 0%,
+      rgba(218, 245, 244, 0.72) 36%,
+      rgba(248, 252, 252, 0.85) 50%,
+      rgba(218, 245, 244, 0.72) 64%,
+      rgba(154, 234, 232, 0.45) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.85;
+  filter: drop-shadow(0 6px 18px rgba(4, 24, 26, 0.26));
+  animation:
+    footer-horizon-glow 18s cubic-bezier(0.45, 0, 0.55, 1) infinite,
+    footer-horizon-breathe 18s ease-in-out infinite;
+  will-change: background-position, transform;
+}
+
+@keyframes footer-horizon-glow {
+  0% {
+    background-position: 110% 50%;
+  }
+  50% {
+    background-position: -10% 50%;
+  }
+  100% {
+    background-position: 110% 50%;
+  }
+}
+
+@keyframes footer-horizon-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) scale(1.006);
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-motto {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  .footer-motto__text {
+    font-size: clamp(1.5rem, 6.5vw, 2.6rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-motto__text {
+    animation: none !important;
+    background-position: 50% 50%;
+  }
+}
+
 .footer-top-art {
   position: absolute;
   top: 0;
@@ -2892,6 +2956,15 @@ html.is-smooth-scrolling {
     max-height: calc(100vh - 5.5rem) !important;
     max-height: calc(100dvh - 5.5rem) !important;
     overflow-y: auto !important;
+  }
+
+  #header-slider,
+  #mission-slider,
+  #gallery-carousel-stage,
+  #tbox,
+  .carousel-viewport,
+  [data-card-slider] {
+    touch-action: pan-y;
   }
 }
 

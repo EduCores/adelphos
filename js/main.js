@@ -228,6 +228,56 @@
     }
   }
 
+  /* -------------------- MOBILE-ONLY TOUCH SWIPE HELPER -------------------- */
+  function isMobileTouchDevice() {
+    const narrow = window.innerWidth <= 899;
+    const coarse =
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      'ontouchstart' in window ||
+      (navigator.maxTouchPoints || 0) > 0;
+    return narrow && coarse;
+  }
+
+  function bindMobileTouchSwipe(el, handlers, options) {
+    if (!el || !handlers) return;
+    const threshold = (options && options.threshold) || 38;
+    const ignoreSelector = (options && options.ignoreSelector) || 'input, textarea, select';
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let tracking = false;
+
+    el.addEventListener('touchstart', (e) => {
+      if (!isMobileTouchDevice()) return;
+      if (e.touches.length !== 1) return;
+      if (ignoreSelector && e.target && e.target.closest && e.target.closest(ignoreSelector)) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      deltaX = 0;
+      tracking = true;
+    }, { passive: true });
+
+    el.addEventListener('touchmove', (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (Math.abs(dy) > Math.abs(dx) * 1.1 && Math.abs(dx) < 14) {
+        tracking = false;
+        return;
+      }
+      deltaX = dx;
+    }, { passive: true });
+
+    el.addEventListener('touchend', () => {
+      if (!tracking) return;
+      tracking = false;
+      if (Math.abs(deltaX) >= threshold) {
+        if (deltaX < 0 && typeof handlers.onNext === 'function') handlers.onNext();
+        else if (deltaX > 0 && typeof handlers.onPrev === 'function') handlers.onPrev();
+      }
+    }, { passive: true });
+  }
+
   /* -------------------- 1. HEADER & HERO SLIDER -------------------- */
   function initHeaderSlider(openEnquiry) {
     let slideIndex = 0;
@@ -686,6 +736,14 @@
 
     const sliderEl = document.getElementById('header-slider');
     if (sliderEl) {
+      bindMobileTouchSwipe(
+        sliderEl,
+        {
+          onNext: () => stepSlide(1),
+          onPrev: () => stepSlide(-1),
+        },
+        { ignoreSelector: '#slider-menu-popover, input, textarea, select' },
+      );
       sliderEl.addEventListener('mouseenter', () => {
         isHovered = true;
       });
@@ -1134,6 +1192,17 @@
           e.preventDefault();
           stepGallery(-1);
         }
+      });
+    }
+
+    bindMobileTouchSwipe(stage, {
+      onNext: () => stepGallery(1),
+      onPrev: () => stepGallery(-1),
+    });
+    if (lightboxModal) {
+      bindMobileTouchSwipe(lightboxModal, {
+        onNext: () => lbNext && lbNext.click(),
+        onPrev: () => lbPrev && lbPrev.click(),
       });
     }
 
@@ -2104,6 +2173,21 @@
     if (prevBtn) prevBtn.addEventListener('click', () => renderModalImage(activeImageIndex - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => renderModalImage(activeImageIndex + 1));
 
+    if (imgEl && imgEl.parentElement) {
+      bindMobileTouchSwipe(
+        imgEl.parentElement,
+        {
+          onNext: () => {
+            if (activeImages.length > 1) renderModalImage(activeImageIndex + 1);
+          },
+          onPrev: () => {
+            if (activeImages.length > 1) renderModalImage(activeImageIndex - 1);
+          },
+        },
+        { threshold: 32 },
+      );
+    }
+
     modal.querySelectorAll('[data-close-blog-modal]').forEach((el) => {
       el.addEventListener('click', closeModal);
     });
@@ -2180,37 +2264,14 @@
         });
       }
 
-      let startX = 0;
-      let startY = 0;
-      let deltaX = 0;
-      let tracking = false;
-
-      slider.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        deltaX = 0;
-        tracking = true;
-      }, { passive: true });
-
-      slider.addEventListener('touchmove', (e) => {
-        if (!tracking || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 10) {
-          tracking = false;
-          return;
-        }
-        deltaX = dx;
-      }, { passive: true });
-
-      slider.addEventListener('touchend', () => {
-        if (!tracking) return;
-        tracking = false;
-        if (Math.abs(deltaX) > 32) {
-          goTo(deltaX < 0 ? idx + 1 : idx - 1);
-        }
-      }, { passive: true });
+      bindMobileTouchSwipe(
+        slider,
+        {
+          onNext: () => goTo(idx + 1),
+          onPrev: () => goTo(idx - 1),
+        },
+        { threshold: 32 },
+      );
 
       goTo(0);
     });
@@ -2284,6 +2345,18 @@
         }, { threshold: 0.05 });
         testiObs.observe(box);
       }
+      bindMobileTouchSwipe(box, {
+        onNext: () => {
+          setActiveTestiArrow(1);
+          render(idx + 1);
+          restartAuto();
+        },
+        onPrev: () => {
+          setActiveTestiArrow(-1);
+          render(idx - 1);
+          restartAuto();
+        },
+      });
     }
 
     // Botones de oración con contador en globito
@@ -2769,10 +2842,15 @@
       },
     ];
 
+    const SLIDE_DURATION = 6000;
+    const reducedMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0;
     let hovered = false;
     let missionInView = true;
     let timer = null;
+    let rafId = null;
+    let elapsedMs = 0;
+    let lastTick = 0;
     let activeLayer = 0;
     let textSwapTimer = null;
 
@@ -2803,7 +2881,7 @@
       set('mslider-callout-sub', s.calloutSub);
       set('mslider-card-title', s.cardTitle);
       set('mslider-card-index', '0' + (idx + 1) + '/0' + slides.length);
-      if (bar) bar.style.width = ((idx + 1) / slides.length) * 100 + '%';
+      if (bar && reducedMotion) bar.style.width = ((idx + 1) / slides.length) * 100 + '%';
     }
 
     function render(animate = true) {
@@ -2872,16 +2950,52 @@
       }, 240);
     }
 
+    function resetProgress() {
+      elapsedMs = 0;
+      lastTick = performance.now();
+      if (bar) {
+        bar.style.width = reducedMotion ? (((idx + 1) / slides.length) * 100 + '%') : '0%';
+      }
+    }
+
     function step(delta) {
       idx = (idx + delta + slides.length) % slides.length;
       render(true);
+      resetProgress();
     }
 
     function startAuto() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => {
-        if (!hovered && missionInView && !document.hidden) step(1);
-      }, 6000);
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      resetProgress();
+      if (reducedMotion) {
+        timer = setInterval(() => {
+          if (!hovered && missionInView && !document.hidden) step(1);
+        }, SLIDE_DURATION);
+        return;
+      }
+      const tickProgress = (now) => {
+        const dt = Math.min(Math.max(0, now - lastTick), 100);
+        lastTick = now;
+        if (!hovered && missionInView && !document.hidden) {
+          elapsedMs += dt;
+          if (elapsedMs >= SLIDE_DURATION) {
+            elapsedMs = 0;
+            if (bar) bar.style.width = '0%';
+            step(1);
+          } else if (bar) {
+            bar.style.width = ((elapsedMs / SLIDE_DURATION) * 100).toFixed(2) + '%';
+          }
+        }
+        rafId = requestAnimationFrame(tickProgress);
+      };
+      rafId = requestAnimationFrame(tickProgress);
     }
 
     const prevBtn = document.getElementById('mslider-prev-btn');
@@ -2909,6 +3023,10 @@
 
     slider.addEventListener('mouseenter', () => { hovered = true; });
     slider.addEventListener('mouseleave', () => { hovered = false; });
+    bindMobileTouchSwipe(slider, {
+      onNext: () => { step(1); },
+      onPrev: () => { step(-1); },
+    });
     if ('IntersectionObserver' in global) {
       const missionObs = new IntersectionObserver((entries) => {
         missionInView = entries.some((e) => e.isIntersecting);
@@ -3082,40 +3200,20 @@
       const viewport = track && track.parentElement;
       if (!viewport) return;
 
-      let startX = 0;
-      let startY = 0;
-      let deltaX = 0;
-      let tracking = false;
-
-      viewport.addEventListener('touchstart', (e) => {
-        if (e.target && e.target.closest('[data-card-slider]')) return;
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        deltaX = 0;
-        tracking = true;
-      }, { passive: true });
-
-      viewport.addEventListener('touchmove', (e) => {
-        if (!tracking || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 12) {
-          tracking = false;
-          return;
-        }
-        deltaX = dx;
-      }, { passive: true });
-
-      viewport.addEventListener('touchend', () => {
-        if (!tracking) return;
-        tracking = false;
-        if (Math.abs(deltaX) > 42) {
-          const dir = deltaX < 0 ? 1 : -1;
-          setActiveArrow(trackId, dir);
-          slideTrack(trackId, dir);
-        }
-      }, { passive: true });
+      bindMobileTouchSwipe(
+        viewport,
+        {
+          onNext: () => {
+            setActiveArrow(trackId, 1);
+            slideTrack(trackId, 1);
+          },
+          onPrev: () => {
+            setActiveArrow(trackId, -1);
+            slideTrack(trackId, -1);
+          },
+        },
+        { threshold: 40, ignoreSelector: '[data-card-slider], input, textarea, select' },
+      );
     });
   }
 
